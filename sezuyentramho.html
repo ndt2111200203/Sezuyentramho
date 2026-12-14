@@ -1219,6 +1219,53 @@
         </div>
     </div>
 
+    <!-- Modal Lưu Ảnh Cho iPhone / Trình Duyệt Trong App -->
+    <div id="image-save-modal"
+        onclick="if (event.target === this) closeImageSaveModal()"
+        class="hidden fixed inset-0 z-50 bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div
+            class="imperial-gold-card rounded-3xl max-w-md w-full max-h-[92vh] flex flex-col overflow-hidden border-2 border-gold-300 shadow-2xl">
+            <div class="px-5 py-3.5 bg-crimson-900 text-gold-100 flex items-center justify-between border-b border-crimson-950 shrink-0">
+                <h3 id="image-save-title" class="font-serif text-lg font-bold text-gold-200">Lưu ảnh về máy</h3>
+                <button type="button" onclick="closeImageSaveModal()" aria-label="Đóng"
+                    class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6L6 18" />
+                        <path d="M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4 space-y-3 overflow-y-auto text-center">
+                <p class="text-xs sm:text-sm font-semibold text-crimson-950 bg-gold-50/90 border border-crimson-900/20 rounded-xl px-3 py-2 leading-relaxed">
+                    Nhấn giữ trực tiếp vào ảnh bên dưới rồi chọn <strong>"Lưu vào Ảnh"</strong>, hoặc bấm nút <strong>Lưu vào Ảnh / Chia sẻ</strong>.
+                </p>
+                <img id="image-save-preview" alt="Ảnh kết quả Se Zuyên Trăm Họ"
+                    style="-webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;"
+                    class="max-h-[52vh] w-auto max-w-full mx-auto rounded-2xl shadow-xl border-2 border-crimson-900/30 block">
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <button type="button" id="image-save-share-btn" onclick="triggerPendingNativeShare()"
+                        class="crimson-action-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                            <polyline points="16 6 12 2 8 6" />
+                            <line x1="12" y1="2" x2="12" y2="15" />
+                        </svg>
+                        <span>Lưu vào Ảnh / Chia sẻ</span>
+                    </button>
+                    <button type="button" id="image-save-download-btn" onclick="triggerPendingDirectDownload()"
+                        class="px-4 py-2.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-crimson-900/40 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Tải file PNG</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Thông Báo -->
     <div id="toast-box"
         class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-crimson-950 border-2 border-gold-300 text-gold-100 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 max-w-[92vw] text-center">
@@ -2145,6 +2192,195 @@
             return currentY + lineHeight;
         }
 
+        let pendingSaveImageState = {
+            dataUrl: '',
+            blob: null,
+            file: null,
+            filename: 'Se-Zuyen-Tram-Ho.png',
+            title: 'Lưu ảnh về máy',
+            successMessage: ''
+        };
+
+        function sanitizeDownloadFilename(name) {
+            const ascii = String(name || 'Se-Zuyen-Tram-Ho')
+                .replace(/đ/g, 'd')
+                .replace(/Đ/g, 'D')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 80);
+            return `${ascii || 'Se-Zuyen-Tram-Ho'}.png`;
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const parts = String(dataUrl).split(',');
+            const mimeMatch = parts[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+            const binary = atob(parts[1] || '');
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new Blob([bytes], { type: mime });
+        }
+
+        function isIOSDevice() {
+            const ua = navigator.userAgent || '';
+            return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        function isInAppMobileBrowser() {
+            const ua = navigator.userAgent || '';
+            return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger|BytedanceWebview|TikTok/i.test(ua);
+        }
+
+        function canNativeShareFile(file) {
+            if (!file || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') {
+                return false;
+            }
+            try {
+                return navigator.canShare({ files: [file] });
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function triggerBlobFileDownload(blob, filename, fallbackDataUrl) {
+            let url = fallbackDataUrl || '';
+            let isObjectUrl = false;
+            if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+                url = URL.createObjectURL(blob);
+                isObjectUrl = true;
+            }
+            if (!url) return false;
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.rel = 'noopener';
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => {
+                link.remove();
+                if (isObjectUrl) URL.revokeObjectURL(url);
+            }, 60000);
+            return true;
+        }
+
+        function openImageSaveModal() {
+            const modal = document.getElementById('image-save-modal');
+            const titleEl = document.getElementById('image-save-title');
+            const previewEl = document.getElementById('image-save-preview');
+            const shareBtn = document.getElementById('image-save-share-btn');
+            if (!modal || !previewEl || !pendingSaveImageState.dataUrl) return;
+            if (titleEl) titleEl.textContent = pendingSaveImageState.title || 'Lưu ảnh về máy';
+            previewEl.src = pendingSaveImageState.dataUrl;
+            if (shareBtn) {
+                shareBtn.classList.toggle('hidden', !canNativeShareFile(pendingSaveImageState.file));
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeImageSaveModal() {
+            const modal = document.getElementById('image-save-modal');
+            const previewEl = document.getElementById('image-save-preview');
+            if (modal) modal.classList.add('hidden');
+            if (previewEl) previewEl.removeAttribute('src');
+        }
+
+        function triggerPendingNativeShare() {
+            const { file, title, successMessage } = pendingSaveImageState;
+            if (!canNativeShareFile(file)) {
+                showToast('Hãy nhấn giữ trực tiếp vào ảnh bên dưới rồi chọn "Lưu vào Ảnh" nhé!');
+                return;
+            }
+            try {
+                Promise.resolve(navigator.share({ files: [file], title }))
+                    .then(() => {
+                        closeImageSaveModal();
+                        showToast(successMessage || 'Đã lưu ảnh thành công!');
+                    })
+                    .catch((err) => {
+                        if (!err || err.name !== 'AbortError') {
+                            showToast('Hãy nhấn giữ trực tiếp vào ảnh rồi chọn "Lưu vào Ảnh" nhé!');
+                        }
+                    });
+            } catch (err) {
+                showToast('Hãy nhấn giữ trực tiếp vào ảnh rồi chọn "Lưu vào Ảnh" nhé!');
+            }
+        }
+
+        function triggerPendingDirectDownload() {
+            const { blob, filename, dataUrl, successMessage } = pendingSaveImageState;
+            if (triggerBlobFileDownload(blob, filename, dataUrl)) {
+                showToast(successMessage || 'Đã lưu ảnh về máy!');
+            }
+        }
+
+        function saveCanvasImage(canvas, rawBaseName, title, successMessage) {
+            if (!canvas) return;
+            const filename = sanitizeDownloadFilename(rawBaseName);
+            let dataUrl = '';
+            try {
+                dataUrl = canvas.toDataURL('image/png');
+            } catch (err) {
+                showToast('Không thể xuất ảnh, vui lòng thử lại!');
+                return;
+            }
+            const blob = dataUrlToBlob(dataUrl);
+            let file = null;
+            try {
+                if (typeof File === 'function') {
+                    file = new File([blob], filename, { type: 'image/png' });
+                }
+            } catch (err) {
+                file = null;
+            }
+
+            pendingSaveImageState = {
+                dataUrl,
+                blob,
+                file,
+                filename,
+                title: title || 'Lưu ảnh về máy',
+                successMessage: successMessage || 'Đã lưu ảnh về máy!'
+            };
+
+            if (isIOSDevice() || isInAppMobileBrowser()) {
+                if (canNativeShareFile(file)) {
+                    let sharePromise = null;
+                    try {
+                        sharePromise = navigator.share({ files: [file], title: pendingSaveImageState.title });
+                    } catch (err) {
+                        sharePromise = null;
+                    }
+                    openImageSaveModal();
+                    if (sharePromise && typeof sharePromise.then === 'function') {
+                        sharePromise
+                            .then(() => {
+                                closeImageSaveModal();
+                                showToast(pendingSaveImageState.successMessage);
+                            })
+                            .catch((err) => {
+                                if (!err || err.name !== 'AbortError') {
+                                    showToast('Nhấn giữ vào ảnh bên dưới rồi chọn "Lưu vào Ảnh" nhé!');
+                                }
+                            });
+                    } else {
+                        showToast('Nhấn giữ vào ảnh bên dưới rồi chọn "Lưu vào Ảnh" nhé!');
+                    }
+                    return;
+                }
+                openImageSaveModal();
+                showToast('Nhấn giữ vào ảnh bên dưới rồi chọn "Lưu vào Ảnh" nhé!');
+                return;
+            }
+
+            triggerBlobFileDownload(blob, filename, dataUrl);
+            showToast(pendingSaveImageState.successMessage);
+        }
+
         function downloadStoryImage() {
             playClickSound();
             const uName = document.getElementById('res-user-name').textContent;
@@ -2255,12 +2491,12 @@
             ctx.fillText('Chia sẻ lên story để có cơ hội nhận sính lễ', 540, 1725);
             ctx.fillText('từ team Làm Zâu Trăm Họ', 540, 1765);
 
-            const link = document.createElement('a');
-            link.download = `Se-Zuyen-Tram-Ho_${uName}_${cName}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-
-            showToast("Đã lưu lời phán! Đăng Story ngay rồi mở kho sính lễ nhé!");
+            saveCanvasImage(
+                canvas,
+                `Se-Zuyen-Tram-Ho_${uName}_${cName}`,
+                'Lời phán Se Zuyên Trăm Họ',
+                'Đã lưu lời phán! Đăng Story ngay rồi mở kho sính lễ nhé!'
+            );
         }
 
         // ==========================================
@@ -3660,13 +3896,14 @@
             playClickSound();
             const canvas = document.getElementById('wedding-card-canvas');
             if (!canvas) return;
-            const link = document.createElement('a');
             const n1 = getShortGivenName(weddingState.p1.name) || 'Ban';
             const n2 = getShortGivenName(weddingState.p2.name) || 'NuaKia';
-            link.download = `Thiep-Hy-Tram-Ho_${n1}_${n2}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            showToast("Đã lưu thiệp hỷ về máy! Đăng story khoe cả làng ZEE nhé!");
+            saveCanvasImage(
+                canvas,
+                `Thiep-Hy-Tram-Ho_${n1}_${n2}`,
+                'Thiệp Hỷ Trăm Họ',
+                'Đã lưu thiệp hỷ về máy! Đăng story khoe cả làng ZEE nhé!'
+            );
         }
 
         // ==========================================
