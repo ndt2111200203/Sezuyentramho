@@ -1965,6 +1965,7 @@
             const matchPair = (checkA, checkB) => (checkA(n1) && checkB(n2)) || (checkB(n1) && checkA(n2));
 
             if (matchPair(n => n.includes("tong quynh tien"), n => n.includes("nguyen hoang doan"))) return 100;
+            if (matchPair(n => n.includes("pham minh vu"), n => n.includes("tran xuan ngoc"))) return 100;
             if (matchPair(n => n.includes("le duc quang"), n => n.includes("phuong thuy hien") || (n.includes("phuong") && n.includes("hien")))) return 99;
             if (matchPair(n => n.includes("tran quoc viet"), n => n.includes("duc thang"))) return -100;
 
