@@ -776,8 +776,8 @@
                 Thiệp Hỷ Trăm Họ
             </h1>
             <p class="mt-2 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
-                Tải 2 ảnh khuôn mặt lên, hệ thống sẽ <strong>tự động cắt riêng phần đầu & tóc (xóa sạch cổ áo, vai,
-                    nền)</strong> để ghép thành sticker bobblehead lên đồ cưới cực yêu!
+                Tải 2 ảnh chân dung lên, hệ thống sẽ <strong>tự động tách nền & cắt bỏ toàn bộ phần thân dưới (từ vai trở
+                    xuống), chỉ giữ lại khuôn mặt và cổ</strong> để ghép lên đồ cưới cực yêu!
             </p>
         </section>
 
@@ -824,31 +824,31 @@
                             class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Phóng to</span>
-                                <input type="range" min="60" max="175" value="100"
+                                <input type="range" data-prop="scale" min="60" max="175" value="100"
                                     oninput="updateWeddingFaceAdjust('p1', 'scale', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Ngang</span>
-                                <input type="range" min="-85" max="85" value="0"
+                                <input type="range" data-prop="offsetX" min="-85" max="85" value="0"
                                     oninput="updateWeddingFaceAdjust('p1', 'offsetX', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Dọc</span>
-                                <input type="range" min="-85" max="85" value="0"
+                                <input type="range" data-prop="offsetY" min="-85" max="85" value="0"
                                     oninput="updateWeddingFaceAdjust('p1', 'offsetY', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
-                                <span>Cắt cằm</span>
-                                <input type="range" min="-35" max="35" value="0"
+                                <span>Cắt cổ</span>
+                                <input type="range" data-prop="chinTrim" min="-40" max="40" value="0"
                                     oninput="updateWeddingFaceAdjust('p1', 'chinTrim', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Xoay</span>
-                                <input type="range" min="-30" max="30" value="0"
+                                <input type="range" data-prop="rotate" min="-30" max="30" value="0"
                                     oninput="updateWeddingFaceAdjust('p1', 'rotate', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
@@ -896,31 +896,31 @@
                             class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Phóng to</span>
-                                <input type="range" min="60" max="175" value="100"
+                                <input type="range" data-prop="scale" min="60" max="175" value="100"
                                     oninput="updateWeddingFaceAdjust('p2', 'scale', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Ngang</span>
-                                <input type="range" min="-85" max="85" value="0"
+                                <input type="range" data-prop="offsetX" min="-85" max="85" value="0"
                                     oninput="updateWeddingFaceAdjust('p2', 'offsetX', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Dọc</span>
-                                <input type="range" min="-85" max="85" value="0"
+                                <input type="range" data-prop="offsetY" min="-85" max="85" value="0"
                                     oninput="updateWeddingFaceAdjust('p2', 'offsetY', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
-                                <span>Cắt cằm</span>
-                                <input type="range" min="-35" max="35" value="0"
+                                <span>Cắt cổ</span>
+                                <input type="range" data-prop="chinTrim" min="-40" max="40" value="0"
                                     oninput="updateWeddingFaceAdjust('p2', 'chinTrim', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Xoay</span>
-                                <input type="range" min="-30" max="30" value="0"
+                                <input type="range" data-prop="rotate" min="-30" max="30" value="0"
                                     oninput="updateWeddingFaceAdjust('p2', 'rotate', this.value)"
                                     class="w-36 accent-crimson-900">
                             </div>
@@ -935,11 +935,11 @@
                 <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input type="checkbox" id="wed-ai-cutout-toggle" checked onchange="toggleAiHeadCutout(this.checked)"
                         class="w-4 h-4 accent-crimson-900 rounded cursor-pointer">
-                    <span class="text-xs sm:text-sm font-extrabold text-crimson-950">✂️ Tự động cắt riêng phần đầu (tách
-                        nền & loại bỏ vai áo)</span>
+                    <span class="text-xs sm:text-sm font-extrabold text-crimson-950">✂️ Tự động tách nền & cắt phần thân dưới
+                        (chỉ giữ khuôn mặt và cổ, bỏ vai trở xuống)</span>
                 </label>
-                <span class="text-[11px] font-semibold text-crimson-800/80">Dùng thanh Cắt cằm bên trên để chỉnh sát cằm
-                    hơn</span>
+                <span class="text-[11px] font-semibold text-crimson-800/80">Dùng thanh Cắt cổ bên trên để chỉnh độ dài cổ
+                    khớp cổ áo</span>
             </div>
 
             <!-- Thông tin Địa điểm & Thời gian cố định -->
@@ -995,7 +995,7 @@
 
                 <!-- Canvas hiển thị Thiệp Hỷ 1080x1620 -->
                 <div
-                    class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-crimson-900 shadow-2xl bg-[#FDF2E7]">
+                    class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-gold-300 shadow-2xl bg-[#3B0A09]">
                     <canvas id="wedding-card-canvas" width="1080" height="1620" class="w-full h-auto block"></canvas>
                 </div>
 
@@ -2315,9 +2315,36 @@
 
         const weddingState = {
             style: 'carry',
-            p1: { name: '', dept: '', gender: 'Nữ', rawImg: null, headImg: null, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 },
-            p2: { name: '', dept: '', gender: 'Nam', rawImg: null, headImg: null, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 }
+            p1: { name: '', dept: '', gender: 'Nữ', rawImg: null, headImg: null, segCache: null, uploadToken: 0, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 },
+            p2: { name: '', dept: '', gender: 'Nam', rawImg: null, headImg: null, segCache: null, uploadToken: 0, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 }
         };
+
+        const MEDIAPIPE_VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+        const MEDIAPIPE_WASM_ROOT = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+        const MEDIAPIPE_SELFIE_MODEL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite';
+        let headSegmenterPromise = null;
+
+        function getHeadSegmenter() {
+            if (headSegmenterPromise) return headSegmenterPromise;
+            headSegmenterPromise = (async () => {
+                const visionModule = await import(MEDIAPIPE_VISION_URL);
+                const { FilesetResolver, ImageSegmenter } = visionModule;
+                const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_ROOT);
+                return await ImageSegmenter.createFromOptions(vision, {
+                    baseOptions: {
+                        modelAssetPath: MEDIAPIPE_SELFIE_MODEL,
+                        delegate: 'CPU'
+                    },
+                    runningMode: 'IMAGE',
+                    outputCategoryMask: true,
+                    outputConfidenceMasks: false
+                });
+            })().catch((err) => {
+                headSegmenterPromise = null;
+                throw err;
+            });
+            return headSegmenterPromise;
+        }
 
         function openWeddingFromMatchedResult() {
             if (lastFortunePair) {
@@ -2413,14 +2440,27 @@
             renderWeddingCard();
         }
 
+        function resetWeddingControlsUI(slot) {
+            const controls = document.getElementById(`wed-${slot}-controls`);
+            if (!controls) return;
+            controls.querySelectorAll('input[type="range"]').forEach((slider) => {
+                const prop = slider.getAttribute('data-prop');
+                slider.value = prop === 'scale' ? '100' : '0';
+            });
+        }
+
         function updateWeddingFaceAdjust(slot, prop, val) {
             const numVal = Number(val);
             if (prop === 'scale') {
                 weddingState[slot].scale = numVal / 100;
             } else if (prop === 'chinTrim') {
                 weddingState[slot].chinTrim = numVal;
-                if (weddingState[slot].rawImg) {
-                    weddingState[slot].headImg = extractHeadStickerPureCanvas(weddingState[slot].rawImg, numVal);
+                const cached = weddingState[slot].segCache;
+                if (cached) {
+                    const rebuilt = buildHeadNeckStickerFromMask(cached.srcCanvas, cached.maskArr, cached.mw, cached.mh, numVal);
+                    weddingState[slot].headImg = rebuilt || (weddingState[slot].rawImg ? extractHeadNeckFallbackCanvas(weddingState[slot].rawImg, numVal) : null);
+                } else if (weddingState[slot].rawImg) {
+                    weddingState[slot].headImg = extractHeadNeckFallbackCanvas(weddingState[slot].rawImg, numVal);
                 }
             } else {
                 weddingState[slot][prop] = numVal;
@@ -2436,8 +2476,343 @@
             return parts.slice(1).join(' ');
         }
 
-        // Thuật toán cắt đầu & xóa nền thuần HTML5 Canvas (Flood-fill biên + nhận diện vùng da mặt + cắt parabol cằm + viền sticker trắng 3.5px)
-        function extractHeadStickerPureCanvas(img, chinTrimAdjust = 0) {
+        function addStickerOutline(croppedCanvas) {
+            const cw = croppedCanvas.width;
+            const ch = croppedCanvas.height;
+            const stickerCanvas = document.createElement('canvas');
+            stickerCanvas.width = cw + 14;
+            stickerCanvas.height = ch + 14;
+            const sCtx = stickerCanvas.getContext('2d');
+
+            const sil = document.createElement('canvas');
+            sil.width = cw;
+            sil.height = ch;
+            const silCtx = sil.getContext('2d');
+            silCtx.drawImage(croppedCanvas, 0, 0);
+            silCtx.globalCompositeOperation = 'source-in';
+            silCtx.fillStyle = '#FFF8EE';
+            silCtx.fillRect(0, 0, cw, ch);
+
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+                sCtx.drawImage(sil, 7 + Math.cos(a) * 3.5, 7 + Math.sin(a) * 3.5);
+            }
+            sCtx.drawImage(croppedCanvas, 7, 7);
+            return stickerCanvas;
+        }
+
+        function cropToAlphaBounds(srcCanvas, minAlpha = 30, pad = 10) {
+            const sw = srcCanvas.width;
+            const sh = srcCanvas.height;
+            const data = srcCanvas.getContext('2d').getImageData(0, 0, sw, sh).data;
+
+            let minX = sw, minY = sh, maxX = -1, maxY = -1;
+            for (let y = 0; y < sh; y++) {
+                for (let x = 0; x < sw; x++) {
+                    if (data[(y * sw + x) * 4 + 3] > minAlpha) {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (maxX <= minX || maxY <= minY) return srcCanvas;
+
+            const cx0 = Math.max(0, minX - pad);
+            const cy0 = Math.max(0, minY - pad);
+            const cw = Math.min(sw - cx0, (maxX - minX + 1) + pad * 2);
+            const ch = Math.min(sh - cy0, (maxY - minY + 1) + pad * 2);
+
+            const cropped = document.createElement('canvas');
+            cropped.width = cw;
+            cropped.height = ch;
+            cropped.getContext('2d').drawImage(srcCanvas, cx0, cy0, cw, ch, 0, 0, cw, ch);
+            return addStickerOutline(cropped);
+        }
+
+        function findPrimaryFaceBox(maskArr, mw, mh) {
+            const total = mw * mh;
+            const visited = new Uint8Array(total);
+            const queue = new Int32Array(total);
+            let bestPixels = [];
+
+            for (let i = 0; i < total; i++) {
+                if (maskArr[i] !== 3 || visited[i]) continue;
+                let qHead = 0, qTail = 0;
+                visited[i] = 1;
+                queue[qTail++] = i;
+                const compPixels = [];
+
+                while (qHead < qTail) {
+                    const pos = queue[qHead++];
+                    compPixels.push(pos);
+                    const x = pos % mw;
+                    const y = (pos - x) / mw;
+                    if (x > 0 && !visited[pos - 1] && maskArr[pos - 1] === 3) {
+                        visited[pos - 1] = 1; queue[qTail++] = pos - 1;
+                    }
+                    if (x < mw - 1 && !visited[pos + 1] && maskArr[pos + 1] === 3) {
+                        visited[pos + 1] = 1; queue[qTail++] = pos + 1;
+                    }
+                    if (y > 0 && !visited[pos - mw] && maskArr[pos - mw] === 3) {
+                        visited[pos - mw] = 1; queue[qTail++] = pos - mw;
+                    }
+                    if (y < mh - 1 && !visited[pos + mw] && maskArr[pos + mw] === 3) {
+                        visited[pos + mw] = 1; queue[qTail++] = pos + mw;
+                    }
+                }
+
+                if (compPixels.length > bestPixels.length) {
+                    bestPixels = compPixels;
+                }
+            }
+
+            if (bestPixels.length < total * 0.0015) return null;
+
+            const histX = new Int32Array(mw);
+            const histY = new Int32Array(mh);
+            for (let k = 0; k < bestPixels.length; k++) {
+                const pos = bestPixels[k];
+                const x = pos % mw;
+                const y = (pos - x) / mw;
+                histX[x]++;
+                histY[y]++;
+            }
+
+            const lowThresh = Math.max(1, Math.floor(bestPixels.length * 0.02));
+            const highThresh = Math.max(lowThresh + 1, Math.ceil(bestPixels.length * 0.98));
+
+            const findPercentileBounds = (hist, len) => {
+                let acc = 0, minB = 0, maxB = len - 1, gotMin = false;
+                for (let idx = 0; idx < len; idx++) {
+                    acc += hist[idx];
+                    if (!gotMin && acc >= lowThresh) {
+                        minB = idx;
+                        gotMin = true;
+                    }
+                    if (acc >= highThresh) {
+                        maxB = idx;
+                        break;
+                    }
+                }
+                return [minB, maxB];
+            };
+
+            const [faceMinX, faceMaxX] = findPercentileBounds(histX, mw);
+            const [faceMinY, faceMaxY] = findPercentileBounds(histY, mh);
+            const faceW = Math.max(8, faceMaxX - faceMinX + 1);
+            const faceH = Math.max(8, faceMaxY - faceMinY + 1);
+            const faceCenterX = (faceMinX + faceMaxX) * 0.5;
+
+            const chinCutY = faceMinY + faceH * 0.75;
+            let chinSumX = 0, chinCount = 0;
+            for (let k = 0; k < bestPixels.length; k++) {
+                const pos = bestPixels[k];
+                const x = pos % mw;
+                const y = (pos - x) / mw;
+                if (y >= chinCutY && x >= faceMinX && x <= faceMaxX) {
+                    chinSumX += x;
+                    chinCount++;
+                }
+            }
+            const chinCenterX = chinCount > 0 ? (chinSumX / chinCount) : faceCenterX;
+
+            return { faceMinX, faceMaxX, faceMinY, faceMaxY, faceW, faceH, faceCenterX, chinCenterX };
+        }
+
+        function buildHeadNeckStickerFromMask(srcCanvas, maskArr, mw, mh, neckTrimAdjust = 0) {
+            const faceBox = findPrimaryFaceBox(maskArr, mw, mh);
+            if (!faceBox) return null;
+
+            const { faceMinY, faceMaxY: chinY, faceW, faceH, faceCenterX, chinCenterX } = faceBox;
+            const trimPx = (neckTrimAdjust / 40) * (faceH * 0.28);
+            const neckBottomY = chinY + faceH * 0.30 - trimPx;
+
+            // Đo bề rộng cổ thực tế ở dải cổ trên (class 2: body-skin) rồi kẹp chặt để cắt sạch vai & xương quai xanh
+            const bandYStart = Math.max(0, Math.round(chinY));
+            const bandYEnd = Math.min(mh - 1, Math.round(chinY + faceH * 0.16));
+            let neckWidthSum = 0, neckRowCount = 0;
+            for (let y = bandYStart; y <= bandYEnd; y++) {
+                let rowMin = mw, rowMax = -1;
+                for (let x = Math.max(0, Math.floor(chinCenterX - faceW * 0.45)); x <= Math.min(mw - 1, Math.ceil(chinCenterX + faceW * 0.45)); x++) {
+                    if (maskArr[y * mw + x] === 2) {
+                        if (x < rowMin) rowMin = x;
+                        if (x > rowMax) rowMax = x;
+                    }
+                }
+                if (rowMax > rowMin) {
+                    neckWidthSum += (rowMax - rowMin + 1) * 0.5;
+                    neckRowCount++;
+                }
+            }
+            const measuredHalfW = neckRowCount > 0 ? (neckWidthSum / neckRowCount) : faceW * 0.35;
+            const neckHalfW = Math.min(faceW * 0.40, Math.max(faceW * 0.30, measuredHalfW));
+
+            const maskCanvas = document.createElement('canvas');
+            maskCanvas.width = mw;
+            maskCanvas.height = mh;
+            const mCtx = maskCanvas.getContext('2d');
+            const maskImgData = mCtx.createImageData(mw, mh);
+            const mData = maskImgData.data;
+
+            const hairMaxY = neckBottomY + faceH * 0.04;
+            const hairFadeStartY = hairMaxY - faceH * 0.10;
+            const faceMidY = (faceMinY + chinY) * 0.5;
+            const innerHoleLimitY = Math.min(chinY, neckBottomY);
+
+            for (let y = 0; y < mh; y++) {
+                for (let x = 0; x < mw; x++) {
+                    const pos = y * mw + x;
+                    const cat = maskArr[pos];
+                    let alpha = 0;
+
+                    if (cat === 3) {
+                        if (y >= faceMinY - faceH * 0.15 && y <= Math.min(chinY + faceH * 0.10, neckBottomY + faceH * 0.04) && Math.abs(x - faceCenterX) <= faceW * 0.80) {
+                            alpha = 255;
+                        }
+                    } else if (cat === 2) {
+                        if (y >= faceMinY - faceH * 0.10 && y <= innerHoleLimitY && Math.abs(x - faceCenterX) <= faceW * 0.68) {
+                            alpha = 255;
+                        } else if (y > chinY && y <= neckBottomY + 4) {
+                            const nx = Math.abs(x - chinCenterX) / neckHalfW;
+                            if (nx <= 1.08) {
+                                const curveY = neckBottomY - Math.pow(Math.min(1.2, nx), 2.4) * (faceH * 0.10);
+                                if (y <= curveY + 2) {
+                                    const hFactor = nx > 0.88 ? Math.max(0, (1.08 - nx) / 0.20) : 1;
+                                    const vFactor = y > curveY - 3 ? Math.max(0, (curveY + 2 - y) / 5) : 1;
+                                    alpha = Math.round(255 * Math.min(1, hFactor, vFactor));
+                                }
+                            }
+                        }
+                    } else if (cat === 1) {
+                        if (y >= faceMinY - faceH * 1.2 && y <= Math.min(chinY + faceH * 0.10, hairMaxY) && Math.abs(x - faceCenterX) <= faceW * 1.28) {
+                            alpha = 255;
+                        } else if (y > chinY + faceH * 0.10 && y <= hairMaxY && Math.abs(x - faceCenterX) <= faceW * 0.95) {
+                            if (y <= hairFadeStartY) {
+                                alpha = 255;
+                            } else {
+                                alpha = Math.round(255 * Math.max(0, Math.min(1, (hairMaxY - y) / Math.max(1, hairMaxY - hairFadeStartY))));
+                            }
+                        }
+                    } else if (cat === 5) {
+                        if (y >= faceMinY - faceH * 1.25 && y <= neckBottomY && Math.abs(x - faceCenterX) <= faceW * 1.18) {
+                            alpha = 255;
+                        }
+                    }
+
+                    // Lấp lỗ nhỏ bên trong khuôn mặt (răng, tròng kính) để không bị đục thủng
+                    if (y <= innerHoleLimitY) {
+                        const fx = (x - faceCenterX) / (faceW * 0.40);
+                        const fy = (y - faceMidY) / (faceH * 0.42);
+                        if (fx * fx + fy * fy <= 0.72) {
+                            alpha = 255;
+                        }
+                    }
+
+                    const outIdx = pos * 4;
+                    mData[outIdx] = 255;
+                    mData[outIdx + 1] = 255;
+                    mData[outIdx + 2] = 255;
+                    mData[outIdx + 3] = alpha;
+                }
+            }
+            mCtx.putImageData(maskImgData, 0, 0);
+
+            const sw = srcCanvas.width;
+            const sh = srcCanvas.height;
+            const scaledMask = document.createElement('canvas');
+            scaledMask.width = sw;
+            scaledMask.height = sh;
+            const sCtx = scaledMask.getContext('2d');
+            try { sCtx.filter = 'blur(0.8px)'; } catch (e) { }
+            sCtx.drawImage(maskCanvas, 0, 0, sw, sh);
+
+            const maskedSrc = document.createElement('canvas');
+            maskedSrc.width = sw;
+            maskedSrc.height = sh;
+            const msCtx = maskedSrc.getContext('2d');
+            msCtx.drawImage(srcCanvas, 0, 0);
+            msCtx.globalCompositeOperation = 'destination-in';
+            msCtx.drawImage(scaledMask, 0, 0);
+
+            return cropToAlphaBounds(maskedSrc, 30, 10);
+        }
+
+        async function extractHeadNeckStickerAsync(img, neckTrimAdjust = 0) {
+            const maxDim = 640;
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const sw = Math.max(1, Math.round(img.width * ratio));
+            const sh = Math.max(1, Math.round(img.height * ratio));
+
+            const workCanvas = document.createElement('canvas');
+            workCanvas.width = sw;
+            workCanvas.height = sh;
+            workCanvas.getContext('2d').drawImage(img, 0, 0, sw, sh);
+
+            const segmenter = await getHeadSegmenter();
+            const segRes1 = segmenter.segment(workCanvas);
+            const mask1 = new Uint8Array(segRes1.categoryMask.getAsUint8Array());
+            const mw1 = segRes1.categoryMask.width;
+            const mh1 = segRes1.categoryMask.height;
+            segRes1.close();
+
+            const face1 = findPrimaryFaceBox(mask1, mw1, mh1);
+            if (face1 && face1.faceH < mh1 * 0.34) {
+                const scaleX = img.width / mw1;
+                const scaleY = img.height / mh1;
+                const imgFaceX = face1.faceMinX * scaleX;
+                const imgFaceY = face1.faceMinY * scaleY;
+                const imgFaceW = face1.faceW * scaleX;
+                const imgFaceH = face1.faceH * scaleY;
+
+                const cropX0 = Math.max(0, Math.floor(imgFaceX - imgFaceW * 1.45));
+                const cropY0 = Math.max(0, Math.floor(imgFaceY - imgFaceH * 1.30));
+                const cropX1 = Math.min(img.width, Math.ceil(imgFaceX + imgFaceW + imgFaceW * 1.45));
+                const cropY1 = Math.min(img.height, Math.ceil(imgFaceY + imgFaceH + imgFaceH * 1.15));
+                const cropW = Math.max(1, cropX1 - cropX0);
+                const cropH = Math.max(1, cropY1 - cropY0);
+
+                const zRatio = Math.min(1, maxDim / Math.max(cropW, cropH));
+                const zw = Math.max(1, Math.round(cropW * zRatio));
+                const zh = Math.max(1, Math.round(cropH * zRatio));
+
+                const zoomCanvas = document.createElement('canvas');
+                zoomCanvas.width = zw;
+                zoomCanvas.height = zh;
+                zoomCanvas.getContext('2d').drawImage(img, cropX0, cropY0, cropW, cropH, 0, 0, zw, zh);
+
+                const segRes2 = segmenter.segment(zoomCanvas);
+                const mask2 = new Uint8Array(segRes2.categoryMask.getAsUint8Array());
+                const mw2 = segRes2.categoryMask.width;
+                const mh2 = segRes2.categoryMask.height;
+                segRes2.close();
+
+                const zoomSticker = buildHeadNeckStickerFromMask(zoomCanvas, mask2, mw2, mh2, neckTrimAdjust);
+                if (zoomSticker) {
+                    return {
+                        stickerCanvas: zoomSticker,
+                        segCache: { srcCanvas: zoomCanvas, maskArr: mask2, mw: mw2, mh: mh2 }
+                    };
+                }
+            }
+
+            const pass1Sticker = buildHeadNeckStickerFromMask(workCanvas, mask1, mw1, mh1, neckTrimAdjust);
+            if (pass1Sticker) {
+                return {
+                    stickerCanvas: pass1Sticker,
+                    segCache: { srcCanvas: workCanvas, maskArr: mask1, mw: mw1, mh: mh1 }
+                };
+            }
+
+            return {
+                stickerCanvas: extractHeadNeckFallbackCanvas(img, neckTrimAdjust),
+                segCache: null
+            };
+        }
+
+        // Fallback thuần HTML5 Canvas khi offline: flood-fill biên + nhận diện vùng mặt phía trên + keyhole giữ mặt & cổ, cắt sạch vai
+        function extractHeadNeckFallbackCanvas(img, neckTrimAdjust = 0) {
             const maxDim = 560;
             const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
             const sw = Math.max(1, Math.round(img.width * ratio));
@@ -2452,7 +2827,6 @@
             const imgData = wCtx.getImageData(0, 0, sw, sh);
             const data = imgData.data;
 
-            // 1. Lấy mẫu màu nền từ 4 góc & viền trên để flood-fill tách nền tự nhiên
             const sampleBgColors = [];
             const samplePoints = [
                 [2, 2], [sw - 3, 2], [2, Math.floor(sh * 0.35)], [sw - 3, Math.floor(sh * 0.35)],
@@ -2506,46 +2880,65 @@
                 if (y < sh - 1) pushSeed(x, y + 1);
             }
 
-            // 2. Tìm tâm vùng khuôn mặt (da người) ở nửa trên ảnh
             let skinSumX = 0, skinSumY = 0, skinCount = 0;
             let skinMinY = sh, skinMaxY = 0, skinMinX = sw, skinMaxX = 0;
-            for (let y = Math.floor(sh * 0.08); y < Math.floor(sh * 0.72); y++) {
-                for (let x = Math.floor(sw * 0.15); x < Math.floor(sw * 0.85); x++) {
+            let prevFaceWidth = 0;
+            const scanY0 = Math.floor(sh * 0.05);
+            const scanY1 = Math.floor(sh * 0.56);
+            const scanX0 = Math.floor(sw * 0.16);
+            const scanX1 = Math.floor(sw * 0.84);
+
+            for (let y = scanY0; y < scanY1; y++) {
+                let rowSumX = 0, rowCount = 0, rowMinX = sw, rowMaxX = 0;
+                for (let x = scanX0; x < scanX1; x++) {
                     const pos = y * sw + x;
                     if (visited[pos]) continue;
                     const idx = pos * 4;
                     const r = data[idx], g = data[idx + 1], b = data[idx + 2];
                     if (r > 90 && g > 40 && b > 20 && r > g && r > b && (r - g) > 12) {
-                        skinSumX += x;
-                        skinSumY += y;
-                        skinCount++;
-                        if (y < skinMinY) skinMinY = y;
-                        if (y > skinMaxY) skinMaxY = y;
-                        if (x < skinMinX) skinMinX = x;
-                        if (x > skinMaxX) skinMaxX = x;
+                        rowSumX += x;
+                        rowCount++;
+                        if (x < rowMinX) rowMinX = x;
+                        if (x > rowMaxX) rowMaxX = x;
                     }
+                }
+                if (rowCount > 4) {
+                    const rowWidth = rowMaxX - rowMinX + 1;
+                    if (skinCount > 90 && (y - skinMinY) > sh * 0.08 && prevFaceWidth > 0 && rowWidth > prevFaceWidth * 1.65) {
+                        break;
+                    }
+                    prevFaceWidth = prevFaceWidth > 0 ? (prevFaceWidth * 0.75 + rowWidth * 0.25) : rowWidth;
+                    skinSumX += rowSumX;
+                    skinSumY += rowCount * y;
+                    skinCount += rowCount;
+                    if (y < skinMinY) skinMinY = y;
+                    if (y > skinMaxY) skinMaxY = y;
+                    if (rowMinX < skinMinX) skinMinX = rowMinX;
+                    if (rowMaxX > skinMaxX) skinMaxX = rowMaxX;
                 }
             }
 
             let headCenterX = sw * 0.5;
-            let headCenterY = sh * 0.36;
+            let headCenterY = sh * 0.34;
             let headRx = sw * 0.34;
-            let headRy = sh * 0.36;
-            let chinY = sh * 0.58 - chinTrimAdjust * 1.4;
+            let headRy = sh * 0.32;
+            let faceW = sw * 0.36;
+            let faceH = sh * 0.34;
+            let chinY = sh * 0.52;
 
-            if (skinCount > 120) {
+            if (skinCount > 100) {
                 headCenterX = skinSumX / skinCount;
-                const faceH = Math.max(40, skinMaxY - skinMinY);
-                const faceW = Math.max(40, skinMaxX - skinMinX);
+                faceH = Math.max(36, skinMaxY - skinMinY);
+                faceW = Math.max(36, skinMaxX - skinMinX);
                 headCenterY = (skinMinY + skinMaxY) * 0.5 - faceH * 0.14;
-                headRx = Math.min(sw * 0.45, Math.max(faceW * 0.88, sw * 0.25));
-                headRy = Math.min(sh * 0.46, Math.max(faceH * 0.96, sh * 0.26));
-                chinY = Math.min(sh * 0.85, skinMaxY + faceH * 0.04 - chinTrimAdjust * 1.4);
+                headRx = Math.min(sw * 0.45, Math.max(faceW * 0.86, sw * 0.24));
+                headRy = Math.min(sh * 0.42, Math.max(faceH * 0.90, sh * 0.24));
+                chinY = Math.min(sh * 0.72, skinMaxY + faceH * 0.02);
             }
 
-            // 3. Áp dụng mặt nạ cắt sát đường viền hàm parabol (xóa sạch cổ & vai)
-            const halfJawW = headRx * 0.78;
-            const jawDepth = headRy * 0.55;
+            const trimPx = (neckTrimAdjust / 40) * (faceH * 0.28);
+            const neckBottomY = Math.min(sh - 4, chinY + faceH * 0.30 - trimPx);
+            const neckHalfW = Math.min(sw * 0.22, Math.max(faceW * 0.39, sw * 0.11));
 
             for (let y = 0; y < sh; y++) {
                 for (let x = 0; x < sw; x++) {
@@ -2560,70 +2953,27 @@
                     const dx = (x - headCenterX) / headRx;
                     const dy = (y - headCenterY) / headRy;
                     const distSq = dx * dx + dy * dy;
+                    const inHeadEllipse = distSq <= 1.04 && y <= chinY + faceH * 0.08;
 
-                    const normX = (x - headCenterX) / halfJawW;
-                    const jawBoundaryY = chinY - Math.pow(normX, 2) * jawDepth;
+                    const nx = Math.abs(x - headCenterX) / neckHalfW;
+                    const neckCurveY = neckBottomY - Math.pow(Math.min(1.2, nx), 2.4) * (faceH * 0.10);
+                    const inNeckCol = y >= headCenterY && nx <= 1.05 && y <= neckCurveY + 2;
 
-                    if (y > jawBoundaryY + 3 || distSq > 1.05) {
+                    if (!inHeadEllipse && !inNeckCol) {
                         data[idx] = 0;
-                    } else if (y > jawBoundaryY - 3) {
-                        const alphaFactor = 1 - (y - (jawBoundaryY - 3)) / 6;
-                        data[idx] = Math.round(255 * Math.max(0, Math.min(1, alphaFactor)));
-                    } else if (distSq > 0.92) {
-                        const alphaFactor = (1.05 - distSq) / 0.13;
+                    } else if (!inHeadEllipse && inNeckCol) {
+                        const hFactor = nx > 0.86 ? Math.max(0, (1.05 - nx) / 0.19) : 1;
+                        const vFactor = y > neckCurveY - 3 ? Math.max(0, (neckCurveY + 2 - y) / 5) : 1;
+                        data[idx] = Math.round(255 * Math.min(1, hFactor, vFactor));
+                    } else if (distSq > 0.92 && !inNeckCol) {
+                        const alphaFactor = (1.04 - distSq) / 0.12;
                         data[idx] = Math.round(255 * Math.max(0, Math.min(1, alphaFactor)));
                     }
                 }
             }
             wCtx.putImageData(imgData, 0, 0);
 
-            // 4. Auto-crop sát bounding box phần đầu
-            let minX = sw, minY = sh, maxX = 0, maxY = 0;
-            for (let y = 0; y < sh; y++) {
-                for (let x = 0; x < sw; x++) {
-                    if (data[(y * sw + x) * 4 + 3] > 35) {
-                        if (x < minX) minX = x;
-                        if (x > maxX) maxX = x;
-                        if (y < minY) minY = y;
-                        if (y > maxY) maxY = y;
-                    }
-                }
-            }
-
-            if (maxX <= minX || maxY <= minY) return workCanvas;
-
-            const pad = 12;
-            const cx0 = Math.max(0, minX - pad);
-            const cy0 = Math.max(0, minY - pad);
-            const cw = Math.min(sw - cx0, (maxX - minX) + pad * 2);
-            const ch = Math.min(sh - cy0, (maxY - minY) + pad * 2);
-
-            const cropped = document.createElement('canvas');
-            cropped.width = cw;
-            cropped.height = ch;
-            cropped.getContext('2d').drawImage(workCanvas, cx0, cy0, cw, ch, 0, 0, cw, ch);
-
-            // 5. Tạo viền sticker trắng kem 3.5px bao quanh
-            const stickerCanvas = document.createElement('canvas');
-            stickerCanvas.width = cw + 14;
-            stickerCanvas.height = ch + 14;
-            const sCtx = stickerCanvas.getContext('2d');
-
-            const sil = document.createElement('canvas');
-            sil.width = cw;
-            sil.height = ch;
-            const silCtx = sil.getContext('2d');
-            silCtx.drawImage(cropped, 0, 0);
-            silCtx.globalCompositeOperation = 'source-in';
-            silCtx.fillStyle = '#FFFBF6';
-            silCtx.fillRect(0, 0, cw, ch);
-
-            for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
-                sCtx.drawImage(sil, 7 + Math.cos(a) * 3.5, 7 + Math.sin(a) * 3.5);
-            }
-            sCtx.drawImage(cropped, 7, 7);
-
-            return stickerCanvas;
+            return cropToAlphaBounds(workCanvas, 35, 12);
         }
 
         function handleWeddingFaceUpload(slot, event) {
@@ -2632,35 +2982,52 @@
 
             const statusEl = document.getElementById(`wed-${slot}-status`);
             const labelEl = document.getElementById(`wed-${slot}-upload-label`);
+            const token = (weddingState[slot].uploadToken || 0) + 1;
+            weddingState[slot].uploadToken = token;
+
             if (statusEl) {
-                statusEl.textContent = "⏳ Đang cắt riêng phần đầu...";
+                statusEl.textContent = "⏳ Đang tách khuôn mặt & cổ (cắt bỏ phần thân dưới)...";
                 statusEl.classList.remove('hidden');
             }
 
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
-                img.onload = () => {
+                img.onload = async () => {
+                    if (weddingState[slot].uploadToken !== token) return;
+
                     weddingState[slot].rawImg = img;
+                    weddingState[slot].segCache = null;
                     weddingState[slot].scale = 1;
                     weddingState[slot].offsetX = 0;
                     weddingState[slot].offsetY = 0;
                     weddingState[slot].chinTrim = 0;
                     weddingState[slot].rotate = 0;
+                    resetWeddingControlsUI(slot);
 
-                    weddingState[slot].headImg = extractHeadStickerPureCanvas(img, 0);
-
-                    if (statusEl) statusEl.textContent = "✅ Đã cắt riêng phần đầu thành công!";
+                    weddingState[slot].headImg = extractHeadNeckFallbackCanvas(img, 0);
                     if (labelEl) labelEl.textContent = "Đổi ảnh khuôn mặt khác";
                     document.getElementById(`wed-${slot}-controls`).classList.remove('hidden');
                     renderWeddingCard();
+
+                    try {
+                        const result = await extractHeadNeckStickerAsync(img, weddingState[slot].chinTrim);
+                        if (weddingState[slot].uploadToken !== token) return;
+                        weddingState[slot].segCache = result.segCache;
+                        weddingState[slot].headImg = result.stickerCanvas;
+                        if (statusEl) statusEl.textContent = "✅ Đã cắt riêng khuôn mặt & cổ (bỏ vai trở xuống)!";
+                        renderWeddingCard();
+                    } catch (err) {
+                        if (weddingState[slot].uploadToken !== token) return;
+                        if (statusEl) statusEl.textContent = "✅ Đã cắt khuôn mặt & cổ (kéo Cắt cổ để tinh chỉnh)!";
+                    }
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        // --- VẼ ĐỒ CƯỚI ĐẬM CHẤT CONCEPT ĐỎ HUYẾT NHUNG – VÀNG ĐỒNG – KEM ĐÀO ---
+        // --- VẼ ĐỒ CƯỚI ĐẬM CHẤT CONCEPT ĐỎ THẪM NHUNG – VÀNG KIM – KEM NGỌC TRAI ---
         function drawPersonHead(ctx, person, cx, cy, targetW, targetH) {
             const img = (useAiHeadCutout && person.headImg) ? person.headImg : person.rawImg;
             ctx.save();
@@ -2670,15 +3037,15 @@
             if (!img) {
                 ctx.beginPath();
                 ctx.ellipse(0, 0, targetW * 0.36, targetH * 0.4, 0, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(245, 213, 188, 0.72)';
+                ctx.fillStyle = 'rgba(255, 246, 232, 0.16)';
                 ctx.fill();
                 ctx.lineWidth = 3;
-                ctx.strokeStyle = '#8F2D19';
+                ctx.strokeStyle = '#F0C684';
                 ctx.setLineDash([7, 6]);
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                ctx.fillStyle = '#52170C';
+                ctx.fillStyle = '#FFF4DE';
                 ctx.font = 'bold 23px "ZEE Display", "Be Vietnam Pro", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText('Tải ảnh mặt', 0, 8);
@@ -2696,8 +3063,8 @@
                 ctx.clip();
             }
 
-            ctx.shadowColor = 'rgba(43, 9, 4, 0.22)';
-            ctx.shadowBlur = 14;
+            ctx.shadowColor = 'rgba(12, 2, 2, 0.42)';
+            ctx.shadowBlur = 16;
             ctx.shadowOffsetY = 6;
             ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
             ctx.restore();
@@ -2709,7 +3076,7 @@
             ctx.scale(scale, scale);
 
             // Tia nét vẽ vàng tỏa nhẹ hai bên
-            ctx.strokeStyle = '#C88A55';
+            ctx.strokeStyle = '#F2C98A';
             ctx.lineWidth = 3.2;
             ctx.lineCap = 'round';
             const rays = [
@@ -2728,7 +3095,7 @@
             });
 
             // Dây treo trên
-            ctx.strokeStyle = '#B06E38';
+            ctx.strokeStyle = '#E8B872';
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(0, -18);
@@ -2736,7 +3103,7 @@
             ctx.stroke();
 
             // Tua rua vàng bên dưới
-            ctx.strokeStyle = '#C88A55';
+            ctx.strokeStyle = '#F2C98A';
             ctx.lineWidth = 4.5;
             ctx.beginPath();
             ctx.moveTo(-11, 114); ctx.lineTo(-11, 136);
@@ -2747,20 +3114,20 @@
                 { x: -11, y: 136 },
                 { x: 11, y: 146 }
             ].forEach(t => {
-                ctx.fillStyle = '#E8B88E';
-                ctx.strokeStyle = '#52170C';
+                ctx.fillStyle = '#F6D28B';
+                ctx.strokeStyle = '#1D0404';
                 ctx.lineWidth = 1.6;
                 ctx.beginPath();
                 ctx.arc(t.x, t.y, 6, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
 
-                ctx.fillStyle = '#9A0F14';
+                ctx.fillStyle = '#C81E25';
                 ctx.fillRect(t.x - 5.5, t.y + 5, 11, 4.5);
 
                 const tGrad = ctx.createLinearGradient(t.x, t.y + 9, t.x, t.y + 44);
-                tGrad.addColorStop(0, '#F5D5BC');
-                tGrad.addColorStop(0.5, '#C88A55');
-                tGrad.addColorStop(1, '#7D481E');
+                tGrad.addColorStop(0, '#FFF4D6');
+                tGrad.addColorStop(0.5, '#E8B872');
+                tGrad.addColorStop(1, '#A86927');
                 ctx.fillStyle = tGrad;
                 ctx.beginPath();
                 ctx.moveTo(t.x - 5, t.y + 9);
@@ -2773,11 +3140,11 @@
 
             // 4 cánh vòng lụa vàng kim
             const loopGrad = ctx.createLinearGradient(-60, 10, 60, 120);
-            loopGrad.addColorStop(0, '#FFF4D6');
-            loopGrad.addColorStop(0.45, '#E8B88E');
-            loopGrad.addColorStop(1, '#9E5B24');
+            loopGrad.addColorStop(0, '#FFF8DF');
+            loopGrad.addColorStop(0.45, '#F6CE7E');
+            loopGrad.addColorStop(1, '#C27E2E');
 
-            ctx.strokeStyle = '#4A1208';
+            ctx.strokeStyle = '#1D0404';
             ctx.lineWidth = 16;
             const loops = [[0, 32], [0, 96], [-32, 64], [32, 64]];
             loops.forEach(([lx, ly]) => {
@@ -2795,11 +3162,18 @@
             });
 
             // Ruy-băng đỏ ruby đan chéo
-            ctx.strokeStyle = '#9A0F14';
+            ctx.strokeStyle = '#C81E25';
             ctx.lineWidth = 14;
             ctx.beginPath();
             ctx.moveTo(-22, 42); ctx.lineTo(22, 86);
             ctx.moveTo(22, 42); ctx.lineTo(-22, 86);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(255, 168, 168, 0.5)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-20, 44); ctx.lineTo(20, 84);
+            ctx.moveTo(20, 44); ctx.lineTo(-20, 84);
             ctx.stroke();
 
             ctx.strokeStyle = loopGrad;
@@ -2816,21 +3190,21 @@
 
         function drawConceptWeddingDoodles(ctx, W, H) {
             ctx.save();
-            ctx.strokeStyle = '#8F2D19';
-            ctx.fillStyle = '#C88A55';
+            ctx.strokeStyle = 'rgba(246, 215, 158, 0.82)';
+            ctx.fillStyle = '#F6D28B';
             ctx.lineWidth = 2.6;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
 
             const m = 66;
-            const len = 32;
+            const len = 34;
             [
                 [m, m, 1, 1],
                 [W - m, m, -1, 1],
                 [m, H - m, 1, -1],
                 [W - m, H - m, -1, -1]
             ].forEach(([gx, gy, dx, dy]) => {
-                ctx.strokeStyle = '#B06E38';
+                ctx.strokeStyle = '#F0C78A';
                 ctx.beginPath();
                 ctx.moveTo(gx, gy + dy * len);
                 ctx.lineTo(gx, gy);
@@ -2838,12 +3212,12 @@
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(gx + dx * 12, gy + dy * 12, 3.5, 0, Math.PI * 2);
+                ctx.arc(gx + dx * 12, gy + dy * 12, 3.8, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // Trái tim có cánh tông đỏ huyết nhung bên trái
-            ctx.strokeStyle = '#8F2D19';
+            // Trái tim có cánh ép nhũ vàng bên trái
+            ctx.strokeStyle = 'rgba(246, 215, 158, 0.82)';
             ctx.save();
             ctx.translate(145, 395);
             ctx.beginPath();
@@ -2878,15 +3252,15 @@
             ctx.stroke();
             ctx.restore();
 
-            // Cặp nhẫn cưới vàng đồng
-            ctx.strokeStyle = '#B06E38';
+            // Cặp nhẫn cưới vàng sáng
+            ctx.strokeStyle = '#FCE7C3';
             ctx.beginPath(); ctx.arc(W - 148, 520, 16, 0, Math.PI * 2); ctx.stroke();
             ctx.beginPath(); ctx.arc(W - 126, 526, 16, 0, Math.PI * 2); ctx.stroke();
 
             // Bánh cưới 3 tầng
             ctx.save();
             ctx.translate(W - 150, 775);
-            ctx.strokeStyle = '#6E2012';
+            ctx.strokeStyle = '#F0C78A';
             ctx.strokeRect(-34, 22, 68, 24);
             ctx.strokeRect(-24, 2, 48, 20);
             ctx.strokeRect(-14, -14, 28, 16);
@@ -2911,10 +3285,10 @@
                 ctx.quadraticCurveTo(0, 272, 138, 240);
                 ctx.quadraticCurveTo(168, 85, 105, -24);
                 ctx.closePath();
-                ctx.fillStyle = 'rgba(255, 251, 246, 0.78)';
+                ctx.fillStyle = 'rgba(255, 250, 242, 0.24)';
                 ctx.fill();
                 ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#C88A55';
+                ctx.strokeStyle = '#F0C78A';
                 ctx.stroke();
             }
 
@@ -2931,16 +3305,16 @@
             ctx.closePath();
             ctx.fillStyle = dressColor;
             ctx.fill();
-            ctx.lineWidth = 3.8;
-            ctx.strokeStyle = '#4A1208';
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#C88A4B';
             ctx.stroke();
 
-            ctx.fillStyle = '#8F2D19';
+            ctx.fillStyle = '#B81D24';
             ctx.beginPath();
             ctx.roundRect(-52, 68, 104, 14, 7);
             ctx.fill();
 
-            ctx.strokeStyle = 'rgba(176, 110, 56, 0.35)';
+            ctx.strokeStyle = 'rgba(196, 136, 62, 0.42)';
             ctx.lineWidth = 2.2;
             [-50, -18, 18, 50].forEach(x => {
                 ctx.beginPath();
@@ -2950,12 +3324,12 @@
             });
 
             ctx.fillStyle = dressColor;
-            ctx.strokeStyle = '#4A1208';
+            ctx.strokeStyle = '#C88A4B';
             ctx.lineWidth = 3.2;
             ctx.beginPath(); ctx.ellipse(-82, 34, 24, 20, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.beginPath(); ctx.ellipse(82, 34, 24, 20, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-            ctx.strokeStyle = '#7D481E';
+            ctx.strokeStyle = '#D49A4E';
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(0, 122); ctx.quadraticCurveTo(-22, 174, -30, 206);
@@ -2969,21 +3343,26 @@
                 ctx.fillStyle = idx % 2 === 0 ? '#FFFBF6' : '#F5D5BC';
                 ctx.fill();
                 ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#8F2D19';
+                ctx.strokeStyle = '#9E1B1E';
                 ctx.stroke();
                 ctx.beginPath();
                 ctx.arc(fx, fy, 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#9A0F14';
+                ctx.fillStyle = '#C81E25';
                 ctx.fill();
             });
 
             ctx.restore();
         }
 
-        function drawGroomBody(ctx, cx, shoulderY, scale = 1, suitColor = '#3B0E07', tieColor = '#8F2D19') {
+        function drawGroomBody(ctx, cx, shoulderY, scale = 1, suitColor = '#181418', tieColor = '#C81E25') {
             ctx.save();
             ctx.translate(cx, shoulderY);
             ctx.scale(scale, scale);
+
+            const isLightSuit = suitColor === '#F4E3CE';
+            const outlineColor = isLightSuit ? '#D49A4E' : '#E8B872';
+            const lapelColor = isLightSuit ? '#C88A4B' : '#F0C78A';
+            const buttonColor = isLightSuit ? '#9E1B1E' : '#F0C78A';
 
             ctx.fillStyle = '#F3C7A4';
             ctx.beginPath();
@@ -2998,8 +3377,8 @@
             ctx.closePath();
             ctx.fillStyle = suitColor;
             ctx.fill();
-            ctx.lineWidth = 3.8;
-            ctx.strokeStyle = '#1D0603';
+            ctx.lineWidth = 3.2;
+            ctx.strokeStyle = outlineColor;
             ctx.stroke();
 
             ctx.beginPath();
@@ -3010,12 +3389,13 @@
             ctx.fillStyle = '#FFFBF6';
             ctx.fill();
             ctx.lineWidth = 2.2;
+            ctx.strokeStyle = outlineColor;
             ctx.stroke();
 
             ctx.beginPath();
             ctx.moveTo(-34, 14); ctx.lineTo(-60, 48); ctx.lineTo(0, 132);
             ctx.moveTo(34, 14); ctx.lineTo(60, 48); ctx.lineTo(0, 132);
-            ctx.strokeStyle = '#E8B88E';
+            ctx.strokeStyle = lapelColor;
             ctx.lineWidth = 2.8;
             ctx.stroke();
 
@@ -3028,13 +3408,13 @@
 
             ctx.beginPath();
             ctx.arc(44, 82, 9.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#FBECE0';
+            ctx.fillStyle = '#FFF8EB';
             ctx.fill();
-            ctx.strokeStyle = '#C88A55';
+            ctx.strokeStyle = outlineColor;
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            ctx.fillStyle = '#E8B88E';
+            ctx.fillStyle = buttonColor;
             [160, 202].forEach(y => {
                 ctx.beginPath(); ctx.arc(0, y, 4.8, 0, Math.PI * 2); ctx.fill();
             });
@@ -3042,13 +3422,13 @@
             ctx.restore();
         }
 
-        function drawAoDaiBody(ctx, cx, shoulderY, isFemale, scale = 1, robeColor = '#8F2D19') {
+        function drawAoDaiBody(ctx, cx, shoulderY, isFemale, scale = 1, robeColor = '#B81D24', symbolColor = '#FFE7B0') {
             ctx.save();
             ctx.translate(cx, shoulderY);
             ctx.scale(scale, scale);
 
             ctx.fillStyle = robeColor;
-            ctx.strokeStyle = '#E8B88E';
+            ctx.strokeStyle = '#FFE2A6';
             ctx.lineWidth = 3.2;
             ctx.beginPath();
             ctx.roundRect(-24, -10, 48, 28, 8);
@@ -3062,11 +3442,11 @@
             ctx.closePath();
             ctx.fillStyle = robeColor;
             ctx.fill();
-            ctx.lineWidth = 3.8;
-            ctx.strokeStyle = '#2B0904';
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#F6D28B';
             ctx.stroke();
 
-            ctx.fillStyle = '#F5D5BC';
+            ctx.fillStyle = symbolColor;
             ctx.font = 'bold 44px serif';
             ctx.textAlign = 'center';
             ctx.fillText('囍', 0, 114);
@@ -3074,7 +3454,7 @@
             ctx.beginPath();
             ctx.moveTo(0, 16);
             ctx.quadraticCurveTo(42, 38, 58, 116);
-            ctx.strokeStyle = '#E8B88E';
+            ctx.strokeStyle = '#FFE2A6';
             ctx.lineWidth = 2.8;
             ctx.stroke();
 
@@ -3084,8 +3464,8 @@
         function drawTiara(ctx, cx, topY) {
             ctx.save();
             ctx.translate(cx, topY);
-            ctx.strokeStyle = '#B06E38';
-            ctx.fillStyle = '#FFF4D6';
+            ctx.strokeStyle = '#D4963F';
+            ctx.fillStyle = '#FFE8A8';
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(-42, 16);
@@ -3105,13 +3485,13 @@
             const centerX = W / 2;
             const bodyY = 580;
 
-            if (isP1Male) drawGroomBody(ctx, centerX - 55, bodyY, 0.88, '#3B0E07', '#9A0F14');
+            if (isP1Male) drawGroomBody(ctx, centerX - 55, bodyY, 0.88, '#181418', '#C81E25');
             else drawBrideBody(ctx, centerX - 55, bodyY, 0.88, '#FFFBF6', true);
 
             ctx.save();
             ctx.translate(centerX + 52, bodyY + 56);
             ctx.rotate(-0.22);
-            if (isP2Male) drawGroomBody(ctx, 0, -50, 0.66, '#52170C', '#B06E38');
+            if (isP2Male) drawGroomBody(ctx, 0, -50, 0.66, isP1Male ? '#F4E3CE' : '#181418', isP1Male ? '#7A1418' : '#C81E25');
             else drawBrideBody(ctx, 0, -50, 0.66, '#FFFBF6', true);
             ctx.restore();
 
@@ -3127,10 +3507,10 @@
             const rightX = W * 0.65;
             const bodyY = 585;
 
-            if (isP1Male) drawGroomBody(ctx, leftX, bodyY, 0.86, '#3B0E07', '#9A0F14');
+            if (isP1Male) drawGroomBody(ctx, leftX, bodyY, 0.86, '#181418', '#C81E25');
             else drawBrideBody(ctx, leftX, bodyY, 0.86, '#FFFBF6', true);
 
-            if (isP2Male) drawGroomBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#52170C' : '#3B0E07', '#B06E38');
+            if (isP2Male) drawGroomBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#F4E3CE' : '#181418', isP1Male ? '#7A1418' : '#C81E25');
             else drawBrideBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#FFFBF6' : '#FBECE0', true);
 
             drawPersonHead(ctx, p1, leftX, 440, 295, 320);
@@ -3152,8 +3532,8 @@
             ].forEach(c => {
                 ctx.save();
                 ctx.translate(c.x, bodyY);
-                ctx.strokeStyle = '#3B0E07';
-                ctx.fillStyle = c.male ? '#FFFBF6' : '#FBECE0';
+                ctx.strokeStyle = '#E8B872';
+                ctx.fillStyle = c.male ? '#FFF9F0' : '#F7E3CA';
                 ctx.lineWidth = 3.5;
 
                 if (c.male) {
@@ -3167,7 +3547,7 @@
                     ctx.moveTo(-30, 15); ctx.lineTo(0, 118); ctx.lineTo(30, 15);
                     ctx.stroke();
 
-                    ctx.fillStyle = '#8F2D19';
+                    ctx.fillStyle = '#B81D24';
                     ctx.beginPath();
                     ctx.moveTo(0, 22); ctx.lineTo(-22, 12); ctx.lineTo(-22, 32); ctx.closePath();
                     ctx.moveTo(0, 22); ctx.lineTo(22, 12); ctx.lineTo(22, 32); ctx.closePath();
@@ -3181,7 +3561,7 @@
                     ctx.closePath();
                     ctx.fill(); ctx.stroke();
 
-                    ctx.strokeStyle = '#C88A55';
+                    ctx.strokeStyle = '#D49A4E';
                     ctx.beginPath();
                     ctx.moveTo(-54, 72); ctx.lineTo(54, 72);
                     ctx.stroke();
@@ -3199,20 +3579,20 @@
             const rightX = W * 0.65;
             const bodyY = 585;
 
-            drawAoDaiBody(ctx, leftX, bodyY, !isP1Male, 0.86, '#8F2D19');
-            drawAoDaiBody(ctx, rightX, bodyY, !isP2Male, 0.86, isP1Male === isP2Male ? '#B06E38' : '#6E2012');
+            drawAoDaiBody(ctx, leftX, bodyY, !isP1Male, 0.86, '#B81D24', '#FFE7B0');
+            drawAoDaiBody(ctx, rightX, bodyY, !isP2Male, 0.86, '#E6B96E', '#9E1B1E');
 
             drawPersonHead(ctx, p1, leftX, 440, 295, 320);
             drawPersonHead(ctx, p2, rightX, 432, 295, 320);
 
             [
-                { x: leftX, y: 302, female: !isP1Male },
-                { x: rightX, y: 294, female: !isP2Male }
+                { x: leftX, y: 302, female: !isP1Male, fill: '#A81B22' },
+                { x: rightX, y: 294, female: !isP2Male, fill: '#C6913E' }
             ].forEach(h => {
                 ctx.save();
                 ctx.translate(h.x, h.y);
-                ctx.fillStyle = '#6E2012';
-                ctx.strokeStyle = '#E8B88E';
+                ctx.fillStyle = h.fill;
+                ctx.strokeStyle = '#FFE2A6';
                 ctx.lineWidth = 3.5;
                 if (h.female) {
                     ctx.beginPath();
@@ -3237,15 +3617,24 @@
             const isP1Male = (weddingState.p1.gender || '').toLowerCase() === 'nam';
             const isP2Male = (weddingState.p2.gender || '').toLowerCase() === 'nam';
 
-            // 1. Nền giấy mỹ thuật Kem Đào ánh đồng
+            // 1. Nền giấy mỹ thuật Đỏ Đậm Sẫm sang trọng (Velvet Crimson)
             const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-            bgGrad.addColorStop(0, '#FDF2E7');
-            bgGrad.addColorStop(0.55, '#FBECE0');
-            bgGrad.addColorStop(1, '#F5D5BC');
+            bgGrad.addColorStop(0, '#5B110E');
+            bgGrad.addColorStop(0.45, '#420B0A');
+            bgGrad.addColorStop(1, '#260505');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            ctx.strokeStyle = 'rgba(59, 14, 7, 0.025)';
+            // Vầng sáng ấm nhẹ phía sau cặp đôi
+            const glowGrad = ctx.createRadialGradient(W / 2, 620, 40, W / 2, 620, 500);
+            glowGrad.addColorStop(0, 'rgba(182, 54, 34, 0.30)');
+            glowGrad.addColorStop(0.55, 'rgba(110, 22, 16, 0.12)');
+            glowGrad.addColorStop(1, 'rgba(38, 5, 5, 0)');
+            ctx.fillStyle = glowGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Vân lụa chéo ánh vàng kim tinh tế
+            ctx.strokeStyle = 'rgba(246, 210, 139, 0.035)';
             ctx.lineWidth = 1.5;
             for (let i = -H; i < W; i += 22) {
                 ctx.beginPath();
@@ -3254,38 +3643,55 @@
                 ctx.stroke();
             }
 
-            // Viền đôi Đỏ Huyết Nhung & Vàng Đồng
-            ctx.strokeStyle = '#4A1208';
-            ctx.lineWidth = 8;
+            // Viền đôi Vàng Kim sang trọng
+            const goldFrameGrad = ctx.createLinearGradient(0, 0, W, H);
+            goldFrameGrad.addColorStop(0, '#FCE4B0');
+            goldFrameGrad.addColorStop(0.35, '#D49A4E');
+            goldFrameGrad.addColorStop(0.7, '#FBE2AC');
+            goldFrameGrad.addColorStop(1, '#B4762F');
+
+            ctx.strokeStyle = goldFrameGrad;
+            ctx.lineWidth = 7;
             ctx.strokeRect(38, 38, W - 76, H - 76);
 
-            ctx.strokeStyle = '#C88A55';
-            ctx.lineWidth = 2.5;
-            ctx.strokeRect(52, 52, W - 104, H - 104);
+            ctx.strokeStyle = 'rgba(246, 210, 139, 0.62)';
+            ctx.lineWidth = 2.2;
+            ctx.strokeRect(54, 54, W - 108, H - 108);
 
             drawConceptWeddingDoodles(ctx, W, H);
 
             // 2. Móc treo nút thắt lụa vàng kim & ruy-băng đỏ ruby ở trên đầu thiệp
             drawHangingRubyGoldKnot(ctx, W / 2, 54, 0.85);
 
-            // 3. Tiêu đề lớn: THIỆP HỶ TRĂM HỌ
+            // 3. Tiêu đề lớn ép nhũ vàng: THIỆP HỶ TRĂM HỌ
+            const titleGrad = ctx.createLinearGradient(0, 210, 0, 276);
+            titleGrad.addColorStop(0, '#FFF8E3');
+            titleGrad.addColorStop(0.55, '#F6D28B');
+            titleGrad.addColorStop(1, '#D99B4E');
+
+            ctx.save();
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#3B0E07';
+            ctx.shadowColor = 'rgba(16, 2, 2, 0.55)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 3;
+            ctx.fillStyle = titleGrad;
             ctx.font = '800 54px "ZEE Display", "Cormorant Garamond", serif';
             ctx.fillText('THIỆP HỶ TRĂM HỌ', W / 2, 266);
+            ctx.restore();
 
-            ctx.strokeStyle = 'rgba(74, 18, 8, 0.35)';
+            ctx.strokeStyle = 'rgba(246, 210, 139, 0.45)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(220, 286);
             ctx.lineTo(W - 220, 286);
             ctx.stroke();
 
-            ctx.fillStyle = '#8F2D19';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#F6D28B';
             ctx.font = 'bold 26px serif';
             ctx.fillText('囍', W / 2, 314);
 
-            // 4. Minh họa đồ cưới & 2 đầu người cắt rời không khung
+            // 4. Minh họa đồ cưới & 2 khuôn mặt + cổ
             if (weddingState.style === 'carry') {
                 drawCarryPoseScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
             } else if (weddingState.style === 'chibi') {
@@ -3296,29 +3702,33 @@
                 drawAoDaiCoupleScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
             }
 
-            // 5. Lời báo tin chuẩn theo mẫu
+            // 5. Lời báo tin tông Kem Ngọc Trai & Vàng Kim
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#2B0904';
+            ctx.fillStyle = '#FBECE0';
             ctx.font = '700 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Gửi GENZEES,', W / 2, 955);
 
-            ctx.fillStyle = '#3B0E07';
+            ctx.fillStyle = '#F6D28B';
             ctx.font = '800 34px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('TRÂN TRỌNG BÁO TIN', W / 2, 1002);
             ctx.fillText('LỄ THÀNH HÔN CỦA:', W / 2, 1048);
 
-            // 6. Khung bo góc viền Đỏ Huyết Nhung nền Kem Sáng chứa tên viết tay
+            // 6. Khung bo góc nền Kem Ngọc Trai viền Vàng Kim chứa tên viết tay
             const boxX = 110;
             const boxY = 1084;
             const boxW = W - 220;
             const boxH = 128;
 
-            ctx.fillStyle = '#FFFBF6';
-            ctx.strokeStyle = '#4A1208';
+            const ribbonGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+            ribbonGrad.addColorStop(0, '#FFFBF4');
+            ribbonGrad.addColorStop(1, '#FBEBD8');
+
+            ctx.fillStyle = ribbonGrad;
+            ctx.strokeStyle = '#E8B872';
             ctx.lineWidth = 4;
-            ctx.shadowColor = 'rgba(43, 9, 4, 0.14)';
-            ctx.shadowBlur = 16;
-            ctx.shadowOffsetY = 6;
+            ctx.shadowColor = 'rgba(14, 2, 2, 0.45)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 8;
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, 26);
             else ctx.rect(boxX, boxY, boxW, boxH);
@@ -3327,16 +3737,31 @@
             ctx.shadowOffsetY = 0;
             ctx.stroke();
 
+            ctx.strokeStyle = 'rgba(196, 136, 62, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(boxX + 8, boxY + 8, boxW - 16, boxH - 16, 20);
+            else ctx.rect(boxX + 8, boxY + 8, boxW - 16, boxH - 16);
+            ctx.stroke();
+
             const short1 = getShortGivenName(weddingState.p1.name) || 'Bạn';
             const short2 = getShortGivenName(weddingState.p2.name) || 'Nửa kia';
-            const nameCenterY = boxY + 80;
+            const maxNameW = boxW / 2 - 68;
+            let nameFontSize = 60;
+            while (nameFontSize > 38) {
+                ctx.font = `700 ${nameFontSize}px "Dancing Script", cursive`;
+                if (ctx.measureText(short1).width <= maxNameW && ctx.measureText(short2).width <= maxNameW) break;
+                nameFontSize -= 2;
+            }
+            const nameCenterY = boxY + 66 + nameFontSize * 0.24;
 
-            ctx.fillStyle = '#8F2D19';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#9E1B1E';
             ctx.font = 'bold 42px serif';
-            ctx.fillText('囍', W / 2, nameCenterY - 2);
+            ctx.fillText('囍', W / 2, boxY + 78);
 
-            ctx.fillStyle = '#1D0603';
-            ctx.font = '700 60px "Dancing Script", cursive';
+            ctx.fillStyle = '#2E0806';
+            ctx.font = `700 ${nameFontSize}px "Dancing Script", cursive`;
             ctx.textAlign = 'right';
             ctx.fillText(short1, W / 2 - 48, nameCenterY);
 
@@ -3345,23 +3770,23 @@
 
             // 7. Hai dòng Địa điểm & Thời gian cố định
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#1D0603';
+            ctx.fillStyle = '#FFF7EB';
             ctx.font = '800 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Tại dinh thự ZEE', W / 2, 1286);
 
-            ctx.fillStyle = '#52170C';
+            ctx.fillStyle = '#F3C88B';
             ctx.font = '700 30px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Thời gian: asap giúp em nha team', W / 2, 1336);
 
             // 8. Chân thiệp: LÀM ZÂU TRĂM HỌ
-            ctx.strokeStyle = 'rgba(176, 110, 56, 0.45)';
+            ctx.strokeStyle = 'rgba(246, 210, 139, 0.4)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(310, 1412);
             ctx.lineTo(W - 310, 1412);
             ctx.stroke();
 
-            ctx.fillStyle = '#4A1208';
+            ctx.fillStyle = '#F6D28B';
             ctx.font = '800 30px "ZEE Display", "Cormorant Garamond", serif';
             ctx.fillText('LÀM ZÂU TRĂM HỌ', W / 2, 1468);
 
