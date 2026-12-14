@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,9 @@
     <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&display=swap"
+        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Canvas Confetti -->
@@ -52,10 +55,8 @@
         /* Khai báo Font thương hiệu ZEE Display */
         @font-face {
             font-family: 'ZEE Display';
-            src: local('ZEE Display Medium'), local('ZEE Display'),
-                 url('./ZEEDisplay-Medium.ttf') format('truetype'),
-                 url('./ZEE Display.ttf') format('truetype');
-            font-weight: 400 800;
+            src: url('./ZEE%20Display.ttf') format('truetype');
+            font-weight: 100 900;
             font-style: normal;
             font-display: swap;
         }
@@ -93,39 +94,74 @@
             border: 1.5px solid #E8B88E;
             box-shadow: 0 10px 24px rgba(43, 9, 4, 0.38), inset 0 1px 1px rgba(255, 243, 232, 0.35);
         }
+
         .crimson-action-btn:hover:not(:disabled) {
             background: linear-gradient(135deg, #9C311D 0%, #5E180B 55%, #2E0904 100%);
             transform: translateY(-2px);
             box-shadow: 0 14px 28px rgba(43, 9, 4, 0.5);
         }
+
         .crimson-action-btn:disabled {
             opacity: 0.65;
             cursor: not-allowed;
         }
 
         @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(1.2deg); }
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(1.2deg);
+            }
         }
+
         .animate-float-slow {
             animation: floatSlow 4.5s ease-in-out infinite;
         }
 
         @keyframes shakeTube {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            20% { transform: rotate(-14deg) scale(1.06); }
-            40% { transform: rotate(14deg) scale(1.06); }
-            60% { transform: rotate(-10deg) scale(1.04); }
-            80% { transform: rotate(10deg) scale(1.04); }
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            20% {
+                transform: rotate(-14deg) scale(1.06);
+            }
+
+            40% {
+                transform: rotate(14deg) scale(1.06);
+            }
+
+            60% {
+                transform: rotate(-10deg) scale(1.04);
+            }
+
+            80% {
+                transform: rotate(10deg) scale(1.04);
+            }
         }
+
         .animate-shake-tube {
             animation: shakeTube 0.45s ease-in-out infinite;
         }
 
         @keyframes revealPop {
-            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
         .animate-reveal {
             animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -133,53 +169,82 @@
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
         }
+
         .custom-scrollbar::-webkit-scrollbar-track {
             background: rgba(232, 184, 142, 0.35);
             border-radius: 8px;
         }
+
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background: rgba(82, 23, 12, 0.6);
             border-radius: 8px;
         }
+
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #2B0904;
         }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-crimson-900 selection:text-gold-100">
 
     <!-- Trình phát âm thanh nền nội bộ -->
-    <audio id="local-bgm-audio" preload="auto" loop></audio>
+    <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop></audio>
 
     <!-- Header tối giản với Logo ZEEX Geometric -->
     <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2 z-20">
-        <button type="button" onclick="switchPage('oracle')" class="flex items-center gap-3 text-left cursor-pointer group">
-            <div class="h-11 px-3 rounded-xl bg-crimson-900 border-2 border-crimson-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+        <button type="button" onclick="switchPage('oracle')"
+            class="flex items-center gap-3 text-left cursor-pointer group">
+            <div
+                class="h-11 px-3 rounded-xl bg-crimson-900 border-2 border-crimson-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                 <!-- Logo ZEEX Geometric Wordmark -->
-                <svg viewBox="0 0 260 110" class="h-7 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZEEX Logo">
+                <svg viewBox="0 0 260 110" class="h-7 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="ZEEX Logo">
                     <defs>
-                        <linearGradient id="zeexGoldLogo" x1="0" y1="0" x2="260" y2="110" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFFBF6"/>
-                            <stop offset="55%" stop-color="#FBECE0"/>
-                            <stop offset="100%" stop-color="#E8B88E"/>
+                        <linearGradient id="zeexGoldLogo" x1="0" y1="0" x2="260" y2="110"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFBF6" />
+                            <stop offset="55%" stop-color="#FBECE0" />
+                            <stop offset="100%" stop-color="#E8B88E" />
                         </linearGradient>
                     </defs>
                     <!-- Chữ Z với vết khuyết V bên eo trái -->
-                    <path d="M8 26 H58 L32 55 L58 84 H8 V71 H34 L16 55 L34 39 H8 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M8 26 H58 L32 55 L58 84 H8 V71 H34 L16 55 L34 39 H8 Z" fill="url(#zeexGoldLogo)" />
                     <!-- Chữ E thứ nhất -->
-                    <path d="M72 26 H118 V39 H86 V49 H111 V61 H86 V71 H118 V84 H72 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M72 26 H118 V39 H86 V49 H111 V61 H86 V71 H118 V84 H72 Z" fill="url(#zeexGoldLogo)" />
                     <!-- Chữ E thứ hai -->
-                    <path d="M132 26 H178 V39 H146 V49 H171 V61 H146 V71 H178 V84 H132 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M132 26 H178 V39 H146 V49 H171 V61 H146 V71 H178 V84 H132 Z" fill="url(#zeexGoldLogo)" />
                     <!-- Chữ X cỡ lớn ngắt quãng tại tâm -->
-                    <path d="M190 8 H207 L252 102 H235 Z" fill="url(#zeexGoldLogo)"/>
-                    <path d="M235 8 H252 L231 46 H214 Z" fill="url(#zeexGoldLogo)"/>
-                    <path d="M211 64 H228 L207 102 H190 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M190 8 H207 L252 102 H235 Z" fill="url(#zeexGoldLogo)" />
+                    <path d="M235 8 H252 L231 46 H214 Z" fill="url(#zeexGoldLogo)" />
+                    <path d="M211 64 H228 L207 102 H190 Z" fill="url(#zeexGoldLogo)" />
                 </svg>
             </div>
             <div>
                 <span class="text-xs font-extrabold tracking-[0.22em] uppercase text-crimson-800 block">ZEE</span>
                 <span class="text-sm font-serif italic font-bold text-crimson-950">10 Years of Weaving Wife-Style</span>
             </div>
+        </button>
+
+        <!-- Nút Bật / Tắt nhạc nền góc trên bên phải -->
+        <button type="button" id="header-audio-toggle-btn" onclick="toggleBackgroundMusic()"
+            aria-label="Bật nhạc nền" title="Bật nhạc nền" aria-pressed="false"
+            class="w-11 h-11 rounded-xl border-2 border-crimson-900/40 bg-gold-50/90 hover:bg-white text-crimson-900 shadow-md transition-all cursor-pointer shrink-0 flex items-center justify-center">
+            <!-- Icon loa đang bật nhạc -->
+            <svg id="header-audio-icon-on" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <!-- Icon loa gạch chéo (tắt nhạc) -->
+            <svg id="header-audio-icon-off" viewBox="0 0 24 24" class="w-5 h-5" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M3 3l18 18" />
+            </svg>
         </button>
     </header>
 
@@ -191,111 +256,163 @@
         <!-- Hero Section -->
         <section class="text-center mb-6 sm:mb-8 relative w-full">
             <!-- Nút Thắt Lụa Vàng Kim & Ruy-Băng Đỏ Ruby kèm Tua Rua -->
-            <div class="w-28 h-32 sm:w-32 sm:h-36 mx-auto mb-2 animate-float-slow relative flex items-center justify-center">
+            <div
+                class="w-28 h-32 sm:w-32 sm:h-36 mx-auto mb-2 animate-float-slow relative flex items-center justify-center">
                 <div class="absolute inset-2 bg-crimson-800/15 rounded-full blur-xl"></div>
-                <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-[0_14px_20px_rgba(43,9,4,0.42)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nút thắt lụa vàng kim và ruy băng đỏ ruby">
+                <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-[0_14px_20px_rgba(43,9,4,0.42)]" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Nút thắt lụa vàng kim và ruy băng đỏ ruby">
                     <defs>
-                        <linearGradient id="goldSilkMain" x1="20" y1="15" x2="200" y2="205" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFF7DC"/>
-                            <stop offset="28%" stop-color="#F2C36B"/>
-                            <stop offset="58%" stop-color="#C9832B"/>
-                            <stop offset="85%" stop-color="#F6D07C"/>
-                            <stop offset="100%" stop-color="#7B4312"/>
+                        <linearGradient id="goldSilkMain" x1="20" y1="15" x2="200" y2="205"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF7DC" />
+                            <stop offset="28%" stop-color="#F2C36B" />
+                            <stop offset="58%" stop-color="#C9832B" />
+                            <stop offset="85%" stop-color="#F6D07C" />
+                            <stop offset="100%" stop-color="#7B4312" />
                         </linearGradient>
-                        <linearGradient id="goldSilkHighlight" x1="40" y1="10" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-                            <stop offset="50%" stop-color="#FCE1A2" stop-opacity="0.25"/>
-                            <stop offset="100%" stop-color="#6B350C" stop-opacity="0.5"/>
+                        <linearGradient id="goldSilkHighlight" x1="40" y1="10" x2="180" y2="180"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+                            <stop offset="50%" stop-color="#FCE1A2" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#6B350C" stop-opacity="0.5" />
                         </linearGradient>
-                        <linearGradient id="rubyRibbonGrad" x1="65" y1="65" x2="155" y2="155" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#DF2A2A"/>
-                            <stop offset="48%" stop-color="#9A0F14"/>
-                            <stop offset="100%" stop-color="#4A0406"/>
+                        <linearGradient id="rubyRibbonGrad" x1="65" y1="65" x2="155" y2="155"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#DF2A2A" />
+                            <stop offset="48%" stop-color="#9A0F14" />
+                            <stop offset="100%" stop-color="#4A0406" />
                         </linearGradient>
                         <linearGradient id="tasselGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#FBE09B"/>
-                            <stop offset="45%" stop-color="#C87E28"/>
-                            <stop offset="100%" stop-color="#783D10"/>
+                            <stop offset="0%" stop-color="#FBE09B" />
+                            <stop offset="45%" stop-color="#C87E28" />
+                            <stop offset="100%" stop-color="#783D10" />
                         </linearGradient>
                     </defs>
 
-                    <path d="M98 158 V182" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M124 158 V196" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M98 158 V182" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round" />
+                    <path d="M124 158 V196" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round" />
 
-                    <circle cx="98" cy="184" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2"/>
-                    <rect x="91.5" y="191" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)"/>
-                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="url(#tasselGrad)" stroke="#5E2B10" stroke-width="1"/>
-                    <path d="M95 198 L90 237 M98 198 V238 M101 198 L106 237" stroke="#FFF6D6" stroke-width="1.1" stroke-opacity="0.65"/>
+                    <circle cx="98" cy="184" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2" />
+                    <rect x="91.5" y="191" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)" />
+                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="url(#tasselGrad)"
+                        stroke="#5E2B10" stroke-width="1" />
+                    <path d="M95 198 L90 237 M98 198 V238 M101 198 L106 237" stroke="#FFF6D6" stroke-width="1.1"
+                        stroke-opacity="0.65" />
 
-                    <circle cx="124" cy="198" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2"/>
-                    <rect x="117.5" y="205" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)"/>
-                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="url(#tasselGrad)" stroke="#5E2B10" stroke-width="1"/>
-                    <path d="M121 212 L116 251 M124 212 V252 M127 212 L132 251" stroke="#FFF6D6" stroke-width="1.1" stroke-opacity="0.65"/>
+                    <circle cx="124" cy="198" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2" />
+                    <rect x="117.5" y="205" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)" />
+                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="url(#tasselGrad)"
+                        stroke="#5E2B10" stroke-width="1" />
+                    <path d="M121 212 L116 251 M124 212 V252 M127 212 L132 251" stroke="#FFF6D6" stroke-width="1.1"
+                        stroke-opacity="0.65" />
 
-                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
-                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z"
+                        stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round" />
+                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z"
+                        stroke="url(#goldSilkHighlight)" stroke-width="4" />
 
-                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
-                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z"
+                        stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round" />
+                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z"
+                        stroke="url(#goldSilkHighlight)" stroke-width="4" />
 
-                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
-                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z"
+                        stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round" />
+                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z"
+                        stroke="url(#goldSilkHighlight)" stroke-width="4" />
 
-                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
-                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z"
+                        stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round" />
+                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z"
+                        stroke="url(#goldSilkHighlight)" stroke-width="4" />
 
-                    <path d="M84 64 L136 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round"/>
-                    <path d="M84 64 L136 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.45" stroke-linecap="round"/>
-                    <path d="M136 64 L84 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round"/>
-                    <path d="M136 64 L84 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round"/>
+                    <path d="M84 64 L136 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round" />
+                    <path d="M84 64 L136 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.45"
+                        stroke-linecap="round" />
+                    <path d="M136 64 L84 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round" />
+                    <path d="M136 64 L84 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.55"
+                        stroke-linecap="round" />
 
-                    <path d="M80 68 C94 52, 126 52, 140 68" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
-                    <path d="M80 112 C94 128, 126 128, 140 112" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
-                    <path d="M78 72 C68 84, 68 96, 78 108" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
-                    <path d="M142 72 C152 84, 152 96, 142 108" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M80 68 C94 52, 126 52, 140 68" stroke="url(#goldSilkMain)" stroke-width="12"
+                        stroke-linecap="round" />
+                    <path d="M80 112 C94 128, 126 128, 140 112" stroke="url(#goldSilkMain)" stroke-width="12"
+                        stroke-linecap="round" />
+                    <path d="M78 72 C68 84, 68 96, 78 108" stroke="url(#goldSilkMain)" stroke-width="12"
+                        stroke-linecap="round" />
+                    <path d="M142 72 C152 84, 152 96, 142 108" stroke="url(#goldSilkMain)" stroke-width="12"
+                        stroke-linecap="round" />
                 </svg>
             </div>
 
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
                 <span>GIEO QUẺ SE ZUYÊN</span>
             </div>
 
             <!-- Artwork Concept: LÀM ZÂU TRĂM HỌ (chữ Z, Song Hỷ trong Ọ, không có sao trên chữ) -->
             <div class="max-w-lg mx-auto my-2 px-2 relative group">
-                <svg id="concept-typo-svg" viewBox="0 0 760 270" class="w-full h-auto drop-shadow-[0_6px_14px_rgba(43,9,4,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LÀM ZÂU TRĂM HỌ">
+                <svg id="concept-typo-svg" viewBox="0 0 760 270"
+                    class="w-full h-auto drop-shadow-[0_6px_14px_rgba(43,9,4,0.28)]" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LÀM ZÂU TRĂM HỌ">
                     <defs>
-                        <linearGradient id="crimsonTypoGrad" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#8F2D19"/>
-                            <stop offset="50%" stop-color="#4A1208"/>
-                            <stop offset="100%" stop-color="#1D0603"/>
+                        <linearGradient id="crimsonTypoGrad" x1="0" y1="0" x2="0" y2="270"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8F2D19" />
+                            <stop offset="50%" stop-color="#4A1208" />
+                            <stop offset="100%" stop-color="#1D0603" />
                         </linearGradient>
                     </defs>
                     <!-- Dòng 1: LÀM ZÂU -->
-                    <path d="M88 26 V112 H126 C138 112 144 103 144 94 C144 85 137 78 128 78 C120 78 115 84 115 91" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M164 112 L192 28 L220 112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M166 95 C176 114 208 114 218 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M180 12 L198 20" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M242 112 V28 L280 94 L318 28 V112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M88 26 V112 H126 C138 112 144 103 144 94 C144 85 137 78 128 78 C120 78 115 84 115 91"
+                        stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M164 112 L192 28 L220 112" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M166 95 C176 114 208 114 218 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5"
+                        stroke-linecap="round" />
+                    <path d="M180 12 L198 20" stroke="url(#crimsonTypoGrad)" stroke-width="7.5"
+                        stroke-linecap="round" />
+                    <path d="M242 112 V28 L280 94 L318 28 V112" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" stroke-linejoin="round" />
 
-                    <path d="M376 38 C376 28 384 28 394 28 H446 L378 112 H436 C446 112 450 105 444 99" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M376 38 C376 28 384 28 394 28 H446 L378 112 H436 C446 112 450 105 444 99"
+                        stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"
+                        stroke-linejoin="round" />
 
-                    <path d="M466 112 L494 28 L522 112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M468 95 C478 114 510 114 520 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M482 18 L494 9 L506 18" stroke="url(#crimsonTypoGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M466 112 L494 28 L522 112" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M468 95 C478 114 510 114 520 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5"
+                        stroke-linecap="round" />
+                    <path d="M482 18 L494 9 L506 18" stroke="url(#crimsonTypoGrad)" stroke-width="7"
+                        stroke-linecap="round" stroke-linejoin="round" />
 
-                    <path d="M546 28 V84 C546 105 562 114 580 114 C598 114 614 105 614 84 V28" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M546 28 V84 C546 105 562 114 580 114 C598 114 614 105 614 84 V28"
+                        stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" />
 
                     <!-- Dòng 2: TRĂM HỌ -->
-                    <path d="M62 152 H122 M92 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M144 236 V152 H178 C196 152 206 162 206 175 C206 188 196 197 178 197 H144 M172 197 L208 236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M228 236 L256 152 L284 236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M230 219 C240 238 272 238 282 219" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M244 134 C250 143 262 143 268 134" stroke="url(#crimsonTypoGrad)" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M308 236 V152 L346 218 L384 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M442 152 V236 M504 152 V236 M442 194 H504" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
-                    <circle cx="578" cy="194" r="44" stroke="url(#crimsonTypoGrad)" stroke-width="8.5"/>
-                    <path d="M556 172 H573 L556 184 H573 M583 172 H600 L583 184 H600 M556 193 H573 M556 200 H570 M556 207 H573 M583 193 H600 M586 200 H600 M583 207 H600 M570 200 H586 M556 215 H573 M583 215 H600" stroke="url(#crimsonTypoGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="578" cy="252" r="5.5" fill="url(#crimsonTypoGrad)"/>
+                    <path d="M62 152 H122 M92 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" />
+                    <path
+                        d="M144 236 V152 H178 C196 152 206 162 206 175 C206 188 196 197 178 197 H144 M172 197 L208 236"
+                        stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M228 236 L256 152 L284 236" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M230 219 C240 238 272 238 282 219" stroke="url(#crimsonTypoGrad)" stroke-width="7.5"
+                        stroke-linecap="round" />
+                    <path d="M244 134 C250 143 262 143 268 134" stroke="url(#crimsonTypoGrad)" stroke-width="7"
+                        stroke-linecap="round" />
+                    <path d="M308 236 V152 L346 218 L384 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M442 152 V236 M504 152 V236 M442 194 H504" stroke="url(#crimsonTypoGrad)" stroke-width="9"
+                        stroke-linecap="round" />
+                    <circle cx="578" cy="194" r="44" stroke="url(#crimsonTypoGrad)" stroke-width="8.5" />
+                    <path
+                        d="M556 172 H573 L556 184 H573 M583 172 H600 L583 184 H600 M556 193 H573 M556 200 H570 M556 207 H573 M583 193 H600 M586 200 H600 M583 207 H600 M570 200 H586 M556 215 H573 M583 215 H600"
+                        stroke="url(#crimsonTypoGrad)" stroke-width="4.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <circle cx="578" cy="252" r="5.5" fill="url(#crimsonTypoGrad)" />
                 </svg>
             </div>
 
@@ -303,7 +420,8 @@
                 Se Zuyên Trăm Họ
             </h1>
 
-            <div class="mt-3 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed space-y-1">
+            <div
+                class="mt-3 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed space-y-1">
                 <p>Cưới ZEE một mình thì vui, cả làng cùng cưới thì vui nhiều nhiều!</p>
                 <p>Gieo quẻ se zuyên: chia đôi deadline, nhân đôi hỷ sự!</p>
                 <p>Đừng lướt qua nhau nữa, tìm “nửa kia” của mình đi!</p>
@@ -315,43 +433,44 @@
             <div class="grid grid-cols-1 md:grid-cols-11 gap-6 items-start">
 
                 <!-- Cột 1: Bạn -->
-                <div class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
+                <div
+                    class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
                     <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">1</span>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span
+                                class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">1</span>
                             Bạn
                         </span>
                     </div>
 
                     <div class="relative">
                         <div class="relative">
-                            <input
-                                type="text"
-                                id="user-name"
-                                autocomplete="off"
-                                onfocus="openDropdown('user')"
-                                oninput="filterDropdown('user')"
-                                placeholder="Bấm để chọn hoặc gõ tên..."
-                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all"
-                            >
-                            <button type="button" onclick="toggleDropdown('user')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
+                            <input type="text" id="user-name" autocomplete="off" onfocus="openDropdown('user')"
+                                oninput="filterDropdown('user')" placeholder="Bấm để chọn hoặc gõ tên..."
+                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all">
+                            <button type="button" onclick="toggleDropdown('user')"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
                                 <i data-lucide="chevron-down" class="w-4 h-4"></i>
                             </button>
                         </div>
-                        <div id="user-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        <div id="user-dropdown"
+                            class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-crimson-950 mb-1.5">Phòng ban (Department)</label>
-                        <select id="user-dept" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
+                        <select id="user-dept"
+                            class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
                             <option value="">Chọn Department</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-crimson-950 mb-1.5">Giới tính</label>
-                        <select id="user-gender" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
+                        <select id="user-gender"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
                             <option value="Nữ">Nữ</option>
                             <option value="Nam">Nam</option>
                             <option value="Khác">Khác</option>
@@ -361,49 +480,51 @@
 
                 <!-- Biểu tượng Song Hỷ ZEE ở giữa -->
                 <div class="md:col-span-1 flex flex-col items-center justify-center py-2 md:pt-24">
-                    <div id="center-emblem" class="w-14 h-14 rounded-2xl bg-crimson-900 border-2 border-crimson-950 text-gold-200 flex items-center justify-center shadow-[0_8px_20px_rgba(43,9,4,0.35)] transition-transform">
+                    <div id="center-emblem"
+                        class="w-14 h-14 rounded-2xl bg-crimson-900 border-2 border-crimson-950 text-gold-200 flex items-center justify-center shadow-[0_8px_20px_rgba(43,9,4,0.35)] transition-transform">
                         <span class="font-serif font-bold text-2xl text-gold-300">囍</span>
                     </div>
                 </div>
 
                 <!-- Cột 2: Người trong mộng -->
-                <div class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
+                <div
+                    class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
                     <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">2</span>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span
+                                class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">2</span>
                             Người trong mộng
                         </span>
                     </div>
 
                     <div class="relative">
                         <div class="relative">
-                            <input
-                                type="text"
-                                id="crush-name"
-                                autocomplete="off"
-                                onfocus="openDropdown('crush')"
-                                oninput="filterDropdown('crush')"
-                                placeholder="Bấm để chọn hoặc gõ tên..."
-                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all"
-                            >
-                            <button type="button" onclick="toggleDropdown('crush')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
+                            <input type="text" id="crush-name" autocomplete="off" onfocus="openDropdown('crush')"
+                                oninput="filterDropdown('crush')" placeholder="Bấm để chọn hoặc gõ tên..."
+                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all">
+                            <button type="button" onclick="toggleDropdown('crush')"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
                                 <i data-lucide="chevron-down" class="w-4 h-4"></i>
                             </button>
                         </div>
-                        <div id="crush-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        <div id="crush-dropdown"
+                            class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-crimson-950 mb-1.5">Phòng ban (Department)</label>
-                        <select id="crush-dept" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
+                        <select id="crush-dept"
+                            class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
                             <option value="">Chọn Department</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-crimson-950 mb-1.5">Giới tính</label>
-                        <select id="crush-gender" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
+                        <select id="crush-gender"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
                             <option value="Nam">Nam</option>
                             <option value="Nữ">Nữ</option>
                             <option value="Khác">Khác</option>
@@ -414,7 +535,8 @@
 
             <!-- Nút Gieo Quẻ -->
             <div class="mt-7 flex flex-col items-center">
-                <button id="divine-btn" onclick="calculateLoveDestiny()" class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-3 transition-all cursor-pointer">
+                <button id="divine-btn" onclick="calculateLoveDestiny()"
+                    class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-3 transition-all cursor-pointer">
                     <i data-lucide="sparkles" class="w-5 h-5 text-gold-300"></i>
                     <span id="divine-btn-text">Lắc ống xăm</span>
                 </button>
@@ -427,60 +549,79 @@
 
                 <!-- Header Kết Quả -->
                 <div class="bg-crimson-900 text-gold-100 p-6 sm:p-8 text-center border-b-2 border-crimson-950 relative">
-                    <p id="result-tier-title" class="text-xs font-extrabold tracking-[0.2em] uppercase text-gold-300 mb-3">
+                    <p id="result-tier-title"
+                        class="text-xs font-extrabold tracking-[0.2em] uppercase text-gold-300 mb-3">
                         Quẻ đại cát, tâm đầu ý hợp
                     </p>
 
-                    <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-crimson-950 border-4 border-gold-300 flex flex-col items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45)] mb-4">
-                        <span id="res-percentage" class="font-serif text-4xl sm:text-5xl font-extrabold text-gold-200">0%</span>
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-100/80 mt-0.5">Thành đôi</span>
+                    <div
+                        class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-crimson-950 border-4 border-gold-300 flex flex-col items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45)] mb-4">
+                        <span id="res-percentage"
+                            class="font-serif text-4xl sm:text-5xl font-extrabold text-gold-200">0%</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-100/80 mt-0.5">Thành
+                            đôi</span>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm sm:text-base font-bold text-gold-50 mb-3">
-                        <span><span id="res-user-name">Bạn</span> <span class="text-xs font-semibold text-gold-300">(<span id="res-user-dept">Dept</span>)</span></span>
+                    <div
+                        class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm sm:text-base font-bold text-gold-50 mb-3">
+                        <span><span id="res-user-name">Bạn</span> <span
+                                class="text-xs font-semibold text-gold-300">(<span
+                                    id="res-user-dept">Dept</span>)</span></span>
                         <span class="text-gold-300 text-lg">囍</span>
-                        <span><span id="res-crush-name">Người ấy</span> <span class="text-xs font-semibold text-gold-300">(<span id="res-crush-dept">Dept</span>)</span></span>
+                        <span><span id="res-crush-name">Người ấy</span> <span
+                                class="text-xs font-semibold text-gold-300">(<span
+                                    id="res-crush-dept">Dept</span>)</span></span>
                     </div>
 
-                    <div id="res-status-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide bg-gold-300 text-crimson-950">
+                    <div id="res-status-badge"
+                        class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide bg-gold-300 text-crimson-950">
                         Tỉ lệ thành đôi
                     </div>
                 </div>
 
                 <!-- Nội dung Lời Bình Giải -->
                 <div class="p-6 sm:p-8 space-y-6">
-                    <div class="bg-gold-50/90 border-2 border-crimson-900/30 rounded-2xl p-5 sm:p-7 text-center shadow-inner">
+                    <div
+                        class="bg-gold-50/90 border-2 border-crimson-900/30 rounded-2xl p-5 sm:p-7 text-center shadow-inner">
                         <span class="text-xs font-extrabold tracking-[0.18em] uppercase text-crimson-800 block mb-2">
                             Tín hiệu tơ hồng
                         </span>
-                        <h3 id="res-fortune-headline" class="font-serif text-2xl sm:text-3xl font-extrabold text-crimson-950 leading-snug">
+                        <h3 id="res-fortune-headline"
+                            class="font-serif text-2xl sm:text-3xl font-extrabold text-crimson-950 leading-snug">
                             Tiêu đề quẻ
                         </h3>
                         <div class="w-20 h-0.5 bg-crimson-900/30 mx-auto my-4"></div>
-                        <p id="res-fortune-subtext" class="text-sm sm:text-base text-crimson-950/90 font-medium leading-relaxed text-justify sm:text-center">
+                        <p id="res-fortune-subtext"
+                            class="text-sm sm:text-base text-crimson-950/90 font-medium leading-relaxed text-justify sm:text-center">
                             Lời bình giải chi tiết...
                         </p>
                     </div>
 
                     <!-- Khối Đề Xuất Người Khác (CHỈ HIỆN KHI KHÔNG HỢP < 60%) -->
-                    <div id="alternative-match-box" class="hidden bg-crimson-900/10 border-2 border-dashed border-crimson-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div id="alternative-match-box"
+                        class="hidden bg-crimson-900/10 border-2 border-dashed border-crimson-800 rounded-2xl p-5 sm:p-6 space-y-4">
                         <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shrink-0 mt-0.5 shadow-md">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shrink-0 mt-0.5 shadow-md">
                                 <i data-lucide="sparkles" class="w-5 h-5"></i>
                             </div>
                             <div class="space-y-3 flex-grow">
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-800 block">
                                     Gợi ý chân ái khác tại ZEE
                                 </span>
-                                <p id="alt-funny-intro" class="text-sm text-crimson-950 font-semibold leading-relaxed text-justify">
+                                <p id="alt-funny-intro"
+                                    class="text-sm text-crimson-950 font-semibold leading-relaxed text-justify">
                                     Lời dẫn gợi ý...
                                 </p>
-                                <div class="bg-white/95 border border-crimson-900/30 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                                <div
+                                    class="bg-white/95 border border-crimson-900/30 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                                     <div>
-                                        <p id="alt-person-name" class="text-base font-extrabold text-crimson-950">Tên nhân sự</p>
+                                        <p id="alt-person-name" class="text-base font-extrabold text-crimson-950">Tên
+                                            nhân sự</p>
                                         <p id="alt-person-dept" class="text-xs font-bold text-crimson-800">Phòng ban</p>
                                     </div>
-                                    <button onclick="tryAlternativeMatch()" class="px-4 py-2 rounded-xl crimson-action-btn text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                                    <button onclick="tryAlternativeMatch()"
+                                        class="px-4 py-2 rounded-xl crimson-action-btn text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
                                         <i data-lucide="heart" class="w-3.5 h-3.5 text-gold-300"></i>
                                         <span>Gieo quẻ với người này</span>
                                     </button>
@@ -490,46 +631,57 @@
                     </div>
 
                     <!-- Khối Chiếu Chỉ Thành Đôi: Tạo Thiệp Hỷ Trăm Họ (MỞ CHO TẤT CẢ MỌI NGƯỜI SAU KHI BÓI) -->
-                    <div id="matched-wedding-cta-box" class="bg-gradient-to-br from-gold-100 via-gold-50 to-gold-200/90 border-2 border-crimson-800 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+                    <div id="matched-wedding-cta-box"
+                        class="bg-gradient-to-br from-gold-100 via-gold-50 to-gold-200/90 border-2 border-crimson-800 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
                         <div class="text-center sm:text-left space-y-1.5">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-crimson-900 text-gold-200">
+                            <span
+                                class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-crimson-900 text-gold-200">
                                 💍 Chiếu chỉ thành đôi
                             </span>
                             <h4 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-950">
                                 In Thiệp Hỷ Trăm Họ Ngay Thôi!
                             </h4>
                             <p class="text-xs sm:text-sm text-crimson-900/90 font-medium">
-                                Dù zuyên tới liền hay cần đẩy thuyền thêm chút nữa, tải 2 ảnh khuôn mặt lên để tự động cắt riêng phần đầu ghép vào thiệp cưới siêu dễ thương nha!
+                                Dù zuyên tới liền hay cần đẩy thuyền thêm chút nữa, tải 2 ảnh khuôn mặt lên để tự động
+                                cắt riêng phần đầu ghép vào thiệp cưới siêu dễ thương nha!
                             </p>
                         </div>
-                        <button onclick="openWeddingFromMatchedResult()" class="w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl crimson-action-btn font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <button onclick="openWeddingFromMatchedResult()"
+                            class="w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl crimson-action-btn font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                             <i data-lucide="scroll-text" class="w-4 h-4 text-gold-300"></i>
                             <span>Tạo Thiệp Hỷ Trăm Họ ngay</span>
                         </button>
                     </div>
 
                     <!-- Banner CTA Chia sẻ Story mở Kho Sính Lễ -->
-                    <div class="bg-gradient-to-r from-crimson-950 via-crimson-900 to-crimson-950 text-gold-100 rounded-2xl p-5 border-2 border-gold-400/60 flex flex-col gap-4 shadow-lg">
+                    <div
+                        class="bg-gradient-to-r from-crimson-950 via-crimson-900 to-crimson-950 text-gold-100 rounded-2xl p-5 border-2 border-gold-400/60 flex flex-col gap-4 shadow-lg">
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="text-center sm:text-left space-y-1">
-                                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
+                                <span
+                                    class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
                                     🎁 Sính lễ độc quyền
                                 </span>
                                 <p class="text-sm sm:text-base font-bold text-gold-50">
-                                    Chia sẻ lên story để có cơ hội nhận sính lễ từ team <span class="text-gold-300 font-extrabold">Làm Zâu Trăm Họ</span>
+                                    Chia sẻ lên story để có cơ hội nhận sính lễ từ team <span
+                                        class="text-gold-300 font-extrabold">Làm Zâu Trăm Họ</span>
                                 </p>
                             </div>
-                            <button onclick="downloadStoryImage()" class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
+                            <button onclick="downloadStoryImage()"
+                                class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
                                 <i data-lucide="download" class="w-4 h-4"></i>
                                 <span>Lưu lời phán</span>
                             </button>
                         </div>
 
-                        <div class="pt-3 border-t border-gold-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div
+                            class="pt-3 border-t border-gold-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
                             <p class="text-xs text-gold-200/90 text-center sm:text-left">
-                                Đã đăng story xong rồi? Bấm nút bên phải để mở <strong>Kho sính lễ</strong> nhận quà ngay!
+                                Đã đăng story xong rồi? Bấm nút bên phải để mở <strong>Kho sính lễ</strong> nhận quà
+                                ngay!
                             </p>
-                            <button onclick="switchPage('wheel')" class="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-gold-200 to-amber-300 hover:brightness-105 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
+                            <button onclick="switchPage('wheel')"
+                                class="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-gold-200 to-amber-300 hover:brightness-105 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
                                 <i data-lucide="gift" class="w-4 h-4 text-crimson-900"></i>
                                 <span>Đã đăng story ➔ Mở sính lễ ngay thôi!</span>
                             </button>
@@ -538,11 +690,13 @@
 
                     <!-- Các nút tiện ích cuối thẻ kết quả -->
                     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                        <button onclick="copyResultToClipboard()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-gold-100 text-crimson-950 border-2 border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
+                        <button onclick="copyResultToClipboard()"
+                            class="px-5 py-2.5 rounded-xl bg-white hover:bg-gold-100 text-crimson-950 border-2 border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="copy" class="w-4 h-4 text-crimson-800"></i>
                             <span>Chép lời phán</span>
                         </button>
-                        <button onclick="resetForm()" class="px-5 py-2.5 rounded-xl bg-crimson-900/10 hover:bg-crimson-900/20 text-crimson-950 border border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
+                        <button onclick="resetForm()"
+                            class="px-5 py-2.5 rounded-xl bg-crimson-900/10 hover:bg-crimson-900/20 text-crimson-950 border border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="rotate-ccw" class="w-4 h-4 text-crimson-800"></i>
                             <span>Gieo quẻ khác</span>
                         </button>
@@ -555,27 +709,32 @@
     <!-- ================================================================ -->
     <!-- TRANG 2: CHIẾU CHỈ THÀNH ĐÔI (THIỆP HỶ & CẮT ĐẦU LIVE PREVIEW)    -->
     <!-- ================================================================ -->
-    <main id="page-wedding" class="hidden w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
+    <main id="page-wedding"
+        class="hidden w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
         <div class="w-full flex items-center justify-between gap-2 mb-5">
-            <button onclick="switchPage('oracle')" class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+            <button onclick="switchPage('oracle')"
+                class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 <span>Quay lại Gieo Quẻ</span>
             </button>
-            <button onclick="switchPage('wheel')" class="px-4 py-2 rounded-full bg-crimson-900 hover:bg-crimson-800 text-gold-100 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+            <button onclick="switchPage('wheel')"
+                class="px-4 py-2 rounded-full bg-crimson-900 hover:bg-crimson-800 text-gold-100 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
                 <i data-lucide="gift" class="w-3.5 h-3.5 text-gold-300"></i>
                 <span>Mở kho sính lễ</span>
             </button>
         </div>
 
         <section class="text-center mb-6 sm:mb-8 w-full">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
                 <span>CHIẾU CHỈ THÀNH ĐÔI</span>
             </div>
             <h1 class="font-serif text-3xl sm:text-5xl font-extrabold crimson-text-gradient tracking-wider uppercase">
                 Thiệp Hỷ Trăm Họ
             </h1>
             <p class="mt-2 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
-                Tải 2 ảnh khuôn mặt lên, hệ thống sẽ <strong>tự động cắt riêng phần đầu & tóc (xóa sạch cổ áo, vai, nền)</strong> để ghép thành sticker bobblehead lên đồ cưới cực yêu!
+                Tải 2 ảnh khuôn mặt lên, hệ thống sẽ <strong>tự động cắt riêng phần đầu & tóc (xóa sạch cổ áo, vai,
+                    nền)</strong> để ghép thành sticker bobblehead lên đồ cưới cực yêu!
             </p>
         </section>
 
@@ -585,58 +744,70 @@
                 <!-- Cột Bạn -->
                 <div class="bg-gold-50/90 rounded-2xl p-4 sm:p-5 border-2 border-crimson-900/30 space-y-3.5">
                     <div class="flex items-center justify-between border-b border-crimson-900/15 pb-2.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">1</span>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span
+                                class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">1</span>
                             Bạn
                         </span>
                     </div>
 
                     <div class="relative">
-                        <input
-                            type="text"
-                            id="wed-p1-name"
-                            autocomplete="off"
-                            onfocus="openWeddingDropdown('p1')"
-                            oninput="filterWeddingDropdown('p1')"
-                            placeholder="Chọn hoặc gõ tên của bạn..."
-                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950"
-                        >
-                        <button type="button" onclick="toggleWeddingDropdown('p1')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
+                        <input type="text" id="wed-p1-name" autocomplete="off" onfocus="openWeddingDropdown('p1')"
+                            oninput="filterWeddingDropdown('p1')" placeholder="Chọn hoặc gõ tên của bạn..."
+                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950">
+                        <button type="button" onclick="toggleWeddingDropdown('p1')"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
-                        <div id="wed-p1-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15"></div>
+                        <div id="wed-p1-dropdown"
+                            class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        </div>
                     </div>
 
                     <!-- Upload ảnh mặt Bạn -->
                     <div class="space-y-2">
-                        <label class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <label
+                            class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
                             <i data-lucide="camera" class="w-4 h-4 text-crimson-800"></i>
                             <span id="wed-p1-upload-label">Ảnh mặt Bạn</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="handleWeddingFaceUpload('p1', event)">
+                            <input type="file" accept="image/*" class="hidden"
+                                onchange="handleWeddingFaceUpload('p1', event)">
                         </label>
                         <p id="wed-p1-status" class="hidden text-[11px] font-bold text-crimson-800 text-center"></p>
 
                         <!-- Thanh chỉnh ảnh mặt 1 -->
-                        <div id="wed-p1-controls" class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
+                        <div id="wed-p1-controls"
+                            class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Phóng to</span>
-                                <input type="range" min="60" max="175" value="100" oninput="updateWeddingFaceAdjust('p1', 'scale', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="60" max="175" value="100"
+                                    oninput="updateWeddingFaceAdjust('p1', 'scale', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Ngang</span>
-                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p1', 'offsetX', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-85" max="85" value="0"
+                                    oninput="updateWeddingFaceAdjust('p1', 'offsetX', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Dọc</span>
-                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p1', 'offsetY', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-85" max="85" value="0"
+                                    oninput="updateWeddingFaceAdjust('p1', 'offsetY', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Cắt cằm</span>
-                                <input type="range" min="-35" max="35" value="0" oninput="updateWeddingFaceAdjust('p1', 'chinTrim', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-35" max="35" value="0"
+                                    oninput="updateWeddingFaceAdjust('p1', 'chinTrim', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Xoay</span>
-                                <input type="range" min="-30" max="30" value="0" oninput="updateWeddingFaceAdjust('p1', 'rotate', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-30" max="30" value="0"
+                                    oninput="updateWeddingFaceAdjust('p1', 'rotate', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                         </div>
                     </div>
@@ -645,58 +816,70 @@
                 <!-- Cột Nửa kia -->
                 <div class="bg-gold-50/90 rounded-2xl p-4 sm:p-5 border-2 border-crimson-900/30 space-y-3.5">
                     <div class="flex items-center justify-between border-b border-crimson-900/15 pb-2.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">2</span>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span
+                                class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">2</span>
                             Nửa kia
                         </span>
                     </div>
 
                     <div class="relative">
-                        <input
-                            type="text"
-                            id="wed-p2-name"
-                            autocomplete="off"
-                            onfocus="openWeddingDropdown('p2')"
-                            oninput="filterWeddingDropdown('p2')"
-                            placeholder="Chọn hoặc gõ tên nửa kia..."
-                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950"
-                        >
-                        <button type="button" onclick="toggleWeddingDropdown('p2')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
+                        <input type="text" id="wed-p2-name" autocomplete="off" onfocus="openWeddingDropdown('p2')"
+                            oninput="filterWeddingDropdown('p2')" placeholder="Chọn hoặc gõ tên nửa kia..."
+                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950">
+                        <button type="button" onclick="toggleWeddingDropdown('p2')"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
-                        <div id="wed-p2-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15"></div>
+                        <div id="wed-p2-dropdown"
+                            class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        </div>
                     </div>
 
                     <!-- Upload ảnh mặt Nửa kia -->
                     <div class="space-y-2">
-                        <label class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <label
+                            class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
                             <i data-lucide="camera" class="w-4 h-4 text-crimson-800"></i>
                             <span id="wed-p2-upload-label">Ảnh mặt Nửa kia</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="handleWeddingFaceUpload('p2', event)">
+                            <input type="file" accept="image/*" class="hidden"
+                                onchange="handleWeddingFaceUpload('p2', event)">
                         </label>
                         <p id="wed-p2-status" class="hidden text-[11px] font-bold text-crimson-800 text-center"></p>
 
                         <!-- Thanh chỉnh ảnh mặt 2 -->
-                        <div id="wed-p2-controls" class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
+                        <div id="wed-p2-controls"
+                            class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Phóng to</span>
-                                <input type="range" min="60" max="175" value="100" oninput="updateWeddingFaceAdjust('p2', 'scale', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="60" max="175" value="100"
+                                    oninput="updateWeddingFaceAdjust('p2', 'scale', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Ngang</span>
-                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p2', 'offsetX', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-85" max="85" value="0"
+                                    oninput="updateWeddingFaceAdjust('p2', 'offsetX', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Dọc</span>
-                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p2', 'offsetY', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-85" max="85" value="0"
+                                    oninput="updateWeddingFaceAdjust('p2', 'offsetY', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Cắt cằm</span>
-                                <input type="range" min="-35" max="35" value="0" oninput="updateWeddingFaceAdjust('p2', 'chinTrim', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-35" max="35" value="0"
+                                    oninput="updateWeddingFaceAdjust('p2', 'chinTrim', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                             <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
                                 <span>Xoay</span>
-                                <input type="range" min="-30" max="30" value="0" oninput="updateWeddingFaceAdjust('p2', 'rotate', this.value)" class="w-36 accent-crimson-900">
+                                <input type="range" min="-30" max="30" value="0"
+                                    oninput="updateWeddingFaceAdjust('p2', 'rotate', this.value)"
+                                    class="w-36 accent-crimson-900">
                             </div>
                         </div>
                     </div>
@@ -704,18 +887,24 @@
             </div>
 
             <!-- Tùy chọn tự động cắt riêng phần đầu -->
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-gold-50/90 border border-crimson-900/25 rounded-2xl px-4 py-3">
+            <div
+                class="flex flex-wrap items-center justify-between gap-3 bg-gold-50/90 border border-crimson-900/25 rounded-2xl px-4 py-3">
                 <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input type="checkbox" id="wed-ai-cutout-toggle" checked onchange="toggleAiHeadCutout(this.checked)" class="w-4 h-4 accent-crimson-900 rounded cursor-pointer">
-                    <span class="text-xs sm:text-sm font-extrabold text-crimson-950">✂️ Tự động cắt riêng phần đầu (tách nền & loại bỏ vai áo)</span>
+                    <input type="checkbox" id="wed-ai-cutout-toggle" checked onchange="toggleAiHeadCutout(this.checked)"
+                        class="w-4 h-4 accent-crimson-900 rounded cursor-pointer">
+                    <span class="text-xs sm:text-sm font-extrabold text-crimson-950">✂️ Tự động cắt riêng phần đầu (tách
+                        nền & loại bỏ vai áo)</span>
                 </label>
-                <span class="text-[11px] font-semibold text-crimson-800/80">Dùng thanh Cắt cằm bên trên để chỉnh sát cằm hơn</span>
+                <span class="text-[11px] font-semibold text-crimson-800/80">Dùng thanh Cắt cằm bên trên để chỉnh sát cằm
+                    hơn</span>
             </div>
 
             <!-- Thông tin Địa điểm & Thời gian cố định -->
-            <div class="bg-gold-50/95 border-2 border-crimson-900/25 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div
+                class="bg-gold-50/95 border-2 border-crimson-900/25 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
                 <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800 block">Thông tin lễ vu quy cố định trên thiệp</span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800 block">Thông tin
+                        lễ vu quy cố định trên thiệp</span>
                     <p class="text-sm font-extrabold text-crimson-950 mt-0.5">Tại dinh thự ZEE</p>
                 </div>
                 <div class="px-3.5 py-1.5 rounded-xl bg-crimson-900 text-gold-100 text-xs font-extrabold">
@@ -725,46 +914,57 @@
 
             <!-- Chọn 1 trong 4 mẫu thiệp cưới -->
             <div class="space-y-2.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-crimson-900">Chọn phong cách thiệp cưới</label>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-crimson-900">Chọn phong cách
+                    thiệp cưới</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <button type="button" id="style-btn-carry" onclick="setWeddingStyle('carry')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900 bg-crimson-900 text-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                    <button type="button" id="style-btn-carry" onclick="setWeddingStyle('carry')"
+                        class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900 bg-crimson-900 text-gold-100 text-xs font-extrabold cursor-pointer transition-all">
                         🕊️ Bế nhau bay bổng
                     </button>
-                    <button type="button" id="style-btn-chibi" onclick="setWeddingStyle('chibi')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                    <button type="button" id="style-btn-chibi" onclick="setWeddingStyle('chibi')"
+                        class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
                         💐 Đứng cầm hoa cưới
                     </button>
-                    <button type="button" id="style-btn-frame" onclick="setWeddingStyle('frame')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                    <button type="button" id="style-btn-frame" onclick="setWeddingStyle('frame')"
+                        class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
                         ✨ Nét vẽ tối giản Save The Date
                     </button>
-                    <button type="button" id="style-btn-aodai" onclick="setWeddingStyle('aodai')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                    <button type="button" id="style-btn-aodai" onclick="setWeddingStyle('aodai')"
+                        class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
                         🏮 Áo dài Hỷ sự ZEE
                     </button>
                 </div>
             </div>
 
             <!-- Live Preview Thiệp Hỷ Trăm Họ -->
-            <div id="wedding-result-section" class="pt-4 border-t border-crimson-900/20 flex flex-col items-center space-y-5">
+            <div id="wedding-result-section"
+                class="pt-4 border-t border-crimson-900/20 flex flex-col items-center space-y-5">
                 <div class="text-center space-y-1">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-900 text-gold-200 text-xs font-extrabold tracking-wider uppercase">
+                    <span
+                        class="inline-block px-3.5 py-1 rounded-full bg-crimson-900 text-gold-200 text-xs font-extrabold tracking-wider uppercase">
                         Xem trước trực tiếp Thiệp Hỷ Trăm Họ
                     </span>
                     <p class="text-xs font-semibold text-crimson-900/80">
-                        Tải ảnh khuôn mặt lên và kéo các thanh điều chỉnh bên trên để căn kích thước, vị trí đầu khớp với đồ cưới nhé!
+                        Tải ảnh khuôn mặt lên và kéo các thanh điều chỉnh bên trên để căn kích thước, vị trí đầu khớp
+                        với đồ cưới nhé!
                     </p>
                 </div>
 
                 <!-- Canvas hiển thị Thiệp Hỷ 1080x1620 -->
-                <div class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-crimson-900 shadow-2xl bg-[#FDF2E7]">
+                <div
+                    class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-crimson-900 shadow-2xl bg-[#FDF2E7]">
                     <canvas id="wedding-card-canvas" width="1080" height="1620" class="w-full h-auto block"></canvas>
                 </div>
 
                 <!-- Nút Lưu Thiệp Hỷ & sang Vòng Quay Sính Lễ -->
                 <div class="flex flex-wrap items-center justify-center gap-3 w-full">
-                    <button onclick="downloadWeddingCard()" class="crimson-action-btn px-8 py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <button onclick="downloadWeddingCard()"
+                        class="crimson-action-btn px-8 py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="download" class="w-4 h-4 text-gold-300"></i>
                         <span>Lưu thiệp hỷ</span>
                     </button>
-                    <button onclick="switchPage('wheel')" class="px-6 py-3.5 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 border-2 border-crimson-900 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                    <button onclick="switchPage('wheel')"
+                        class="px-6 py-3.5 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 border-2 border-crimson-900 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md">
                         <i data-lucide="gift" class="w-4 h-4"></i>
                         <span>Đã đăng story ➔ Mở sính lễ</span>
                     </button>
@@ -776,14 +976,18 @@
     <!-- ================================================================ -->
     <!-- TRANG 3: VÒNG QUAY SÍNH LỄ                                       -->
     <!-- ================================================================ -->
-    <main id="page-wheel" class="hidden w-full max-w-5xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
+    <main id="page-wheel"
+        class="hidden w-full max-w-5xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
         <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-5">
-            <button onclick="switchPage('oracle')" class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+            <button onclick="switchPage('oracle')"
+                class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 <span>Quay lại Gieo Quẻ</span>
             </button>
-            <span class="text-xs sm:text-sm font-serif italic font-bold text-crimson-900">Chia tin vui, nhận lộc hỷ</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-crimson-900 text-gold-200 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span class="text-xs sm:text-sm font-serif italic font-bold text-crimson-900">Chia tin vui, nhận lộc
+                hỷ</span>
+            <span
+                class="px-3.5 py-1.5 rounded-full bg-crimson-900 text-gold-200 text-xs font-bold flex items-center gap-1.5 shadow-sm">
                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-300"></i>
                 <span>Đã đăng story</span>
             </span>
@@ -792,21 +996,23 @@
         <section class="text-center mb-6 sm:mb-8 w-full">
             <div class="w-16 h-18 mx-auto mb-2">
                 <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-md" fill="none">
-                    <path d="M98 158 V182 M124 158 V196" stroke="#C9832B" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="#C9832B"/>
-                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="#C9832B"/>
-                    <circle cx="110" cy="48" r="24" stroke="#C9832B" stroke-width="14"/>
-                    <circle cx="110" cy="132" r="24" stroke="#C9832B" stroke-width="14"/>
-                    <circle cx="68" cy="90" r="24" stroke="#C9832B" stroke-width="14"/>
-                    <circle cx="152" cy="90" r="24" stroke="#C9832B" stroke-width="14"/>
-                    <path d="M84 64 L136 116 M136 64 L84 116" stroke="#9A0F14" stroke-width="15" stroke-linecap="round"/>
+                    <path d="M98 158 V182 M124 158 V196" stroke="#C9832B" stroke-width="6" stroke-linecap="round" />
+                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="#C9832B" />
+                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="#C9832B" />
+                    <circle cx="110" cy="48" r="24" stroke="#C9832B" stroke-width="14" />
+                    <circle cx="110" cy="132" r="24" stroke="#C9832B" stroke-width="14" />
+                    <circle cx="68" cy="90" r="24" stroke="#C9832B" stroke-width="14" />
+                    <circle cx="152" cy="90" r="24" stroke="#C9832B" stroke-width="14" />
+                    <path d="M84 64 L136 116 M136 64 L84 116" stroke="#9A0F14" stroke-width="15"
+                        stroke-linecap="round" />
                 </svg>
             </div>
 
             <h1 class="font-serif text-3xl sm:text-5xl font-extrabold crimson-text-gradient tracking-wider uppercase">
                 Vòng quay sính lễ
             </h1>
-            <p id="wheel-greeting" class="mt-2.5 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
+            <p id="wheel-greeting"
+                class="mt-2.5 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
                 Mời bạn nhận lộc sính lễ từ Làm Zâu Trăm Họ. Nhớ khấn ông bà để quay ra tráp quà giá trị nhất nhé!
             </p>
         </section>
@@ -815,17 +1021,21 @@
             <!-- Cột Trái: Vòng Quay Canvas -->
             <div class="lg:col-span-7 imperial-gold-card rounded-3xl p-5 sm:p-7 flex flex-col items-center">
                 <div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center my-2">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_6px_10px_rgba(29,6,3,0.45)]">
+                    <div
+                        class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_6px_10px_rgba(29,6,3,0.45)]">
                         <svg width="42" height="46" viewBox="0 0 42 46" fill="none">
-                            <path d="M21 44L4 12C2 8 5 2 10 2H32C37 2 40 8 38 12L21 44Z" fill="#1D0603" stroke="#F5D5BC" stroke-width="3"/>
-                            <circle cx="21" cy="14" r="5" fill="#E8B88E"/>
+                            <path d="M21 44L4 12C2 8 5 2 10 2H32C37 2 40 8 38 12L21 44Z" fill="#1D0603" stroke="#F5D5BC"
+                                stroke-width="3" />
+                            <circle cx="21" cy="14" r="5" fill="#E8B88E" />
                         </svg>
                     </div>
-                    <canvas id="lucky-wheel-canvas" width="520" height="520" class="w-full h-full rounded-full shadow-[0_18px_40px_rgba(43,9,4,0.4)]"></canvas>
+                    <canvas id="lucky-wheel-canvas" width="520" height="520"
+                        class="w-full h-full rounded-full shadow-[0_18px_40px_rgba(43,9,4,0.4)]"></canvas>
                 </div>
 
                 <div class="w-full mt-5 flex flex-col items-center gap-2.5">
-                    <button id="spin-wheel-btn" onclick="spinLuckyWheel()" class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer">
+                    <button id="spin-wheel-btn" onclick="spinLuckyWheel()"
+                        class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer">
                         <i id="spin-btn-icon" data-lucide="sparkles" class="w-5 h-5 text-gold-300"></i>
                         <span id="spin-btn-label">Quay sính lễ ngay!</span>
                     </button>
@@ -837,23 +1047,31 @@
 
             <!-- Cột Phải: Phiếu Nhận Sính Lễ + Kho Sính Lễ -->
             <div class="lg:col-span-5 space-y-5">
-                <div id="gift-voucher-card" class="hidden imperial-gold-card rounded-3xl overflow-hidden border-2 border-crimson-950 shadow-xl animate-reveal">
+                <div id="gift-voucher-card"
+                    class="hidden imperial-gold-card rounded-3xl overflow-hidden border-2 border-crimson-950 shadow-xl animate-reveal">
                     <div class="bg-crimson-900 text-gold-100 p-5 text-center border-b-2 border-gold-300/40">
-                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold-300 text-crimson-950 text-[11px] font-extrabold tracking-wide mb-2">
+                        <span
+                            class="inline-block px-3 py-0.5 rounded-full bg-gold-300 text-crimson-950 text-[11px] font-extrabold tracking-wide mb-2">
                             Phiếu nhận sính lễ
                         </span>
                         <div id="voucher-prize-icon" class="text-5xl my-1">🎁</div>
-                        <h3 id="voucher-prize-name" class="font-serif text-2xl sm:text-3xl font-extrabold text-gold-100">Tên sính lễ</h3>
+                        <h3 id="voucher-prize-name"
+                            class="font-serif text-2xl sm:text-3xl font-extrabold text-gold-100">Tên sính lễ</h3>
                     </div>
                     <div class="p-5 space-y-3.5">
                         <div class="bg-white/95 rounded-2xl p-3.5 border border-crimson-900/20 text-center">
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800">Chủ nhân sính lễ</p>
-                            <p id="voucher-winner-name" class="text-base font-extrabold text-crimson-950 mt-0.5">Nhân sự ZEE</p>
-                            <p id="voucher-spin-time" class="text-[11px] font-semibold text-crimson-900/70 mt-0.5">Thời gian quay</p>
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800">Chủ nhân
+                                sính lễ</p>
+                            <p id="voucher-winner-name" class="text-base font-extrabold text-crimson-950 mt-0.5">Nhân sự
+                                ZEE</p>
+                            <p id="voucher-spin-time" class="text-[11px] font-semibold text-crimson-900/70 mt-0.5">Thời
+                                gian quay</p>
                         </div>
 
-                        <div class="bg-crimson-950 text-gold-100 rounded-2xl p-4 text-center space-y-1.5 border border-gold-300/40">
-                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
+                        <div
+                            class="bg-crimson-950 text-gold-100 rounded-2xl p-4 text-center space-y-1.5 border border-gold-300/40">
+                            <span
+                                class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
                                 Cách nhận sính lễ
                             </span>
                             <p class="text-xs sm:text-sm font-bold leading-relaxed text-gold-50">
@@ -871,9 +1089,11 @@
                     <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
                         <div>
                             <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-950">Kho sính lễ</h3>
-                            <p class="text-xs font-semibold text-crimson-800">6 tráp sính lễ hấp dẫn đang chờ đón bạn!</p>
+                            <p class="text-xs font-semibold text-crimson-800">6 tráp sính lễ hấp dẫn đang chờ đón bạn!
+                            </p>
                         </div>
-                        <div class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shadow-sm">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shadow-sm">
                             <i data-lucide="gift" class="w-5 h-5"></i>
                         </div>
                     </div>
@@ -884,16 +1104,19 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full text-center py-6 px-4 text-xs text-crimson-950/85 border-t border-crimson-900/25 mt-10 relative">
+    <footer
+        class="w-full text-center py-6 px-4 text-xs text-crimson-950/85 border-t border-crimson-900/25 mt-10 relative">
         <p class="font-extrabold text-crimson-950 tracking-wider">SE ZUYÊN TRĂM HỌ</p>
         <p class="mt-1 font-medium">Kết quả mang tính giải trí, vui lòng xem và không áp dụng!</p>
         <div class="mt-3 flex items-center justify-center gap-3 text-[11px] text-crimson-900/60">
-            <button onclick="openAudioModal()" class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Cài đặt nhạc nền">
+            <button onclick="openAudioModal()"
+                class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Cài đặt nhạc nền">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                 <span id="footer-audio-status">Âm thanh</span>
             </button>
             <span>|</span>
-            <button onclick="openBtcModal()" class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Dành cho BTC">
+            <button onclick="openBtcModal()"
+                class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Dành cho BTC">
                 <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 <span>BTC</span>
             </button>
@@ -901,10 +1124,13 @@
     </footer>
 
     <!-- Modal Chúc Mừng Trúng Sính Lễ -->
-    <div id="prize-result-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="imperial-gold-card rounded-3xl max-w-md w-full overflow-hidden border-2 border-gold-300 text-center animate-reveal">
+    <div id="prize-result-modal"
+        class="hidden fixed inset-0 z-50 bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="imperial-gold-card rounded-3xl max-w-md w-full overflow-hidden border-2 border-gold-300 text-center animate-reveal">
             <div class="bg-crimson-900 text-gold-100 p-6 border-b-2 border-crimson-950 relative">
-                <span class="inline-block px-3 py-1 rounded-full bg-gold-300 text-crimson-950 text-xs font-extrabold tracking-wide mb-3">
+                <span
+                    class="inline-block px-3 py-1 rounded-full bg-gold-300 text-crimson-950 text-xs font-extrabold tracking-wide mb-3">
                     Chúc mừng nhận lộc sính lễ
                 </span>
                 <div id="prize-modal-icon" class="text-6xl my-2 drop-shadow-md">🎁</div>
@@ -923,7 +1149,8 @@
                         Hãy đưa màn hình này cho Làm Zâu Trăm Họ để được nhận quà ngay nhé!
                     </p>
                 </div>
-                <button onclick="closePrizeModal()" class="w-full py-3 rounded-xl crimson-action-btn font-extrabold text-sm cursor-pointer">
+                <button onclick="closePrizeModal()"
+                    class="w-full py-3 rounded-xl crimson-action-btn font-extrabold text-sm cursor-pointer">
                     Nhận phiếu sính lễ
                 </button>
             </div>
@@ -931,28 +1158,35 @@
     </div>
 
     <!-- Modal Cài Đặt Nhạc Nền -->
-    <div id="audio-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="audio-modal"
+        class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="imperial-gold-card rounded-3xl max-w-md w-full overflow-hidden border-2 border-crimson-950">
-            <div class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
+            <div
+                class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
                 <h3 class="font-serif text-lg font-bold text-gold-200">Cài đặt nhạc nền</h3>
-                <button onclick="closeAudioModal()" class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
+                <button onclick="closeAudioModal()"
+                    class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-crimson-950">Nhạc nền: Lỡ Thương Nhau</span>
-                    <button id="audio-toggle-btn" onclick="toggleBackgroundMusic()" class="px-4 py-1.5 rounded-full crimson-action-btn text-xs font-bold cursor-pointer">
+                    <button id="audio-toggle-btn" onclick="toggleBackgroundMusic()"
+                        class="px-4 py-1.5 rounded-full crimson-action-btn text-xs font-bold cursor-pointer">
                         Bật / Tắt nhạc
                     </button>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-crimson-950 mb-1.5">Âm lượng nhạc nền</label>
-                    <input type="range" id="bgm-volume-slider" min="0" max="100" value="75" oninput="setBgmVolume(this.value)" class="w-full accent-crimson-900">
+                    <input type="range" id="bgm-volume-slider" min="0" max="100" value="75"
+                        oninput="setBgmVolume(this.value)" class="w-full accent-crimson-900">
                 </div>
                 <div class="bg-gold-50/90 border border-crimson-900/25 rounded-2xl p-3.5 space-y-2">
-                    <p class="text-xs font-bold text-crimson-900">Chọn file nhạc MP3/WAV từ máy (nếu muốn phát trực tiếp):</p>
-                    <label class="w-full py-2 px-3 rounded-xl bg-white hover:bg-gold-100 border border-crimson-900/30 text-xs font-extrabold text-crimson-950 flex items-center justify-center gap-2 cursor-pointer">
+                    <p class="text-xs font-bold text-crimson-900">Chọn file nhạc MP3/WAV từ máy (nếu muốn phát trực
+                        tiếp):</p>
+                    <label
+                        class="w-full py-2 px-3 rounded-xl bg-white hover:bg-gold-100 border border-crimson-900/30 text-xs font-extrabold text-crimson-950 flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="upload" class="w-4 h-4"></i>
                         <span>Tải file nhạc MP3 lên</span>
                         <input type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)">
@@ -963,18 +1197,24 @@
     </div>
 
     <!-- Modal BTC Reset Lượt Quay -->
-    <div id="btc-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="btc-modal"
+        class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="imperial-gold-card rounded-3xl max-w-sm w-full overflow-hidden border-2 border-crimson-950">
-            <div class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
+            <div
+                class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
                 <h3 class="font-serif text-lg font-bold text-gold-200">Khu vực BTC</h3>
-                <button onclick="closeBtcModal()" class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
+                <button onclick="closeBtcModal()"
+                    class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
-                <p class="text-xs font-semibold text-crimson-950">Nhập mã BTC để mở khóa lại lượt quay trên thiết bị này:</p>
-                <input type="password" id="btc-code-input" placeholder="Nhập mã BTC..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 text-sm font-bold text-crimson-950 outline-none">
-                <button onclick="confirmBtcReset()" class="w-full py-2.5 rounded-xl crimson-action-btn text-xs font-extrabold cursor-pointer">
+                <p class="text-xs font-semibold text-crimson-950">Nhập mã BTC để mở khóa lại lượt quay trên thiết bị
+                    này:</p>
+                <input type="password" id="btc-code-input" placeholder="Nhập mã BTC..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 text-sm font-bold text-crimson-950 outline-none">
+                <button onclick="confirmBtcReset()"
+                    class="w-full py-2.5 rounded-xl crimson-action-btn text-xs font-extrabold cursor-pointer">
                     Xác nhận mở khóa lượt quay
                 </button>
             </div>
@@ -982,7 +1222,8 @@
     </div>
 
     <!-- Toast Thông Báo -->
-    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-crimson-950 border-2 border-gold-300 text-gold-100 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 max-w-[92vw] text-center">
+    <div id="toast-box"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-crimson-950 border-2 border-gold-300 text-gold-100 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 max-w-[92vw] text-center">
         <i data-lucide="sparkles" class="w-4 h-4 text-gold-300 shrink-0"></i>
         <span id="toast-message">Thông báo</span>
     </div>
@@ -1247,7 +1488,7 @@
                 if (audioCtx && audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
-            } catch (e) {}
+            } catch (e) { }
             return audioCtx;
         }
 
@@ -1276,12 +1517,13 @@
                     osc.start(now);
                     osc.stop(now + 0.58);
                     step++;
-                } catch (e) {}
+                } catch (e) { }
             };
 
             playNote();
             synthBgmTimer = setInterval(playNote, 620);
             updateAudioStatusText("Đang phát: Nhạc nền");
+            updateMusicToggleUI();
         }
 
         function stopSynthBgm() {
@@ -1294,9 +1536,10 @@
         function startBackgroundMusic() {
             ensureAudioContext();
             isMusicPlaying = true;
+            updateMusicToggleUI();
             const localAudio = document.getElementById('local-bgm-audio');
             localAudio.volume = bgmVolume;
-            const targetSrc = customAudioUrl || './lo-thuong-nhau.mp3';
+            const targetSrc = customAudioUrl || './lothuongnhau.mp3';
 
             if (localAudio.getAttribute('data-loaded-src') !== targetSrc) {
                 localAudio.src = targetSrc;
@@ -1306,10 +1549,16 @@
             const playPromise = localAudio.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
+                    if (!isMusicPlaying) {
+                        localAudio.pause();
+                        return;
+                    }
                     bgmMode = 'local';
                     stopSynthBgm();
                     updateAudioStatusText("Đang phát: Lỡ Thương Nhau");
+                    updateMusicToggleUI();
                 }).catch(() => {
+                    if (!isMusicPlaying) return;
                     startSynthPentatonicBgm();
                 });
             } else {
@@ -1324,15 +1573,41 @@
             const localAudio = document.getElementById('local-bgm-audio');
             if (localAudio) localAudio.pause();
             updateAudioStatusText("Âm thanh (Đã tắt)");
+            updateMusicToggleUI();
         }
 
         function toggleBackgroundMusic() {
+            hasAutoStartedAudio = true;
             if (isMusicPlaying) {
                 stopBackgroundMusic();
                 showToast("Đã tắt nhạc nền.");
             } else {
                 startBackgroundMusic();
                 showToast("Đã bật nhạc nền Lỡ Thương Nhau!");
+            }
+        }
+
+        function updateMusicToggleUI() {
+            const btn = document.getElementById('header-audio-toggle-btn');
+            const iconOn = document.getElementById('header-audio-icon-on');
+            const iconOff = document.getElementById('header-audio-icon-off');
+            const modalBtn = document.getElementById('audio-toggle-btn');
+
+            if (iconOn) iconOn.classList.toggle('hidden', !isMusicPlaying);
+            if (iconOff) iconOff.classList.toggle('hidden', isMusicPlaying);
+
+            if (btn) {
+                const label = isMusicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền';
+                btn.setAttribute('aria-label', label);
+                btn.setAttribute('title', label);
+                btn.setAttribute('aria-pressed', isMusicPlaying ? 'true' : 'false');
+                btn.className = isMusicPlaying
+                    ? 'w-11 h-11 rounded-xl border-2 border-crimson-950 bg-crimson-900 hover:bg-crimson-800 text-gold-200 shadow-md transition-all cursor-pointer shrink-0 flex items-center justify-center'
+                    : 'w-11 h-11 rounded-xl border-2 border-crimson-900/40 bg-gold-50/90 hover:bg-white text-crimson-900 shadow-md transition-all cursor-pointer shrink-0 flex items-center justify-center';
+            }
+
+            if (modalBtn) {
+                modalBtn.textContent = isMusicPlaying ? 'Tắt nhạc' : 'Bật nhạc';
             }
         }
 
@@ -1347,6 +1622,7 @@
             if (!file) return;
             if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
             customAudioUrl = URL.createObjectURL(file);
+            hasAutoStartedAudio = true;
             startBackgroundMusic();
             closeAudioModal();
             showToast(`Đang phát file nhạc: ${file.name}`);
@@ -1365,9 +1641,10 @@
             document.getElementById('audio-modal').classList.add('hidden');
         }
 
-        function triggerFirstInteractionAudio() {
+        function triggerFirstInteractionAudio(e) {
             if (hasAutoStartedAudio) return;
             hasAutoStartedAudio = true;
+            if (e && e.target && e.target.closest('#header-audio-toggle-btn')) return;
             startBackgroundMusic();
         }
         document.addEventListener('pointerdown', triggerFirstInteractionAudio, { once: true });
@@ -1388,7 +1665,7 @@
                 gain.connect(ctx.destination);
                 osc.start(now);
                 osc.stop(now + duration + 0.02);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function playClickSound() { playTone(520, 0.06, 'triangle', 0.05); }
@@ -1444,9 +1721,9 @@
                         return;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
             staffList = [...ZEE_STAFF_DATA];
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList)); } catch (e) {}
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList)); } catch (e) { }
         }
 
         function populateDepartments() {
@@ -1754,8 +2031,8 @@
             const headline = document.getElementById('res-fortune-headline').textContent;
 
             const text = `[ZEE | SE ZUYÊN TRĂM HỌ]\n` +
-                         `Quẻ zuyên ${uName} 囍 ${cName}: ${perc} thành đôi!\n` +
-                         `Tín hiệu tơ hồng: ${headline}`;
+                `Quẻ zuyên ${uName} 囍 ${cName}: ${perc} thành đôi!\n` +
+                `Tín hiệu tơ hồng: ${headline}`;
 
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
@@ -2910,7 +3187,7 @@
             ctx.fillStyle = '#3B0E07';
             ctx.font = '800 34px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('TRÂN TRỌNG BÁO TIN', W / 2, 1002);
-            ctx.fillText('LỄ VU QUY CỦA:', W / 2, 1048);
+            ctx.fillText('LỄ THÀNH HÔN CỦA:', W / 2, 1048);
 
             // 6. Khung bo góc viền Đỏ Huyết Nhung nền Kem Sáng chứa tên viết tay
             const boxX = 110;
@@ -3008,7 +3285,7 @@
             try {
                 const raw = localStorage.getItem(WHEEL_LOCK_KEY);
                 if (raw) wheelLockData = JSON.parse(raw);
-            } catch (e) {}
+            } catch (e) { }
             renderPrizeCollection();
             updateWheelUI();
         }
@@ -3212,7 +3489,7 @@
                         winnerName,
                         spinTime: nowStr
                     };
-                    try { localStorage.setItem(WHEEL_LOCK_KEY, JSON.stringify(wheelLockData)); } catch (e) {}
+                    try { localStorage.setItem(WHEEL_LOCK_KEY, JSON.stringify(wheelLockData)); } catch (e) { }
 
                     updateWheelUI();
                     playWinFanfare();
@@ -3258,7 +3535,7 @@
             const code = document.getElementById('btc-code-input').value.trim();
             if (code.toUpperCase() === 'ZEE2026') {
                 wheelLockData = null;
-                try { localStorage.removeItem(WHEEL_LOCK_KEY); } catch (e) {}
+                try { localStorage.removeItem(WHEEL_LOCK_KEY); } catch (e) { }
                 updateWheelUI();
                 closeBtcModal();
                 showToast("Đã mở khóa lại lượt quay sính lễ!");
@@ -3288,7 +3565,15 @@
             loadWheelData();
             drawLuckyWheel();
             renderWeddingCard();
+            updateMusicToggleUI();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    drawLuckyWheel();
+                    renderWeddingCard();
+                });
+            }
         });
     </script>
 </body>
+
 </html>
