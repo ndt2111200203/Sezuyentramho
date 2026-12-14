@@ -94,6 +94,7 @@
         }
 
         @media (prefers-color-scheme: dark) {
+
             :root,
             html,
             body {
@@ -232,7 +233,8 @@
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-crimson-900 selection:text-gold-100">
 
     <!-- Trình phát âm thanh nền nội bộ -->
-    <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop playsinline></audio>
+    <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop
+        playsinline></audio>
 
     <!-- Header tối giản với Logo ZEEX -->
     <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2 z-20">
@@ -241,8 +243,8 @@
             <div
                 class="h-11 px-3 rounded-xl bg-crimson-900 border-2 border-crimson-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                 <!-- Logo ZEEX chính thức -->
-                <img src="./logo.png" alt="ZEEX Logo"
-                    class="h-[26px] w-auto object-contain select-none" draggable="false">
+                <img src="./logo.png" alt="ZEEX Logo" class="h-[26px] w-auto object-contain select-none"
+                    draggable="false">
             </div>
             <div>
                 <span class="text-xs font-extrabold tracking-[0.22em] uppercase text-crimson-800 block">ZEE</span>
@@ -251,21 +253,19 @@
         </button>
 
         <!-- Nút Bật / Tắt nhạc nền góc trên bên phải -->
-        <button type="button" id="header-audio-toggle-btn" onclick="toggleBackgroundMusic()"
-            aria-label="Bật nhạc nền" title="Bật nhạc nền" aria-pressed="false"
+        <button type="button" id="header-audio-toggle-btn" onclick="toggleBackgroundMusic()" aria-label="Bật nhạc nền"
+            title="Bật nhạc nền" aria-pressed="false"
             class="w-11 h-11 rounded-xl border-2 border-crimson-900/40 bg-gold-50/90 hover:bg-white text-crimson-900 shadow-md transition-all cursor-pointer shrink-0 flex items-center justify-center">
             <!-- Icon loa đang bật nhạc -->
-            <svg id="header-audio-icon-on" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none"
-                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
+            <svg id="header-audio-icon-on" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
             <!-- Icon loa gạch chéo (tắt nhạc) -->
-            <svg id="header-audio-icon-off" viewBox="0 0 24 24" class="w-5 h-5" fill="none"
-                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
+            <svg id="header-audio-icon-off" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M3 3l18 18" />
             </svg>
@@ -663,17 +663,17 @@
                                 💍 Chiếu chỉ thành đôi
                             </span>
                             <h4 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-950">
-                                In Thiệp Hỷ Trăm Họ Ngay Thôi!
+                                In thiệp hỷ trăm họ ngay thôi!
                             </h4>
                             <p class="text-xs sm:text-sm text-crimson-900/90 font-medium">
-                                Dù zuyên tới liền hay cần đẩy thuyền thêm chút nữa, tải 2 ảnh khuôn mặt lên để tự động
-                                cắt riêng phần đầu ghép vào thiệp cưới siêu dễ thương nha!
+                                Dù zuyên tới liền hay cần đẩy thuyền thêm chút nữa.
+                                Tải 2 ảnh khuôn mặt lên để tự động ghép vào thiệp cưới siêu dễ thương nha!
                             </p>
                         </div>
                         <button onclick="openWeddingFromMatchedResult()"
                             class="w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl crimson-action-btn font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                             <i data-lucide="scroll-text" class="w-4 h-4 text-gold-300"></i>
-                            <span>Tạo Thiệp Hỷ Trăm Họ ngay</span>
+                            <span>Tạo thiệp hỷ trăm họ ngay</span>
                         </button>
                     </div>
 
@@ -757,7 +757,8 @@
                 Thiệp Hỷ Trăm Họ
             </h1>
             <p class="mt-2 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
-                Tải 2 ảnh chân dung lên, hệ thống sẽ <strong>tự động tách nền & cắt bỏ toàn bộ phần thân dưới (từ vai trở
+                Tải 2 ảnh chân dung lên, hệ thống sẽ <strong>tự động tách nền & cắt bỏ toàn bộ phần thân dưới (từ vai
+                    trở
                     xuống), chỉ giữ lại khuôn mặt và cổ</strong> để ghép lên đồ cưới cực yêu!
             </p>
         </section>
@@ -917,19 +918,19 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <button type="button" id="style-btn-carry" onclick="setWeddingStyle('carry')"
                         class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900 bg-crimson-900 text-gold-100 text-xs font-extrabold cursor-pointer transition-all">
-                        🕊️ Bế nhau bay bổng
+                        🕊️ Bế bồng bồng bế
                     </button>
                     <button type="button" id="style-btn-chibi" onclick="setWeddingStyle('chibi')"
                         class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
-                        💐 Đứng cầm hoa cưới
+                        💐 Hoa cưới
                     </button>
                     <button type="button" id="style-btn-frame" onclick="setWeddingStyle('frame')"
                         class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
-                        ✨ Nét vẽ tối giản Save The Date
+                        ✨ Tối giản
                     </button>
                     <button type="button" id="style-btn-aodai" onclick="setWeddingStyle('aodai')"
                         class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
-                        🏮 Áo dài Hỷ sự ZEE
+                        🏮 Áo dài
                     </button>
                 </div>
             </div>
@@ -1220,24 +1221,27 @@
     </div>
 
     <!-- Modal Lưu Ảnh Cho iPhone / Trình Duyệt Trong App -->
-    <div id="image-save-modal"
-        onclick="if (event.target === this) closeImageSaveModal()"
+    <div id="image-save-modal" onclick="if (event.target === this) closeImageSaveModal()"
         class="hidden fixed inset-0 z-50 bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <div
             class="imperial-gold-card rounded-3xl max-w-md w-full max-h-[92vh] flex flex-col overflow-hidden border-2 border-gold-300 shadow-2xl">
-            <div class="px-5 py-3.5 bg-crimson-900 text-gold-100 flex items-center justify-between border-b border-crimson-950 shrink-0">
+            <div
+                class="px-5 py-3.5 bg-crimson-900 text-gold-100 flex items-center justify-between border-b border-crimson-950 shrink-0">
                 <h3 id="image-save-title" class="font-serif text-lg font-bold text-gold-200">Lưu ảnh về máy</h3>
                 <button type="button" onclick="closeImageSaveModal()" aria-label="Đóng"
                     class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
-                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M18 6L6 18" />
                         <path d="M6 6l12 12" />
                     </svg>
                 </button>
             </div>
             <div class="p-4 space-y-3 overflow-y-auto text-center">
-                <p class="text-xs sm:text-sm font-semibold text-crimson-950 bg-gold-50/90 border border-crimson-900/20 rounded-xl px-3 py-2 leading-relaxed">
-                    Nhấn giữ trực tiếp vào ảnh bên dưới rồi chọn <strong>"Lưu vào Ảnh"</strong>, hoặc bấm nút <strong>Lưu vào Ảnh / Chia sẻ</strong>.
+                <p
+                    class="text-xs sm:text-sm font-semibold text-crimson-950 bg-gold-50/90 border border-crimson-900/20 rounded-xl px-3 py-2 leading-relaxed">
+                    Nhấn giữ trực tiếp vào ảnh bên dưới rồi chọn <strong>"Lưu vào Ảnh"</strong>, hoặc bấm nút
+                    <strong>Lưu vào Ảnh / Chia sẻ</strong>.
                 </p>
                 <img id="image-save-preview" alt="Ảnh kết quả Se Zuyên Trăm Họ"
                     style="-webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;"
@@ -1245,7 +1249,9 @@
                 <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                     <button type="button" id="image-save-share-btn" onclick="triggerPendingNativeShare()"
                         class="crimson-action-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
-                        <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-300 shrink-0" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
                             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
                             <polyline points="16 6 12 2 8 6" />
                             <line x1="12" y1="2" x2="12" y2="15" />
@@ -1254,7 +1260,8 @@
                     </button>
                     <button type="button" id="image-save-download-btn" onclick="triggerPendingDirectDownload()"
                         class="px-4 py-2.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-crimson-900/40 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
-                        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="7 10 12 15 17 10" />
                             <line x1="12" y1="15" x2="12" y2="3" />
