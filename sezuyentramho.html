@@ -234,34 +234,15 @@
     <!-- Trình phát âm thanh nền nội bộ -->
     <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop playsinline></audio>
 
-    <!-- Header tối giản với Logo ZEEX Geometric -->
+    <!-- Header tối giản với Logo ZEEX -->
     <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2 z-20">
         <button type="button" onclick="switchPage('oracle')"
             class="flex items-center gap-3 text-left cursor-pointer group">
             <div
                 class="h-11 px-3 rounded-xl bg-crimson-900 border-2 border-crimson-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                <!-- Logo ZEEX Geometric Wordmark -->
-                <svg viewBox="0 0 260 110" class="h-7 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-                    aria-label="ZEEX Logo">
-                    <defs>
-                        <linearGradient id="zeexGoldLogo" x1="0" y1="0" x2="260" y2="110"
-                            gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFFBF6" />
-                            <stop offset="55%" stop-color="#FBECE0" />
-                            <stop offset="100%" stop-color="#E8B88E" />
-                        </linearGradient>
-                    </defs>
-                    <!-- Chữ Z với vết khuyết V bên eo trái -->
-                    <path d="M8 26 H58 L32 55 L58 84 H8 V71 H34 L16 55 L34 39 H8 Z" fill="url(#zeexGoldLogo)" />
-                    <!-- Chữ E thứ nhất -->
-                    <path d="M72 26 H118 V39 H86 V49 H111 V61 H86 V71 H118 V84 H72 Z" fill="url(#zeexGoldLogo)" />
-                    <!-- Chữ E thứ hai -->
-                    <path d="M132 26 H178 V39 H146 V49 H171 V61 H146 V71 H178 V84 H132 Z" fill="url(#zeexGoldLogo)" />
-                    <!-- Chữ X cỡ lớn ngắt quãng tại tâm -->
-                    <path d="M190 8 H207 L252 102 H235 Z" fill="url(#zeexGoldLogo)" />
-                    <path d="M235 8 H252 L231 46 H214 Z" fill="url(#zeexGoldLogo)" />
-                    <path d="M211 64 H228 L207 102 H190 Z" fill="url(#zeexGoldLogo)" />
-                </svg>
+                <!-- Logo ZEEX chính thức -->
+                <img src="./logo.png" alt="ZEEX Logo"
+                    class="h-[26px] w-auto object-contain select-none" draggable="false">
             </div>
             <div>
                 <span class="text-xs font-extrabold tracking-[0.22em] uppercase text-crimson-800 block">ZEE</span>
