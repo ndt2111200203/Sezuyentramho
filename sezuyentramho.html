@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="theme-color" content="#F5D5BC">
+    <meta name="darkreader-lock">
     <title>Se Zuyên Trăm Họ</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,6 +24,7 @@
 
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -59,6 +64,44 @@
             font-weight: 100 900;
             font-style: normal;
             font-display: swap;
+        }
+
+        /* Khóa giao diện luôn hiển thị như Light Mode ngay cả khi trình duyệt/OS bật Dark Mode hoặc Force Dark */
+        :root,
+        html,
+        body {
+            color-scheme: light;
+            color-scheme: only light;
+            forced-color-adjust: none;
+        }
+
+        html {
+            background-color: #F5D5BC;
+        }
+
+        input,
+        select,
+        option,
+        textarea,
+        button {
+            color-scheme: light;
+            color-scheme: only light;
+        }
+
+        select option {
+            background-color: #FFFFFF;
+            color: #1D0603;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root,
+            html,
+            body {
+                color-scheme: light;
+                color-scheme: only light;
+                background-color: #F5D5BC !important;
+                color: #1D0603 !important;
+            }
         }
 
         /* Nền Champagne Rose-Gold sáng đều */
@@ -189,7 +232,7 @@
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-crimson-900 selection:text-gold-100">
 
     <!-- Trình phát âm thanh nền nội bộ -->
-    <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop></audio>
+    <audio id="local-bgm-audio" src="./lothuongnhau.mp3" data-loaded-src="./lothuongnhau.mp3" preload="auto" loop playsinline></audio>
 
     <!-- Header tối giản với Logo ZEEX Geometric -->
     <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2 z-20">
@@ -1473,11 +1516,15 @@
         // ==========================================
         let audioCtx = null;
         let isMusicPlaying = false;
+        let isAudioStarting = false;
+        let userExplicitlyMuted = false;
         let bgmMode = 'idle';
         let synthBgmTimer = null;
         let bgmVolume = 0.75;
         let hasAutoStartedAudio = false;
         let customAudioUrl = null;
+        let touchStartX = 0;
+        let touchStartY = 0;
 
         function ensureAudioContext() {
             try {
@@ -1533,12 +1580,18 @@
             }
         }
 
-        function startBackgroundMusic() {
-            ensureAudioContext();
-            isMusicPlaying = true;
-            updateMusicToggleUI();
+        function startBackgroundMusic(options = {}) {
+            const fromAutoTrigger = Boolean(options && options.fromAutoTrigger);
+            userExplicitlyMuted = false;
+            isAudioStarting = true;
+
+            if (!fromAutoTrigger) {
+                isMusicPlaying = true;
+                updateMusicToggleUI();
+            }
+
             const localAudio = document.getElementById('local-bgm-audio');
-            localAudio.volume = bgmVolume;
+            try { localAudio.volume = bgmVolume; } catch (e) { }
             const targetSrc = customAudioUrl || './lothuongnhau.mp3';
 
             if (localAudio.getAttribute('data-loaded-src') !== targetSrc) {
@@ -1546,28 +1599,65 @@
                 localAudio.setAttribute('data-loaded-src', targetSrc);
             }
 
-            const playPromise = localAudio.play();
+            let playPromise;
+            try {
+                playPromise = localAudio.play();
+            } catch (e) {
+                playPromise = Promise.reject(e);
+            }
+            ensureAudioContext();
+
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    if (!isMusicPlaying) {
+                    isAudioStarting = false;
+                    if (userExplicitlyMuted) {
                         localAudio.pause();
+                        isMusicPlaying = false;
+                        updateMusicToggleUI();
                         return;
                     }
+                    isMusicPlaying = true;
+                    hasAutoStartedAudio = true;
                     bgmMode = 'local';
+                    removeFirstInteractionListeners();
                     stopSynthBgm();
                     updateAudioStatusText("Đang phát: Lỡ Thương Nhau");
                     updateMusicToggleUI();
-                }).catch(() => {
-                    if (!isMusicPlaying) return;
+                }).catch((err) => {
+                    isAudioStarting = false;
+                    if (userExplicitlyMuted) {
+                        isMusicPlaying = false;
+                        updateMusicToggleUI();
+                        return;
+                    }
+                    const isGestureBlocked = err && (err.name === 'NotAllowedError' || err.name === 'AbortError');
+                    if (isGestureBlocked) {
+                        isMusicPlaying = false;
+                        bgmMode = 'idle';
+                        updateMusicToggleUI();
+                        return;
+                    }
+                    isMusicPlaying = true;
+                    hasAutoStartedAudio = true;
+                    removeFirstInteractionListeners();
                     startSynthPentatonicBgm();
                 });
             } else {
-                startSynthPentatonicBgm();
+                isAudioStarting = false;
+                isMusicPlaying = true;
+                hasAutoStartedAudio = true;
+                bgmMode = 'local';
+                removeFirstInteractionListeners();
+                stopSynthBgm();
+                updateAudioStatusText("Đang phát: Lỡ Thương Nhau");
+                updateMusicToggleUI();
             }
         }
 
         function stopBackgroundMusic() {
+            userExplicitlyMuted = true;
             isMusicPlaying = false;
+            isAudioStarting = false;
             bgmMode = 'idle';
             stopSynthBgm();
             const localAudio = document.getElementById('local-bgm-audio');
@@ -1578,11 +1668,12 @@
 
         function toggleBackgroundMusic() {
             hasAutoStartedAudio = true;
-            if (isMusicPlaying) {
+            removeFirstInteractionListeners();
+            if (isMusicPlaying || isAudioStarting) {
                 stopBackgroundMusic();
                 showToast("Đã tắt nhạc nền.");
             } else {
-                startBackgroundMusic();
+                startBackgroundMusic({ fromAutoTrigger: false });
                 showToast("Đã bật nhạc nền Lỡ Thương Nhau!");
             }
         }
@@ -1623,7 +1714,8 @@
             if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
             customAudioUrl = URL.createObjectURL(file);
             hasAutoStartedAudio = true;
-            startBackgroundMusic();
+            removeFirstInteractionListeners();
+            startBackgroundMusic({ fromAutoTrigger: false });
             closeAudioModal();
             showToast(`Đang phát file nhạc: ${file.name}`);
         }
@@ -1641,13 +1733,39 @@
             document.getElementById('audio-modal').classList.add('hidden');
         }
 
-        function triggerFirstInteractionAudio(e) {
-            if (hasAutoStartedAudio) return;
-            hasAutoStartedAudio = true;
-            if (e && e.target && e.target.closest('#header-audio-toggle-btn')) return;
-            startBackgroundMusic();
+        function handleAutoStartTouchStart(e) {
+            if (e && e.touches && e.touches[0]) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
         }
-        document.addEventListener('pointerdown', triggerFirstInteractionAudio, { once: true });
+
+        function handleAutoStartTouchEnd(e) {
+            if (e && e.changedTouches && e.changedTouches[0]) {
+                const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+                const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+                if (dx > 14 || dy > 14) return;
+            }
+            triggerFirstInteractionAudio(e);
+        }
+
+        function removeFirstInteractionListeners() {
+            document.removeEventListener('touchstart', handleAutoStartTouchStart, { capture: true });
+            document.removeEventListener('touchend', handleAutoStartTouchEnd, { capture: true });
+            document.removeEventListener('click', triggerFirstInteractionAudio, { capture: true });
+            document.removeEventListener('keydown', triggerFirstInteractionAudio, { capture: true });
+        }
+
+        function triggerFirstInteractionAudio(e) {
+            if (hasAutoStartedAudio || isMusicPlaying || isAudioStarting || userExplicitlyMuted) return;
+            if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#header-audio-toggle-btn, #audio-toggle-btn')) return;
+            startBackgroundMusic({ fromAutoTrigger: true });
+        }
+
+        document.addEventListener('touchstart', handleAutoStartTouchStart, { capture: true, passive: true });
+        document.addEventListener('touchend', handleAutoStartTouchEnd, { capture: true, passive: true });
+        document.addEventListener('click', triggerFirstInteractionAudio, { capture: true });
+        document.addEventListener('keydown', triggerFirstInteractionAudio, { capture: true });
 
         function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
             try {
@@ -3566,6 +3684,27 @@
             drawLuckyWheel();
             renderWeddingCard();
             updateMusicToggleUI();
+
+            const localAudio = document.getElementById('local-bgm-audio');
+            if (localAudio) {
+                localAudio.addEventListener('pause', () => {
+                    if (bgmMode === 'local' && !isAudioStarting) {
+                        isMusicPlaying = false;
+                        bgmMode = 'idle';
+                        updateAudioStatusText("Âm thanh (Đã tắt)");
+                        updateMusicToggleUI();
+                    }
+                });
+                localAudio.addEventListener('play', () => {
+                    if (!userExplicitlyMuted) {
+                        isMusicPlaying = true;
+                        bgmMode = 'local';
+                        updateAudioStatusText("Đang phát: Lỡ Thương Nhau");
+                        updateMusicToggleUI();
+                    }
+                });
+            }
+
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(() => {
                     drawLuckyWheel();
