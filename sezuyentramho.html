@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Se Zuyên Trăm Họ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"ZEE Display"', '"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"ZEE Display"', '"Cormorant Garamond"', 'serif'],
+                        hand: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        crimson: {
+                            950: '#1D0603',
+                            900: '#3B0E07',
+                            850: '#52170C',
+                            800: '#6E2012',
+                            700: '#8F2D19',
+                            600: '#B33D24',
+                        },
+                        gold: {
+                            50: '#FFFBF6',
+                            100: '#FBECE0',
+                            200: '#F5D5BC',
+                            300: '#E8B88E',
+                            400: '#D4955F',
+                            500: '#B06E38',
+                            600: '#7D481E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Khai báo Font thương hiệu ZEE Display */
+        @font-face {
+            font-family: 'ZEE Display';
+            src: local('ZEE Display Medium'), local('ZEE Display'),
+                 url('./ZEEDisplay-Medium.ttf') format('truetype'),
+                 url('./ZEE Display.ttf') format('truetype');
+            font-weight: 400 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Nền Champagne Rose-Gold sáng đều */
+        body {
+            background-color: #F5D5BC;
+            color: #1D0603;
+            font-family: 'ZEE Display', 'Be Vietnam Pro', sans-serif;
+            background-image:
+                linear-gradient(180deg, #FDF2E7 0%, #F7DFC8 35%, #EFC7A3 72%, #E5B387 100%),
+                repeating-linear-gradient(45deg, rgba(59, 14, 7, 0.02) 0px, rgba(59, 14, 7, 0.02) 1px, transparent 1px, transparent 10px);
+            background-attachment: fixed;
+        }
+
+        .imperial-gold-card {
+            background: linear-gradient(155deg, rgba(255, 250, 244, 0.94) 0%, rgba(247, 223, 200, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            border: 2px solid #52170C;
+            box-shadow:
+                0 22px 45px -12px rgba(43, 9, 4, 0.34),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .crimson-text-gradient {
+            background: linear-gradient(180deg, #8F2D19 0%, #4A1208 55%, #1D0603 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 1px rgba(255, 248, 240, 0.7));
+        }
+
+        .crimson-action-btn {
+            background: linear-gradient(135deg, #7D2414 0%, #4A1208 55%, #240703 100%);
+            color: #FBECE0;
+            border: 1.5px solid #E8B88E;
+            box-shadow: 0 10px 24px rgba(43, 9, 4, 0.38), inset 0 1px 1px rgba(255, 243, 232, 0.35);
+        }
+        .crimson-action-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #9C311D 0%, #5E180B 55%, #2E0904 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(43, 9, 4, 0.5);
+        }
+        .crimson-action-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.2deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        @keyframes shakeTube {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-14deg) scale(1.06); }
+            40% { transform: rotate(14deg) scale(1.06); }
+            60% { transform: rotate(-10deg) scale(1.04); }
+            80% { transform: rotate(10deg) scale(1.04); }
+        }
+        .animate-shake-tube {
+            animation: shakeTube 0.45s ease-in-out infinite;
+        }
+
+        @keyframes revealPop {
+            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-reveal {
+            animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(232, 184, 142, 0.35);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(82, 23, 12, 0.6);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #2B0904;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-crimson-900 selection:text-gold-100">
+
+    <!-- Trình phát âm thanh nền nội bộ -->
+    <audio id="local-bgm-audio" preload="auto" loop></audio>
+
+    <!-- Header tối giản với Logo ZEEX Geometric -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2 z-20">
+        <button type="button" onclick="switchPage('oracle')" class="flex items-center gap-3 text-left cursor-pointer group">
+            <div class="h-11 px-3 rounded-xl bg-crimson-900 border-2 border-crimson-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <!-- Logo ZEEX Geometric Wordmark -->
+                <svg viewBox="0 0 260 110" class="h-7 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZEEX Logo">
+                    <defs>
+                        <linearGradient id="zeexGoldLogo" x1="0" y1="0" x2="260" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFBF6"/>
+                            <stop offset="55%" stop-color="#FBECE0"/>
+                            <stop offset="100%" stop-color="#E8B88E"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Chữ Z với vết khuyết V bên eo trái -->
+                    <path d="M8 26 H58 L32 55 L58 84 H8 V71 H34 L16 55 L34 39 H8 Z" fill="url(#zeexGoldLogo)"/>
+                    <!-- Chữ E thứ nhất -->
+                    <path d="M72 26 H118 V39 H86 V49 H111 V61 H86 V71 H118 V84 H72 Z" fill="url(#zeexGoldLogo)"/>
+                    <!-- Chữ E thứ hai -->
+                    <path d="M132 26 H178 V39 H146 V49 H171 V61 H146 V71 H178 V84 H132 Z" fill="url(#zeexGoldLogo)"/>
+                    <!-- Chữ X cỡ lớn ngắt quãng tại tâm -->
+                    <path d="M190 8 H207 L252 102 H235 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M235 8 H252 L231 46 H214 Z" fill="url(#zeexGoldLogo)"/>
+                    <path d="M211 64 H228 L207 102 H190 Z" fill="url(#zeexGoldLogo)"/>
+                </svg>
+            </div>
+            <div>
+                <span class="text-xs font-extrabold tracking-[0.22em] uppercase text-crimson-800 block">ZEE</span>
+                <span class="text-sm font-serif italic font-bold text-crimson-950">10 Years of Weaving Wife-Style</span>
+            </div>
+        </button>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- TRANG 1 (TRANG CHÍNH): GIEO QUẺ SE ZUYÊN                        -->
+    <!-- ================================================================ -->
+    <main id="page-oracle" class="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-6 sm:mb-8 relative w-full">
+            <!-- Nút Thắt Lụa Vàng Kim & Ruy-Băng Đỏ Ruby kèm Tua Rua -->
+            <div class="w-28 h-32 sm:w-32 sm:h-36 mx-auto mb-2 animate-float-slow relative flex items-center justify-center">
+                <div class="absolute inset-2 bg-crimson-800/15 rounded-full blur-xl"></div>
+                <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-[0_14px_20px_rgba(43,9,4,0.42)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nút thắt lụa vàng kim và ruy băng đỏ ruby">
+                    <defs>
+                        <linearGradient id="goldSilkMain" x1="20" y1="15" x2="200" y2="205" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF7DC"/>
+                            <stop offset="28%" stop-color="#F2C36B"/>
+                            <stop offset="58%" stop-color="#C9832B"/>
+                            <stop offset="85%" stop-color="#F6D07C"/>
+                            <stop offset="100%" stop-color="#7B4312"/>
+                        </linearGradient>
+                        <linearGradient id="goldSilkHighlight" x1="40" y1="10" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                            <stop offset="50%" stop-color="#FCE1A2" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#6B350C" stop-opacity="0.5"/>
+                        </linearGradient>
+                        <linearGradient id="rubyRibbonGrad" x1="65" y1="65" x2="155" y2="155" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#DF2A2A"/>
+                            <stop offset="48%" stop-color="#9A0F14"/>
+                            <stop offset="100%" stop-color="#4A0406"/>
+                        </linearGradient>
+                        <linearGradient id="tasselGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FBE09B"/>
+                            <stop offset="45%" stop-color="#C87E28"/>
+                            <stop offset="100%" stop-color="#783D10"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M98 158 V182" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M124 158 V196" stroke="url(#goldSilkMain)" stroke-width="5" stroke-linecap="round"/>
+
+                    <circle cx="98" cy="184" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2"/>
+                    <rect x="91.5" y="191" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)"/>
+                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="url(#tasselGrad)" stroke="#5E2B10" stroke-width="1"/>
+                    <path d="M95 198 L90 237 M98 198 V238 M101 198 L106 237" stroke="#FFF6D6" stroke-width="1.1" stroke-opacity="0.65"/>
+
+                    <circle cx="124" cy="198" r="7.5" fill="url(#goldSilkMain)" stroke="#5E2B10" stroke-width="1.2"/>
+                    <rect x="117.5" y="205" width="13" height="5.5" rx="2.5" fill="url(#rubyRibbonGrad)"/>
+                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="url(#tasselGrad)" stroke="#5E2B10" stroke-width="1"/>
+                    <path d="M121 212 L116 251 M124 212 V252 M127 212 L132 251" stroke="#FFF6D6" stroke-width="1.1" stroke-opacity="0.65"/>
+
+                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
+                    <path d="M110 18 C134 18, 146 42, 134 68 C126 84, 94 84, 86 68 C74 42, 86 18, 110 18 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+
+                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
+                    <path d="M110 162 C134 162, 146 138, 134 112 C126 96, 94 96, 86 112 C74 138, 86 162, 110 162 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+
+                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
+                    <path d="M38 90 C38 66, 62 54, 88 66 C104 74, 104 106, 88 114 C62 126, 38 114, 38 90 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+
+                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z" stroke="url(#goldSilkMain)" stroke-width="15" stroke-linejoin="round"/>
+                    <path d="M182 90 C182 66, 158 54, 132 66 C116 74, 116 106, 132 114 C158 126, 182 114, 182 90 Z" stroke="url(#goldSilkHighlight)" stroke-width="4"/>
+
+                    <path d="M84 64 L136 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M84 64 L136 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.45" stroke-linecap="round"/>
+                    <path d="M136 64 L84 116" stroke="url(#rubyRibbonGrad)" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M136 64 L84 116" stroke="#FF9B9B" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round"/>
+
+                    <path d="M80 68 C94 52, 126 52, 140 68" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M80 112 C94 128, 126 128, 140 112" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M78 72 C68 84, 68 96, 78 108" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M142 72 C152 84, 152 96, 142 108" stroke="url(#goldSilkMain)" stroke-width="12" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
+                <span>GIEO QUẺ SE ZUYÊN</span>
+            </div>
+
+            <!-- Artwork Concept: LÀM ZÂU TRĂM HỌ (chữ Z, Song Hỷ trong Ọ, không có sao trên chữ) -->
+            <div class="max-w-lg mx-auto my-2 px-2 relative group">
+                <svg id="concept-typo-svg" viewBox="0 0 760 270" class="w-full h-auto drop-shadow-[0_6px_14px_rgba(43,9,4,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LÀM ZÂU TRĂM HỌ">
+                    <defs>
+                        <linearGradient id="crimsonTypoGrad" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8F2D19"/>
+                            <stop offset="50%" stop-color="#4A1208"/>
+                            <stop offset="100%" stop-color="#1D0603"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Dòng 1: LÀM ZÂU -->
+                    <path d="M88 26 V112 H126 C138 112 144 103 144 94 C144 85 137 78 128 78 C120 78 115 84 115 91" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M164 112 L192 28 L220 112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M166 95 C176 114 208 114 218 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M180 12 L198 20" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M242 112 V28 L280 94 L318 28 V112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <path d="M376 38 C376 28 384 28 394 28 H446 L378 112 H436 C446 112 450 105 444 99" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <path d="M466 112 L494 28 L522 112" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M468 95 C478 114 510 114 520 95" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M482 18 L494 9 L506 18" stroke="url(#crimsonTypoGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <path d="M546 28 V84 C546 105 562 114 580 114 C598 114 614 105 614 84 V28" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
+
+                    <!-- Dòng 2: TRĂM HỌ -->
+                    <path d="M62 152 H122 M92 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M144 236 V152 H178 C196 152 206 162 206 175 C206 188 196 197 178 197 H144 M172 197 L208 236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M228 236 L256 152 L284 236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M230 219 C240 238 272 238 282 219" stroke="url(#crimsonTypoGrad)" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M244 134 C250 143 262 143 268 134" stroke="url(#crimsonTypoGrad)" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M308 236 V152 L346 218 L384 152 V236" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M442 152 V236 M504 152 V236 M442 194 H504" stroke="url(#crimsonTypoGrad)" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="578" cy="194" r="44" stroke="url(#crimsonTypoGrad)" stroke-width="8.5"/>
+                    <path d="M556 172 H573 L556 184 H573 M583 172 H600 L583 184 H600 M556 193 H573 M556 200 H570 M556 207 H573 M583 193 H600 M586 200 H600 M583 207 H600 M570 200 H586 M556 215 H573 M583 215 H600" stroke="url(#crimsonTypoGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="578" cy="252" r="5.5" fill="url(#crimsonTypoGrad)"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-2xl sm:text-4xl font-extrabold crimson-text-gradient tracking-wider uppercase">
+                Se Zuyên Trăm Họ
+            </h1>
+
+            <div class="mt-3 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed space-y-1">
+                <p>Cưới ZEE một mình thì vui, cả làng cùng cưới thì vui nhiều nhiều!</p>
+                <p>Gieo quẻ se zuyên: chia đôi deadline, nhân đôi hỷ sự!</p>
+                <p>Đừng lướt qua nhau nữa, tìm “nửa kia” của mình đi!</p>
+            </div>
+        </section>
+
+        <!-- Form Nhập Thông Tin Bói Tình Yêu -->
+        <section id="oracle-form-card" class="w-full imperial-gold-card rounded-3xl p-6 sm:p-9 relative">
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-6 items-start">
+
+                <!-- Cột 1: Bạn -->
+                <div class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">1</span>
+                            Bạn
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="user-name"
+                                autocomplete="off"
+                                onfocus="openDropdown('user')"
+                                oninput="filterDropdown('user')"
+                                placeholder="Bấm để chọn hoặc gõ tên..."
+                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all"
+                            >
+                            <button type="button" onclick="toggleDropdown('user')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="user-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-crimson-950 mb-1.5">Phòng ban (Department)</label>
+                        <select id="user-dept" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
+                            <option value="">Chọn Department</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-crimson-950 mb-1.5">Giới tính</label>
+                        <select id="user-gender" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
+                            <option value="Nữ">Nữ</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Biểu tượng Song Hỷ ZEE ở giữa -->
+                <div class="md:col-span-1 flex flex-col items-center justify-center py-2 md:pt-24">
+                    <div id="center-emblem" class="w-14 h-14 rounded-2xl bg-crimson-900 border-2 border-crimson-950 text-gold-200 flex items-center justify-center shadow-[0_8px_20px_rgba(43,9,4,0.35)] transition-transform">
+                        <span class="font-serif font-bold text-2xl text-gold-300">囍</span>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Người trong mộng -->
+                <div class="md:col-span-5 bg-gold-50/85 rounded-2xl p-5 border-2 border-crimson-900/35 space-y-4 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs font-bold">2</span>
+                            Người trong mộng
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="crush-name"
+                                autocomplete="off"
+                                onfocus="openDropdown('crush')"
+                                oninput="filterDropdown('crush')"
+                                placeholder="Bấm để chọn hoặc gõ tên..."
+                                class="w-full pl-4 pr-9 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 placeholder:text-crimson-900/40 transition-all"
+                            >
+                            <button type="button" onclick="toggleDropdown('crush')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 hover:text-crimson-950 p-1 cursor-pointer">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="crush-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-crimson-950 mb-1.5">Phòng ban (Department)</label>
+                        <select id="crush-dept" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/15 outline-none text-sm font-bold text-crimson-950 transition-all">
+                            <option value="">Chọn Department</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-crimson-950 mb-1.5">Giới tính</label>
+                        <select id="crush-gender" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950 transition-all">
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút Gieo Quẻ -->
+            <div class="mt-7 flex flex-col items-center">
+                <button id="divine-btn" onclick="calculateLoveDestiny()" class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-3 transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-gold-300"></i>
+                    <span id="divine-btn-text">Lắc ống xăm</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Khu vực Hiển thị Kết Quả Quẻ Bói -->
+        <section id="result-section" class="hidden w-full mt-8 animate-reveal">
+            <div class="imperial-gold-card rounded-3xl overflow-hidden">
+
+                <!-- Header Kết Quả -->
+                <div class="bg-crimson-900 text-gold-100 p-6 sm:p-8 text-center border-b-2 border-crimson-950 relative">
+                    <p id="result-tier-title" class="text-xs font-extrabold tracking-[0.2em] uppercase text-gold-300 mb-3">
+                        Quẻ đại cát, tâm đầu ý hợp
+                    </p>
+
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-crimson-950 border-4 border-gold-300 flex flex-col items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45)] mb-4">
+                        <span id="res-percentage" class="font-serif text-4xl sm:text-5xl font-extrabold text-gold-200">0%</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-100/80 mt-0.5">Thành đôi</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm sm:text-base font-bold text-gold-50 mb-3">
+                        <span><span id="res-user-name">Bạn</span> <span class="text-xs font-semibold text-gold-300">(<span id="res-user-dept">Dept</span>)</span></span>
+                        <span class="text-gold-300 text-lg">囍</span>
+                        <span><span id="res-crush-name">Người ấy</span> <span class="text-xs font-semibold text-gold-300">(<span id="res-crush-dept">Dept</span>)</span></span>
+                    </div>
+
+                    <div id="res-status-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide bg-gold-300 text-crimson-950">
+                        Tỉ lệ thành đôi
+                    </div>
+                </div>
+
+                <!-- Nội dung Lời Bình Giải -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="bg-gold-50/90 border-2 border-crimson-900/30 rounded-2xl p-5 sm:p-7 text-center shadow-inner">
+                        <span class="text-xs font-extrabold tracking-[0.18em] uppercase text-crimson-800 block mb-2">
+                            Tín hiệu tơ hồng
+                        </span>
+                        <h3 id="res-fortune-headline" class="font-serif text-2xl sm:text-3xl font-extrabold text-crimson-950 leading-snug">
+                            Tiêu đề quẻ
+                        </h3>
+                        <div class="w-20 h-0.5 bg-crimson-900/30 mx-auto my-4"></div>
+                        <p id="res-fortune-subtext" class="text-sm sm:text-base text-crimson-950/90 font-medium leading-relaxed text-justify sm:text-center">
+                            Lời bình giải chi tiết...
+                        </p>
+                    </div>
+
+                    <!-- Khối Đề Xuất Người Khác (CHỈ HIỆN KHI KHÔNG HỢP < 60%) -->
+                    <div id="alternative-match-box" class="hidden bg-crimson-900/10 border-2 border-dashed border-crimson-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shrink-0 mt-0.5 shadow-md">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div class="space-y-3 flex-grow">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-800 block">
+                                    Gợi ý chân ái khác tại ZEE
+                                </span>
+                                <p id="alt-funny-intro" class="text-sm text-crimson-950 font-semibold leading-relaxed text-justify">
+                                    Lời dẫn gợi ý...
+                                </p>
+                                <div class="bg-white/95 border border-crimson-900/30 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                                    <div>
+                                        <p id="alt-person-name" class="text-base font-extrabold text-crimson-950">Tên nhân sự</p>
+                                        <p id="alt-person-dept" class="text-xs font-bold text-crimson-800">Phòng ban</p>
+                                    </div>
+                                    <button onclick="tryAlternativeMatch()" class="px-4 py-2 rounded-xl crimson-action-btn text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                                        <i data-lucide="heart" class="w-3.5 h-3.5 text-gold-300"></i>
+                                        <span>Gieo quẻ với người này</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khối Chiếu Chỉ Thành Đôi: Tạo Thiệp Hỷ Trăm Họ (MỞ CHO TẤT CẢ MỌI NGƯỜI SAU KHI BÓI) -->
+                    <div id="matched-wedding-cta-box" class="bg-gradient-to-br from-gold-100 via-gold-50 to-gold-200/90 border-2 border-crimson-800 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+                        <div class="text-center sm:text-left space-y-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-crimson-900 text-gold-200">
+                                💍 Chiếu chỉ thành đôi
+                            </span>
+                            <h4 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-950">
+                                In Thiệp Hỷ Trăm Họ Ngay Thôi!
+                            </h4>
+                            <p class="text-xs sm:text-sm text-crimson-900/90 font-medium">
+                                Dù zuyên tới liền hay cần đẩy thuyền thêm chút nữa, tải 2 ảnh khuôn mặt lên để tự động cắt riêng phần đầu ghép vào thiệp cưới siêu dễ thương nha!
+                            </p>
+                        </div>
+                        <button onclick="openWeddingFromMatchedResult()" class="w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl crimson-action-btn font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="scroll-text" class="w-4 h-4 text-gold-300"></i>
+                            <span>Tạo Thiệp Hỷ Trăm Họ ngay</span>
+                        </button>
+                    </div>
+
+                    <!-- Banner CTA Chia sẻ Story mở Kho Sính Lễ -->
+                    <div class="bg-gradient-to-r from-crimson-950 via-crimson-900 to-crimson-950 text-gold-100 rounded-2xl p-5 border-2 border-gold-400/60 flex flex-col gap-4 shadow-lg">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="text-center sm:text-left space-y-1">
+                                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
+                                    🎁 Sính lễ độc quyền
+                                </span>
+                                <p class="text-sm sm:text-base font-bold text-gold-50">
+                                    Chia sẻ lên story để có cơ hội nhận sính lễ từ team <span class="text-gold-300 font-extrabold">Làm Zâu Trăm Họ</span>
+                                </p>
+                            </div>
+                            <button onclick="downloadStoryImage()" class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Lưu lời phán</span>
+                            </button>
+                        </div>
+
+                        <div class="pt-3 border-t border-gold-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <p class="text-xs text-gold-200/90 text-center sm:text-left">
+                                Đã đăng story xong rồi? Bấm nút bên phải để mở <strong>Kho sính lễ</strong> nhận quà ngay!
+                            </p>
+                            <button onclick="switchPage('wheel')" class="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-gold-200 to-amber-300 hover:brightness-105 text-crimson-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
+                                <i data-lucide="gift" class="w-4 h-4 text-crimson-900"></i>
+                                <span>Đã đăng story ➔ Mở sính lễ ngay thôi!</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Các nút tiện ích cuối thẻ kết quả -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="copyResultToClipboard()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-gold-100 text-crimson-950 border-2 border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4 text-crimson-800"></i>
+                            <span>Chép lời phán</span>
+                        </button>
+                        <button onclick="resetForm()" class="px-5 py-2.5 rounded-xl bg-crimson-900/10 hover:bg-crimson-900/20 text-crimson-950 border border-crimson-900/30 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4 text-crimson-800"></i>
+                            <span>Gieo quẻ khác</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- TRANG 2: CHIẾU CHỈ THÀNH ĐÔI (THIỆP HỶ & CẮT ĐẦU LIVE PREVIEW)    -->
+    <!-- ================================================================ -->
+    <main id="page-wedding" class="hidden w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
+        <div class="w-full flex items-center justify-between gap-2 mb-5">
+            <button onclick="switchPage('oracle')" class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Quay lại Gieo Quẻ</span>
+            </button>
+            <button onclick="switchPage('wheel')" class="px-4 py-2 rounded-full bg-crimson-900 hover:bg-crimson-800 text-gold-100 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+                <i data-lucide="gift" class="w-3.5 h-3.5 text-gold-300"></i>
+                <span>Mở kho sính lễ</span>
+            </button>
+        </div>
+
+        <section class="text-center mb-6 sm:mb-8 w-full">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-900 text-gold-100 border border-crimson-950 text-xs font-extrabold tracking-widest uppercase mb-3 shadow-md">
+                <span>CHIẾU CHỈ THÀNH ĐÔI</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl font-extrabold crimson-text-gradient tracking-wider uppercase">
+                Thiệp Hỷ Trăm Họ
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
+                Tải 2 ảnh khuôn mặt lên, hệ thống sẽ <strong>tự động cắt riêng phần đầu & tóc (xóa sạch cổ áo, vai, nền)</strong> để ghép thành sticker bobblehead lên đồ cưới cực yêu!
+            </p>
+        </section>
+
+        <!-- Form nhập thông tin tạo thiệp + Live Preview -->
+        <section class="w-full imperial-gold-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Cột Bạn -->
+                <div class="bg-gold-50/90 rounded-2xl p-4 sm:p-5 border-2 border-crimson-900/30 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-crimson-900/15 pb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">1</span>
+                            Bạn
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="wed-p1-name"
+                            autocomplete="off"
+                            onfocus="openWeddingDropdown('p1')"
+                            oninput="filterWeddingDropdown('p1')"
+                            placeholder="Chọn hoặc gõ tên của bạn..."
+                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950"
+                        >
+                        <button type="button" onclick="toggleWeddingDropdown('p1')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="wed-p1-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15"></div>
+                    </div>
+
+                    <!-- Upload ảnh mặt Bạn -->
+                    <div class="space-y-2">
+                        <label class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
+                            <i data-lucide="camera" class="w-4 h-4 text-crimson-800"></i>
+                            <span id="wed-p1-upload-label">Ảnh mặt Bạn</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleWeddingFaceUpload('p1', event)">
+                        </label>
+                        <p id="wed-p1-status" class="hidden text-[11px] font-bold text-crimson-800 text-center"></p>
+
+                        <!-- Thanh chỉnh ảnh mặt 1 -->
+                        <div id="wed-p1-controls" class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Phóng to</span>
+                                <input type="range" min="60" max="175" value="100" oninput="updateWeddingFaceAdjust('p1', 'scale', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Ngang</span>
+                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p1', 'offsetX', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Dọc</span>
+                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p1', 'offsetY', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Cắt cằm</span>
+                                <input type="range" min="-35" max="35" value="0" oninput="updateWeddingFaceAdjust('p1', 'chinTrim', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Xoay</span>
+                                <input type="range" min="-30" max="30" value="0" oninput="updateWeddingFaceAdjust('p1', 'rotate', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Nửa kia -->
+                <div class="bg-gold-50/90 rounded-2xl p-4 sm:p-5 border-2 border-crimson-900/30 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-crimson-900/15 pb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-crimson-900 text-gold-200 flex items-center justify-center text-xs">2</span>
+                            Nửa kia
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="wed-p2-name"
+                            autocomplete="off"
+                            onfocus="openWeddingDropdown('p2')"
+                            oninput="filterWeddingDropdown('p2')"
+                            placeholder="Chọn hoặc gõ tên nửa kia..."
+                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border-2 border-crimson-900/25 focus:border-crimson-800 outline-none text-sm font-bold text-crimson-950"
+                        >
+                        <button type="button" onclick="toggleWeddingDropdown('p2')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson-800 p-1 cursor-pointer">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="wed-p2-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto custom-scrollbar rounded-xl bg-gold-50 border-2 border-crimson-900 shadow-2xl z-50 divide-y divide-crimson-900/15"></div>
+                    </div>
+
+                    <!-- Upload ảnh mặt Nửa kia -->
+                    <div class="space-y-2">
+                        <label class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-gold-100 border-2 border-dashed border-crimson-800/50 text-xs font-extrabold text-crimson-900 flex items-center justify-center gap-2 cursor-pointer transition-all">
+                            <i data-lucide="camera" class="w-4 h-4 text-crimson-800"></i>
+                            <span id="wed-p2-upload-label">Ảnh mặt Nửa kia</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleWeddingFaceUpload('p2', event)">
+                        </label>
+                        <p id="wed-p2-status" class="hidden text-[11px] font-bold text-crimson-800 text-center"></p>
+
+                        <!-- Thanh chỉnh ảnh mặt 2 -->
+                        <div id="wed-p2-controls" class="hidden bg-white/85 rounded-xl p-3 border border-crimson-900/20 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Phóng to</span>
+                                <input type="range" min="60" max="175" value="100" oninput="updateWeddingFaceAdjust('p2', 'scale', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Ngang</span>
+                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p2', 'offsetX', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Dọc</span>
+                                <input type="range" min="-85" max="85" value="0" oninput="updateWeddingFaceAdjust('p2', 'offsetY', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Cắt cằm</span>
+                                <input type="range" min="-35" max="35" value="0" oninput="updateWeddingFaceAdjust('p2', 'chinTrim', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-crimson-900">
+                                <span>Xoay</span>
+                                <input type="range" min="-30" max="30" value="0" oninput="updateWeddingFaceAdjust('p2', 'rotate', this.value)" class="w-36 accent-crimson-900">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tùy chọn tự động cắt riêng phần đầu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-gold-50/90 border border-crimson-900/25 rounded-2xl px-4 py-3">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="wed-ai-cutout-toggle" checked onchange="toggleAiHeadCutout(this.checked)" class="w-4 h-4 accent-crimson-900 rounded cursor-pointer">
+                    <span class="text-xs sm:text-sm font-extrabold text-crimson-950">✂️ Tự động cắt riêng phần đầu (tách nền & loại bỏ vai áo)</span>
+                </label>
+                <span class="text-[11px] font-semibold text-crimson-800/80">Dùng thanh Cắt cằm bên trên để chỉnh sát cằm hơn</span>
+            </div>
+
+            <!-- Thông tin Địa điểm & Thời gian cố định -->
+            <div class="bg-gold-50/95 border-2 border-crimson-900/25 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800 block">Thông tin lễ vu quy cố định trên thiệp</span>
+                    <p class="text-sm font-extrabold text-crimson-950 mt-0.5">Tại dinh thự ZEE</p>
+                </div>
+                <div class="px-3.5 py-1.5 rounded-xl bg-crimson-900 text-gold-100 text-xs font-extrabold">
+                    Thời gian: asap giúp em nha team
+                </div>
+            </div>
+
+            <!-- Chọn 1 trong 4 mẫu thiệp cưới -->
+            <div class="space-y-2.5">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-crimson-900">Chọn phong cách thiệp cưới</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" id="style-btn-carry" onclick="setWeddingStyle('carry')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900 bg-crimson-900 text-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                        🕊️ Bế nhau bay bổng
+                    </button>
+                    <button type="button" id="style-btn-chibi" onclick="setWeddingStyle('chibi')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                        💐 Đứng cầm hoa cưới
+                    </button>
+                    <button type="button" id="style-btn-frame" onclick="setWeddingStyle('frame')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                        ✨ Nét vẽ tối giản Save The Date
+                    </button>
+                    <button type="button" id="style-btn-aodai" onclick="setWeddingStyle('aodai')" class="wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all">
+                        🏮 Áo dài Hỷ sự ZEE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Preview Thiệp Hỷ Trăm Họ -->
+            <div id="wedding-result-section" class="pt-4 border-t border-crimson-900/20 flex flex-col items-center space-y-5">
+                <div class="text-center space-y-1">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-900 text-gold-200 text-xs font-extrabold tracking-wider uppercase">
+                        Xem trước trực tiếp Thiệp Hỷ Trăm Họ
+                    </span>
+                    <p class="text-xs font-semibold text-crimson-900/80">
+                        Tải ảnh khuôn mặt lên và kéo các thanh điều chỉnh bên trên để căn kích thước, vị trí đầu khớp với đồ cưới nhé!
+                    </p>
+                </div>
+
+                <!-- Canvas hiển thị Thiệp Hỷ 1080x1620 -->
+                <div class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-crimson-900 shadow-2xl bg-[#FDF2E7]">
+                    <canvas id="wedding-card-canvas" width="1080" height="1620" class="w-full h-auto block"></canvas>
+                </div>
+
+                <!-- Nút Lưu Thiệp Hỷ & sang Vòng Quay Sính Lễ -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                    <button onclick="downloadWeddingCard()" class="crimson-action-btn px-8 py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4 text-gold-300"></i>
+                        <span>Lưu thiệp hỷ</span>
+                    </button>
+                    <button onclick="switchPage('wheel')" class="px-6 py-3.5 rounded-xl bg-gold-300 hover:bg-gold-200 text-crimson-950 border-2 border-crimson-900 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>Đã đăng story ➔ Mở sính lễ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- TRANG 3: VÒNG QUAY SÍNH LỄ                                       -->
+    <!-- ================================================================ -->
+    <main id="page-wheel" class="hidden w-full max-w-5xl mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col items-center animate-reveal">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-5">
+            <button onclick="switchPage('oracle')" class="px-4 py-2 rounded-full bg-gold-50/90 hover:bg-white text-crimson-950 border-2 border-crimson-900/40 text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Quay lại Gieo Quẻ</span>
+            </button>
+            <span class="text-xs sm:text-sm font-serif italic font-bold text-crimson-900">Chia tin vui, nhận lộc hỷ</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-crimson-900 text-gold-200 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-300"></i>
+                <span>Đã đăng story</span>
+            </span>
+        </div>
+
+        <section class="text-center mb-6 sm:mb-8 w-full">
+            <div class="w-16 h-18 mx-auto mb-2">
+                <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-md" fill="none">
+                    <path d="M98 158 V182 M124 158 V196" stroke="#C9832B" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 197 L84 236 C91 241 105 241 112 236 L104 197 Z" fill="#C9832B"/>
+                    <path d="M118 211 L110 250 C117 255 131 255 138 250 L130 211 Z" fill="#C9832B"/>
+                    <circle cx="110" cy="48" r="24" stroke="#C9832B" stroke-width="14"/>
+                    <circle cx="110" cy="132" r="24" stroke="#C9832B" stroke-width="14"/>
+                    <circle cx="68" cy="90" r="24" stroke="#C9832B" stroke-width="14"/>
+                    <circle cx="152" cy="90" r="24" stroke="#C9832B" stroke-width="14"/>
+                    <path d="M84 64 L136 116 M136 64 L84 116" stroke="#9A0F14" stroke-width="15" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-extrabold crimson-text-gradient tracking-wider uppercase">
+                Vòng quay sính lễ
+            </h1>
+            <p id="wheel-greeting" class="mt-2.5 text-sm sm:text-base text-crimson-950 font-semibold max-w-2xl mx-auto leading-relaxed">
+                Mời bạn nhận lộc sính lễ từ Làm Zâu Trăm Họ. Nhớ khấn ông bà để quay ra tráp quà giá trị nhất nhé!
+            </p>
+        </section>
+
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Cột Trái: Vòng Quay Canvas -->
+            <div class="lg:col-span-7 imperial-gold-card rounded-3xl p-5 sm:p-7 flex flex-col items-center">
+                <div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center my-2">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_6px_10px_rgba(29,6,3,0.45)]">
+                        <svg width="42" height="46" viewBox="0 0 42 46" fill="none">
+                            <path d="M21 44L4 12C2 8 5 2 10 2H32C37 2 40 8 38 12L21 44Z" fill="#1D0603" stroke="#F5D5BC" stroke-width="3"/>
+                            <circle cx="21" cy="14" r="5" fill="#E8B88E"/>
+                        </svg>
+                    </div>
+                    <canvas id="lucky-wheel-canvas" width="520" height="520" class="w-full h-full rounded-full shadow-[0_18px_40px_rgba(43,9,4,0.4)]"></canvas>
+                </div>
+
+                <div class="w-full mt-5 flex flex-col items-center gap-2.5">
+                    <button id="spin-wheel-btn" onclick="spinLuckyWheel()" class="crimson-action-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i id="spin-btn-icon" data-lucide="sparkles" class="w-5 h-5 text-gold-300"></i>
+                        <span id="spin-btn-label">Quay sính lễ ngay!</span>
+                    </button>
+                    <p id="wheel-status-note" class="text-xs font-bold text-crimson-900/80 text-center">
+                        Mỗi người có duy nhất 1 lượt quay sính lễ.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cột Phải: Phiếu Nhận Sính Lễ + Kho Sính Lễ -->
+            <div class="lg:col-span-5 space-y-5">
+                <div id="gift-voucher-card" class="hidden imperial-gold-card rounded-3xl overflow-hidden border-2 border-crimson-950 shadow-xl animate-reveal">
+                    <div class="bg-crimson-900 text-gold-100 p-5 text-center border-b-2 border-gold-300/40">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold-300 text-crimson-950 text-[11px] font-extrabold tracking-wide mb-2">
+                            Phiếu nhận sính lễ
+                        </span>
+                        <div id="voucher-prize-icon" class="text-5xl my-1">🎁</div>
+                        <h3 id="voucher-prize-name" class="font-serif text-2xl sm:text-3xl font-extrabold text-gold-100">Tên sính lễ</h3>
+                    </div>
+                    <div class="p-5 space-y-3.5">
+                        <div class="bg-white/95 rounded-2xl p-3.5 border border-crimson-900/20 text-center">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-800">Chủ nhân sính lễ</p>
+                            <p id="voucher-winner-name" class="text-base font-extrabold text-crimson-950 mt-0.5">Nhân sự ZEE</p>
+                            <p id="voucher-spin-time" class="text-[11px] font-semibold text-crimson-900/70 mt-0.5">Thời gian quay</p>
+                        </div>
+
+                        <div class="bg-crimson-950 text-gold-100 rounded-2xl p-4 text-center space-y-1.5 border border-gold-300/40">
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-300 text-crimson-950">
+                                Cách nhận sính lễ
+                            </span>
+                            <p class="text-xs sm:text-sm font-bold leading-relaxed text-gold-50">
+                                Khoe ngay story thiệp hỷ và kết quả quay sính lễ để cầm quà liền tay nhé!
+                            </p>
+                            <p class="text-[11px] font-semibold text-gold-300">
+                                Hãy đưa màn hình này cho Làm Zâu Trăm Họ để được nhận quà ngay nhé!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kho Sính Lễ -->
+                <div class="imperial-gold-card rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-crimson-900/20 pb-3">
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-950">Kho sính lễ</h3>
+                            <p class="text-xs font-semibold text-crimson-800">6 tráp sính lễ hấp dẫn đang chờ đón bạn!</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-crimson-900 text-gold-200 flex items-center justify-center shadow-sm">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="prize-collection-grid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-6 px-4 text-xs text-crimson-950/85 border-t border-crimson-900/25 mt-10 relative">
+        <p class="font-extrabold text-crimson-950 tracking-wider">SE ZUYÊN TRĂM HỌ</p>
+        <p class="mt-1 font-medium">Kết quả mang tính giải trí, vui lòng xem và không áp dụng!</p>
+        <div class="mt-3 flex items-center justify-center gap-3 text-[11px] text-crimson-900/60">
+            <button onclick="openAudioModal()" class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Cài đặt nhạc nền">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span id="footer-audio-status">Âm thanh</span>
+            </button>
+            <span>|</span>
+            <button onclick="openBtcModal()" class="hover:text-crimson-950 inline-flex items-center gap-1 cursor-pointer" title="Dành cho BTC">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>BTC</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal Chúc Mừng Trúng Sính Lễ -->
+    <div id="prize-result-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="imperial-gold-card rounded-3xl max-w-md w-full overflow-hidden border-2 border-gold-300 text-center animate-reveal">
+            <div class="bg-crimson-900 text-gold-100 p-6 border-b-2 border-crimson-950 relative">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-300 text-crimson-950 text-xs font-extrabold tracking-wide mb-3">
+                    Chúc mừng nhận lộc sính lễ
+                </span>
+                <div id="prize-modal-icon" class="text-6xl my-2 drop-shadow-md">🎁</div>
+                <h3 id="prize-modal-name" class="font-serif text-3xl font-extrabold text-gold-100">Tên quà</h3>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="prize-modal-message" class="text-sm text-crimson-950 font-semibold leading-relaxed">
+                    Lời chúc mừng...
+                </p>
+                <div class="bg-crimson-950 text-gold-100 rounded-2xl p-4 space-y-1 border border-gold-300/40">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-gold-300">Cách nhận sính lễ</p>
+                    <p class="text-xs sm:text-sm font-bold">
+                        Khoe ngay story thiệp hỷ và kết quả quay sính lễ để cầm quà liền tay nhé!
+                    </p>
+                    <p class="text-[11px] text-gold-200">
+                        Hãy đưa màn hình này cho Làm Zâu Trăm Họ để được nhận quà ngay nhé!
+                    </p>
+                </div>
+                <button onclick="closePrizeModal()" class="w-full py-3 rounded-xl crimson-action-btn font-extrabold text-sm cursor-pointer">
+                    Nhận phiếu sính lễ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cài Đặt Nhạc Nền -->
+    <div id="audio-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="imperial-gold-card rounded-3xl max-w-md w-full overflow-hidden border-2 border-crimson-950">
+            <div class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
+                <h3 class="font-serif text-lg font-bold text-gold-200">Cài đặt nhạc nền</h3>
+                <button onclick="closeAudioModal()" class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-crimson-950">Nhạc nền: Lỡ Thương Nhau</span>
+                    <button id="audio-toggle-btn" onclick="toggleBackgroundMusic()" class="px-4 py-1.5 rounded-full crimson-action-btn text-xs font-bold cursor-pointer">
+                        Bật / Tắt nhạc
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-crimson-950 mb-1.5">Âm lượng nhạc nền</label>
+                    <input type="range" id="bgm-volume-slider" min="0" max="100" value="75" oninput="setBgmVolume(this.value)" class="w-full accent-crimson-900">
+                </div>
+                <div class="bg-gold-50/90 border border-crimson-900/25 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-crimson-900">Chọn file nhạc MP3/WAV từ máy (nếu muốn phát trực tiếp):</p>
+                    <label class="w-full py-2 px-3 rounded-xl bg-white hover:bg-gold-100 border border-crimson-900/30 text-xs font-extrabold text-crimson-950 flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Tải file nhạc MP3 lên</span>
+                        <input type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal BTC Reset Lượt Quay -->
+    <div id="btc-modal" class="hidden fixed inset-0 z-50 bg-crimson-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="imperial-gold-card rounded-3xl max-w-sm w-full overflow-hidden border-2 border-crimson-950">
+            <div class="p-5 border-b border-crimson-900/20 flex items-center justify-between bg-crimson-900 text-gold-100">
+                <h3 class="font-serif text-lg font-bold text-gold-200">Khu vực BTC</h3>
+                <button onclick="closeBtcModal()" class="w-8 h-8 rounded-full bg-crimson-950 text-gold-200 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs font-semibold text-crimson-950">Nhập mã BTC để mở khóa lại lượt quay trên thiết bị này:</p>
+                <input type="password" id="btc-code-input" placeholder="Nhập mã BTC..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-crimson-900/30 text-sm font-bold text-crimson-950 outline-none">
+                <button onclick="confirmBtcReset()" class="w-full py-2.5 rounded-xl crimson-action-btn text-xs font-extrabold cursor-pointer">
+                    Xác nhận mở khóa lượt quay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Thông Báo -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-crimson-950 border-2 border-gold-300 text-gold-100 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 max-w-[92vw] text-center">
+        <i data-lucide="sparkles" class="w-4 h-4 text-gold-300 shrink-0"></i>
+        <span id="toast-message">Thông báo</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU 99 NHÂN SỰ CHÍNH THỨC CỦA ZEE
+        // ==========================================
+        const STORAGE_KEY = "ZEE_SE_ZUYEN_STAFF_DATA_V8";
+        const WHEEL_LOCK_KEY = "ZEE_WHEEL_USER_LOCK_V5";
+
+        const ZEE_STAFF_DATA = [
+            // .BOD
+            { name: "Trần Xuân Ngọc", dept: ".BOD", gender: "Nam" },
+            { name: "Phạm Minh Vũ", dept: ".BOD", gender: "Nam" },
+            { name: "Nguyễn Quyết Thắng", dept: ".BOD", gender: "Nam" },
+            { name: "Vũ Tuấn An", dept: ".BOD", gender: "Nam" },
+            { name: "Phan Thị Mỹ Nương", dept: ".BOD", gender: "Nữ" },
+
+            // Account HCM
+            { name: "Phan Thiên Tâm", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Nhật Minh", dept: "Account HCM", gender: "Nam" },
+            { name: "Mai Trọng Đạt", dept: "Account HCM", gender: "Nam" },
+            { name: "Nguyễn Ý Vy", dept: "Account HCM", gender: "Nữ" },
+            { name: "Phương Thúy Hiền", dept: "Account HCM", gender: "Nữ" },
+            { name: "Lâm Phú Thịnh", dept: "Account HCM", gender: "Nam" },
+            { name: "Ngô Anh Vy", dept: "Account HCM", gender: "Nữ" },
+            { name: "Dư Anh Thi", dept: "Account HCM", gender: "Nữ" },
+            { name: "Ngô Nguyễn Thanh Thúy", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Trúc Quỳnh", dept: "Account HCM", gender: "Nữ" },
+            { name: "Bùi Khánh Linh", dept: "Account HCM", gender: "Nữ" },
+            { name: "Thái Hương Nhi", dept: "Account HCM", gender: "Nữ" },
+            { name: "Võ Thị Quỳnh Trang", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Thu Hoàng Anh", dept: "Account HCM", gender: "Nữ" },
+            { name: "Lê Hà Lam Nguyên", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Hiếu Hạnh", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Hoàng Nhã Linh", dept: "Account HCM", gender: "Nữ" },
+            { name: "Phan Ngọc Bảo Trâm", dept: "Account HCM", gender: "Nữ" },
+            { name: "Tôn Thị Mỹ Hưng", dept: "Account HCM", gender: "Nữ" },
+            { name: "Nguyễn Phượng Quỳnh", dept: "Account HCM", gender: "Nữ" },
+
+            // Account HN
+            { name: "Nguyễn Đức An", dept: "Account HN", gender: "Nam" },
+            { name: "Bùi Khánh Phương", dept: "Account HN", gender: "Nữ" },
+            { name: "Nguyễn Tố Ngọc Trâm", dept: "Account HN", gender: "Nữ" },
+            { name: "Dương Quỳnh Trang", dept: "Account HN", gender: "Nữ" },
+            { name: "Nguyễn Thị Bảo Hà", dept: "Account HN", gender: "Nữ" },
+            { name: "Đào Công Hào", dept: "Account HN", gender: "Nam" },
+            { name: "Nguyễn Tú Anh", dept: "Account HN", gender: "Nữ" },
+            { name: "Nguyễn Hiền My", dept: "Account HN", gender: "Nữ" },
+            { name: "Chu Ngọc Linh", dept: "Account HN", gender: "Nữ" },
+            { name: "Nguyễn Hoàng Minh", dept: "Account HN", gender: "Nam" },
+            { name: "Trần Văn Thịnh", dept: "Account HN", gender: "Nam" },
+            { name: "Thái Khánh Huyền", dept: "Account HN", gender: "Nữ" },
+            { name: "Võ Hồng Anh", dept: "Account HN", gender: "Nữ" },
+
+            // Corporate PR
+            { name: "Trần Ngọc Ánh", dept: "Corporate PR", gender: "Nữ" },
+
+            // Creative
+            { name: "Lê Đức Quang", dept: "Creative", gender: "Nam" },
+            { name: "Nguyễn Diệu Linh", dept: "Creative", gender: "Nữ" },
+            { name: "Trần Mai Thanh Trúc", dept: "Creative", gender: "Nữ" },
+            { name: "Trần Quốc Việt", dept: "Creative", gender: "Nam" },
+            { name: "Nguyễn Hoàng Lâm", dept: "Creative", gender: "Nam" },
+            { name: "Lê Phương Linh", dept: "Creative", gender: "Nữ" },
+            { name: "Nguyễn Hoàng Doãn", dept: "Creative", gender: "Nam" },
+            { name: "Nguyễn Tống Quỳnh Tiên", dept: "Creative", gender: "Nữ" },
+            { name: "Nguyễn Phạm Khánh Đoan", dept: "Creative", gender: "Nữ" },
+            { name: "Đinh Thị Quỳnh Châu", dept: "Creative", gender: "Nữ" },
+            { name: "Nguyễn Khánh Linh", dept: "Creative", gender: "Nữ" },
+            { name: "Trần Thế Tài", dept: "Creative", gender: "Nam" },
+            { name: "Lê Anh Thi", dept: "Creative", gender: "Nữ" },
+            { name: "Lê Thúy Dung", dept: "Creative", gender: "Nữ" },
+            { name: "Nguyễn Ngọc Thiên Vy", dept: "Creative", gender: "Nữ" },
+            { name: "Nguyễn Hoàng Minh Nhi", dept: "Creative", gender: "Nữ" },
+
+            // Finance
+            { name: "Vũ Thị Anh Đào", dept: "Finance", gender: "Nữ" },
+            { name: "Nguyễn Thị Bích Ngọc", dept: "Finance", gender: "Nữ" },
+            { name: "Hồ Thị Thanh Vân", dept: "Finance", gender: "Nữ" },
+            { name: "Trần Thu Trà", dept: "Finance", gender: "Nữ" },
+            { name: "Thái Thị Lin Na", dept: "Finance", gender: "Nữ" },
+            { name: "Đinh Nguyễn Quỳnh My", dept: "Finance", gender: "Nữ" },
+
+            // HR
+            { name: "Trần Thị Thanh Tâm", dept: "HR", gender: "Nữ" },
+            { name: "Nguyễn Thị Yến", dept: "HR", gender: "Nữ" },
+            { name: "Lâm Sáng Tường", dept: "HR", gender: "Nam" },
+            { name: "Lê Thảo Nhi", dept: "HR", gender: "Nữ" },
+
+            // Operations
+            { name: "Trần Đức Thắng", dept: "Operations", gender: "Nam" },
+
+            // KOL & KOL HN
+            { name: "Nguyễn Vũ Hoàng Anh", dept: "KOL", gender: "Nữ" },
+            { name: "Võ Trần Mai Thanh", dept: "KOL", gender: "Nữ" },
+            { name: "Vũ Thị Ngọc Anh", dept: "KOL", gender: "Nữ" },
+            { name: "Hoàng Thị Ngọc Vân", dept: "KOL", gender: "Nữ" },
+            { name: "Cao Nguyên Phương", dept: "KOL", gender: "Nữ" },
+            { name: "Lê Thị Thảo Nguyên", dept: "KOL", gender: "Nữ" },
+            { name: "Bùi Lê Thảo Vy", dept: "KOL", gender: "Nữ" },
+            { name: "Nguyễn Đình Vĩnh Kỳ", dept: "KOL", gender: "Nam" },
+            { name: "Trương Mỹ Ngọc", dept: "KOL", gender: "Nữ" },
+            { name: "Đồng Phước Tài Khoa", dept: "KOL", gender: "Nam" },
+            { name: "Nguyễn Thị Ngọc Linh", dept: "KOL HN", gender: "Nữ" },
+            { name: "Nguyễn Mỹ Hạnh", dept: "KOL HN", gender: "Nữ" },
+
+            // Strategy
+            { name: "Đỗ Tấn Phát", dept: "Strategy", gender: "Nam" },
+            { name: "Nguyễn Anh Thư", dept: "Strategy", gender: "Nữ" },
+            { name: "Nguyễn Phương Bảo Ngọc", dept: "Strategy", gender: "Nữ" },
+            { name: "Lê Thái Hà Châu", dept: "Strategy", gender: "Nữ" },
+            { name: "Nguyễn Hoàng Quân", dept: "Strategy", gender: "Nam" },
+            { name: "Hà Minh Đức", dept: "Strategy", gender: "Nam" },
+
+            // Social HCM & Social HN
+            { name: "Thái Trường Hải", dept: "Social HCM", gender: "Nam" },
+            { name: "Võ Thị Hồng Nhung", dept: "Social HCM", gender: "Nữ" },
+            { name: "Nguyễn Mạnh Cường", dept: "Social HCM", gender: "Nam" },
+            { name: "Phạm Thiên Hà", dept: "Social HCM", gender: "Nữ" },
+            { name: "Nguyễn Kim Ngọc", dept: "Social HCM", gender: "Nữ" },
+            { name: "Phạm Thu Uyên", dept: "Social HCM", gender: "Nữ" },
+            { name: "Lê Thị Quỳnh Anh", dept: "Social HCM", gender: "Nữ" },
+            { name: "Hoàng Gia Thuyên", dept: "Social HCM", gender: "Nam" },
+            { name: "Ngô Bảo Ngọc", dept: "Social HCM", gender: "Nữ" },
+            { name: "Phạm Diệu Thúy", dept: "Social HCM", gender: "Nữ" },
+            { name: "Lương Thị Diệu Linh", dept: "Social HCM", gender: "Nữ" },
+            { name: "Nguyễn Ngọc Gia Hân", dept: "Social HCM", gender: "Nữ" },
+            { name: "Trà Lê Hoài Duyên", dept: "Social HCM", gender: "Nữ" },
+            { name: "Phan Phương Yến", dept: "Social HCM", gender: "Nữ" },
+            { name: "Hoàng Mai Linh", dept: "Social HN", gender: "Nữ" }
+        ];
+
+        let staffList = [];
+        let currentSuggestedPerson = null;
+        let lastFortunePair = null;
+        let hasCompletedFortune = false;
+
+        // ==========================================
+        // 2. KỊCH BẢN LỜI PHÁN (THỐNG NHẤT ZUYÊN, PHI GIỚI TÍNH, KHÔNG ĐOÁN MỆNH)
+        // ==========================================
+        const UNMATCHED_SCENARIOS = [
+            {
+                headline: "E là không thể",
+                subtext: "Ôi giời ơi, thầy vừa lắc ống xăm nghe cái 'cạch' một phát là biết ngay quẻ này mỏng hơn cả lá bánh tráng phơi sương! Chiếu theo bảng âm dương ngũ hành thì tần số hai bạn hơi lệch pha nhau một chút, một người nóng vội như deadline 5 giờ chiều, người kia lại thong thả như ly trà tắc vỉa hè, ghép vào nhau chỉ có bốc khói chứ không thành cơm cháo gì đâu. Thầy phán thật lòng: sợi chỉ hồng nhà hai đứa nó đang tự thắt thành chữ 'Thôi', cứ giữ tình đồng nghiệp trong sáng, thỉnh thoảng rủ nhau uống trà sữa rồi ai về bàn nấy chạy KPI cho lành nhé!"
+            },
+            {
+                headline: "Sinh ra đã là thứ đối lập nhau",
+                subtext: "Chà chà, thầy bấm đốt ngón tay tính cung zuyên mà suýt trẹo cả khớp! Một người hệ thực tế thích chốt đơn cái rụp, người kia hệ bay bổng thích đi chill ngắm mây trời, đứng cạnh nhau chưa đầy ba phút là từ trường văn phòng đã nhiễu sóng như wifi cuối tháng. Ông Tơ Bà Nguyệt nhìn lá số hai đứa mà chỉ biết thở dài sườn sượt, vội lật sổ tìm bến đỗ bình yên hơn. Thầy dặn: Đừng cố bẻ cong quy luật tạo hóa, để dành năng lượng đó mà săn sale cuối tháng cho sướng thân!"
+            },
+            {
+                headline: "100% cơ thể là lốp trưởng",
+                subtext: "Úi chà, quẻ này vừa rơi xuống chiếu đã thoang thoảng mùi cao su hảo hạng! Xét cung Phu Thê thì trống huơ trống hoác, còn cung Dự Phòng thì sáng rực như đèn pha ô tô. Trong khi bạn đang mơ mộng về mâm trầu cau đi hỏi cưới thì người ta chỉ coi bạn là chiếc lốp dự phòng êm ái nhất mỗi khi xe đời xì hơi hoặc cần người gánh deadline hộ. Thầy khuyên chân thành: Lau nước mắt đi con, trả lại chức lốp trưởng cao quý này cho người khác rồi hiên ngang bước tới, đời còn dài và ZEE còn bao nhiêu cực phẩm!"
+            },
+            {
+                headline: "Như một người rưng thôiii",
+                subtext: "Thầy gieo ba đồng xu cổ mà cả ba đồng đều lăn tít ra cửa, điềm báo rõ ràng là có zuyên gặp mặt ở hành lang ZEE chứ chưa có phận chung một mâm cơm! Hai bạn thở chung bầu không khí điều hòa 24 độ, uống chung một quán cà phê dưới sảnh nhưng nhịp đập con tim lại lệch nhau tận ba múi giờ tâm linh. Thôi thì cứ mỉm cười chào nhau thật lịch sự rồi xem như người rưng ngược lối cho lòng nhẹ tênh, chỉ số zuyên nợ vừa đủ để thả tim dạo trên group chat công ty rồi thôi nhé!"
+            },
+            {
+                headline: "Mãi là anh em",
+                subtext: "Chúc mừng hai bạn vừa bốc trúng quẻ 'Tình Đồng Chí Bất Diệt'! Xem quẻ lá số thấy zuyên hai đứa hợp nhau ở đúng cung Huynh Đệ, nghĩa là rủ nhau thức trắng đêm chạy pitch hay đi ăn lẩu chia tiền thì cực kỳ ăn ý, nhưng tuyệt đối không nảy sinh nổi một tia lửa lãng mạn nào. Đừng buồn vì trượt kèo hẹn hò, thầy phán có thêm một chiến hữu sẵn sàng vỗ vai an ủi mỗi khi sếp gọi tên còn quý hơn vàng mười đó nha!"
+            },
+            {
+                headline: "Lướt qua đời nhau như chiếc Rolls-Royce Phantom lướt đi trong bóng đêm",
+                subtext: "Quẻ này nhìn thì sang chảnh, khí chất ngời ngời mà đọc kỹ lời giải lại thấy buồn man mác như chiều mưa Sài Gòn! Sự xuất hiện của người ấy giống như chiếc siêu xe bóng loáng lướt êm ru qua con hẻm nhỏ, khiến bạn chỉ kịp ngước nhìn trầm trồ rồi nhận ra mình không cùng tuyến đường. Chiếu theo lá số tơ hồng: hai đường zuyên này chỉ giao nhau đúng một nhịp đèn đỏ, nên thầy khuyên đứng ngắm cho vui mắt thôi chứ đừng lao ra chặn đầu xe kẻo đau lòng lắm nha!"
+            },
+            {
+                headline: "Trên tình bạn, dưới tình iu òi 😳",
+                subtext: "Ái chà, đồng xu của thầy cứ xoay tít thò lò không chịu nằm sấp cũng chẳng chịu nằm ngửa, đúng chuẩn trạng thái mập mờ khiến con tim đập loạn xạ mỗi khi đối phương nhắn tin hỏi thăm giữa giờ trưa! Quẻ bói báo hiệu cung Zuyên đang bị kẹt ở cửa ngõ vì cả hai đều ngại ngùng giữ kẽ. Thầy nhắc nhẹ: Cứ bình tĩnh quan sát, đừng vội tự biên tự diễn kịch bản đám cưới trong đầu kẻo tới lúc quay xe lại hụt hẫng đó nhé!"
+            },
+            {
+                headline: "Đang chờ 1 ngừi chủ động",
+                subtext: "Thầy nhìn vào quẻ mà chỉ muốn gõ nhẹ lên trán hai đứa! Cả hai đều mang trái tim cứng cỏi, kiêu hãnh như núi Thái Sơn, người này đợi người kia bật đèn xanh, người kia lại chờ đối phương nhắn tin trước. Cứ thế ngày qua ngày, mối zuyên bị treo lơ lửng giữa tầng mây như chiếc brief gửi từ tuần trước chưa thấy ai duyệt. Lời thầy phán ngắn gọn: Một là bật tín hiệu ngay hôm nay, hai là lặng lẽ quay xe sang xem quẻ gợi ý bên dưới cho nhanh!"
+            },
+            {
+                headline: "Hết nước chấm nhưng... hết zuyên 😅",
+                subtext: "Ôi thôi xong, hai cái tôi siêu to khổng lồ vừa va nhau cái rầm làm rung cả ống xăm của thầy! Xét lá số thì cả hai đều có cá tính cực mạnh, không ai chịu nhường ai dù chỉ nửa bước chân, mới nói chuyện ba câu đã muốn mở cuộc họp tranh luận xem ai đúng ai sai. Yêu đương tầm này chắc căng não hơn cả họp brainstorm cuối quý, nên thầy khuyên cứ giữ hòa khí đồng nghiệp cho văn phòng được yên bình nhé!"
+            }
+        ];
+
+        const MATCHED_SCENARIOS = [
+            {
+                headline: "Từ thích thích thành thương thương 🙈",
+                subtext: "Úi giời ơi, ống xăm vừa rơi ra mà hương trầm thơm nức cả phòng! Thầy bấm quẻ thấy âm dương ngũ hành hai đứa đúng chuẩn tương sinh rực rỡ, càng ở gần nhau càng thấy đời tươi như hoa ngày Tết! Những lần vô tình chạm mắt ở pantry hay đặt chung một quán trà sữa chính là tín hiệu vũ trụ gửi xuống đó. Sao Hồng Loan chiếu thẳng đỉnh đầu: thầy phán chốt đơn ngay kẻo lỡ mối lương zuyên ngàn năm có một tại ZEE nha!"
+            },
+            {
+                headline: "Ông chã húi & Bà chã hơm đó nha!",
+                subtext: "Trời đất ơi, thầy xem bói mấy chục năm nay mới thấy một lá số khớp nhau tới từng milimet thế này! Chiếu theo âm dương ngũ hành thì hai bạn sinh ra để bù trừ cho nhau hoàn hảo: một người tung miếng là người kia bắt nhịp mượt như đôi song ca vàng. Ông Tơ Bà Nguyệt chắc chắn đã dùng loại chỉ hồng siêu bền buộc chặt hai bạn từ kiếp trước tới tận văn phòng ZEE hôm nay. Thầy chúc hai đứa chia đôi deadline, nhân đôi hỷ sự, sớm ngày báo tin vui cho cả làng nhé!"
+            },
+            {
+                headline: "Ơ ơ ơ ơ quá nhiều….Yêu quá nhờ 👉👈",
+                subtext: "Ái chà chà, thầy mới mở quẻ ra mà đường mật đã chảy ròng ròng ướt hết cả chiếu! Quẻ báo hiệu cung Zuyên của hai bạn đang sáng rực hơn cả đèn sân khấu, từng cử chỉ quan tâm nhỏ nhặt đều tỏa ra năng lượng ngọt ngào khiến hội độc thân xung quanh phải ghen tị đỏ mắt. Đây chính là mảnh ghép trời ban hiếm có khó tìm, thầy dặn nắm chặt tay nhau đi ăn một bữa thật ngon để ăn mừng quẻ đại cát này nhé!"
+            },
+            {
+                headline: "Chân ái văn phòng phiên bản ZEE 💍",
+                subtext: "Quẻ này gọi là 'Thiên Tác Chi Hợp', dịch nôm na theo tiếng thầy bói Việt Nam là trời sinh một cặp, đi đâu cũng tìm về bên nhau! Giữa bộn bề công việc và những cuộc họp nối tiếp nhau, sự hiện diện của người ấy chính là liều vitamin chữa lành xịn nhất cho tâm hồn bạn. Cung zuyên hòa hợp, tơ hồng tương trợ, thầy đã ghi sẵn tên hai đứa vào sổ vàng của team Làm Zâu Trăm Họ rồi, chỉ chờ ngày hai bạn phát thiệp hỷ thôi đó!"
+            },
+            {
+                headline: "Quẻ này YẾU, YẾU TIẾNG TRUNG",
+                subtext: "Tưởng là quẻ yếu nhưng thầy luận kỹ lại hóa ra là 'Yêu' không lối thoát! Tơ hồng tương sinh mạnh tới mức tiếng sét ái tình đánh trúng cái đùng, không cần từ điển phiên dịch mà ánh mắt trao nhau cũng đủ hiểu vạn lời yêu thương. Sao Thiên Hỷ đang mỉm cười toe toét trên lá số của hai bạn, thầy phán cứ mạnh dạn tiến tới, trăm năm hòa hợp là chuyện trong tầm tay!"
+            },
+            {
+                headline: "Người lì hợp tính 💕!",
+                subtext: "Quẻ này vui cực kỳ nha! Chiếu theo lá số thì hai cá tính độc đáo, hơi bướng bỉnh một chút khi đứng cạnh nhau lại tạo thành một liên minh tình yêu bất khả chiến bại. Người ngoài nhìn vào thấy hai bạn hay trêu chọc, cà khịa nhau suốt ngày nhưng thực chất bên trong lại thấu hiểu và bao dung cho nhau hơn bất kỳ ai. Thầy phán: Càng ở bên nhau lâu càng thấy hợp vía, dính chặt như keo 502 không sóng gió nào tách rời được!"
+            }
+        ];
+
+        function buildAlternativeIntro(person, seedHash) {
+            const isMale = (person.gender || "").toLowerCase() === "nam";
+            const useCelebrityCue = (seedHash % 100) < 20;
+
+            if (useCelebrityCue) {
+                const maleStars = ["Jung Kook", "Cha Eun-woo", "V", "Hứa Quang Hán", "Song Kang"];
+                const femaleStars = ["Song Hye-kyo", "Han So-hee", "Jisoo", "IU", "Triệu Lộ Tư"];
+                const starList = isMale ? maleStars : femaleStars;
+                const chosenStar = starList[Math.floor(seedHash / 7) % starList.length];
+
+                const maleTemplates = [
+                    `Thôi đừng vội buồn hay ôm gối khóc thầm nha bạn ơi, vì thầy vừa lật tung ba quyển sổ Nam Tào, soi luôn cả lịch trực pantry lẫn lịch họp tuần của ZEE để tìm cho bạn một kèo thơm hơn gấp vạn lần! Quẻ cũ không hợp đơn giản là vì vũ trụ đang muốn giữ bạn lại cho một cực phẩm đúng chuẩn nam thần đẹp trai như ${chosenStar}, không chỉ có giao diện sáng bừng cả tầng văn phòng mà tính cách còn ga-lăng, tinh tế và gánh deadline mượt như lụa. Mỗi lần người này xuất hiện là không khí họp hành căng thẳng tới mấy cũng tự nhiên dịu lại hẳn, nói chuyện thì mặn mòi zuyên dáng mà ở bên cạnh lại cho cảm giác an toàn tuyệt đối. Sợi chỉ hồng nhà bạn đang rung bần bật hướng thẳng về phía anh chàng này rồi đó, mạnh dạn bấm gieo quẻ thử ngay với:`,
+                    `Quẻ vừa rồi coi như nháp đi bạn mình ơi, cửa này khép lại là để vũ trụ mở toang cánh cổng hoàng gia đón bạn bước tới bên một mối lương zuyên xịn xò hơn rất nhiều! Thầy bấm đốt ngón tay cả buổi sáng mới phát hiện tần số con tim của bạn thực ra lại khớp từng nhịp một với một visual cực phẩm, khí chất đẹp trai cỡ ${chosenStar} phiên bản độc quyền tại đại gia đình ZEE. Đã đẹp trai lại còn hài hước, bắt trend nhanh hơn cả tốc độ chốt đơn của phòng Account, đi làm thì chăm chỉ tử tế mà đi chơi thì nhiệt tình hết nấc, hội tụ đủ mọi tiêu chuẩn để cùng bạn chia đôi deadline, nhân đôi hỷ sự. Đừng để lỡ mất chân ái ngàn năm có một đang ngồi ngay gần mình nhé, người đó chính là:`
+                ];
+                const femaleTemplates = [
+                    `Thôi đừng vội buồn hay ôm gối khóc thầm nha bạn ơi, vì thầy vừa lật tung ba quyển sổ Nam Tào, soi luôn cả lịch trực pantry lẫn lịch họp tuần của ZEE để tìm cho bạn một kèo thơm hơn gấp vạn lần! Quẻ cũ không hợp đơn giản là vì vũ trụ đang muốn giữ bạn lại cho một cực phẩm đúng chuẩn nữ thần xinh như ${chosenStar}, không chỉ có giao diện sáng bừng cả tầng văn phòng mà tính cách còn dịu dàng, tinh tế và chạy KPI đỉnh của chóp. Mỗi lần cô nàng này xuất hiện là không khí họp hành căng thẳng tới mấy cũng tự nhiên tươi tắn hẳn lên, nói chuyện thì zuyên dáng đáng yêu mà ở bên cạnh lại cho cảm giác ấm áp như nắng sớm. Sợi chỉ hồng nhà bạn đang rung bần bật hướng thẳng về phía nàng thơ này rồi đó, mạnh dạn bấm gieo quẻ thử ngay với:`,
+                    `Quẻ vừa rồi coi như nháp đi bạn mình ơi, cửa này khép lại là để vũ trụ mở toang cánh cổng hoàng gia đón bạn bước tới bên một mối lương zuyên xịn xò hơn rất nhiều! Thầy bấm đốt ngón tay cả buổi sáng mới phát hiện tần số con tim của bạn thực ra lại khớp từng nhịp một với một visual cực phẩm, khí chất xinh đẹp cỡ ${chosenStar} phiên bản độc quyền tại đại gia đình ZEE. Đã xinh xắn lại còn hài hước, bắt trend nhanh hơn cả tốc độ đặt trà sữa chiều thứ Sáu, làm việc thì có tâm mà chơi cùng anh chị em thì nhiệt tình hết nấc, hội tụ đủ mọi tiêu chuẩn để cùng bạn chia đôi deadline, nhân đôi hỷ sự. Đừng để lỡ mất chân ái ngàn năm có một đang ở ngay gần mình nhé, người đó chính là:`
+                ];
+                const templates = isMale ? maleTemplates : femaleTemplates;
+                return templates[seedHash % templates.length];
+            } else {
+                const maleTrendTemplates = [
+                    `Bỏ qua quẻ cũ đi bạn ơi, chuyện gì khó quá thì mình lướt qua cho nhẹ đầu vì thầy vừa soi thấy một chân ái đỉnh hơn gấp trăm lần đang chờ bạn ngay trong công ty mình! Xét theo tín hiệu vũ trụ và tần số năng lượng công sở, người thực sự hợp vía với bạn phải là một anh chàng chuẩn gu 'tổng tài không bao giờ seen tin nhắn bỏ quên', nói chuyện mặn mòi zuyên dáng tới mức họp 2 tiếng vẫn thấy vui như đi hội. Chưa hết nha, anh bạn này còn thuộc hệ người cực kỳ tử tế, tinh tế từ những điều nhỏ nhặt nhất, sẵn sàng chia sẻ mọi áp lực KPI lẫn những ly cà phê cứu tỉnh mỗi buổi sáng đầu tuần. Ở cạnh một người vừa có gu, vừa có tâm lại hợp tần số với bạn đến thế thì đúng là 10 điểm không có nhưng, thầy đề cử ngay cho bạn bấm gieo quẻ với:`,
+                    `Thầy bấm quẻ lại kỹ càng lắm rồi mới dám nói nè: đừng phí một giọt nước mắt nào cho kèo vừa rồi nha, bởi vì ông Tơ bà Nguyệt đang để dành cho bạn một bến đỗ xịn xò hơn rất nhiều! Chân ái đích thực của bạn tại ZEE phải là một chàng trai hệ chữa lành chính hiệu, người mà chỉ cần nhắn một câu hỏi thăm vu vơ thôi cũng đủ khiến tâm trạng ngày mưa của bạn bừng sáng trở lại. Anh chàng này nổi tiếng vừa hài hước, bắt trend nhanh hơn cả tốc độ wifi văn phòng lúc sáng sớm, lại vừa có trách nhiệm và cực kỳ biết cách quan tâm người đối diện. Nếu đem so với quẻ cũ thì kèo này đúng chuẩn 'nâng cấp lên bản Pro Max', càng trò chuyện càng thấy hợp cạ đến lạ kỳ, thử kiểm chứng độ ăn ý ngay với:`,
+                    `Đừng vội tụt mood hay định đóng cửa trái tim vội nha bạn mình ơi, vì vũ trụ vừa thả xuống cho bạn một kèo 'flex nhẹ cũng thấy xịn' ngay tại đại gia đình ZEE đây! Người hợp tần số với bạn hơn hẳn lựa chọn ban nãy là một anh bạn sở hữu nguồn năng lượng tích cực siêu cuốn hút, lúc nghiêm túc chạy dự án thì ngầu hết phần thiên hạ mà lúc tan làm đi ăn cùng team lại lầy lội dễ thương không ai bằng. Sợi chỉ tơ hồng báo hiệu hai bạn mà bắt sóng với nhau thì không chỉ ăn ý trong từng câu đùa, từng gu ăn uống mà còn có thể trở thành cặp bài trùng đi đâu cũng rải thính ngọt ngào khiến hội độc thân phải ghen tị đỏ mắt. Cơ hội chốt đơn lương zuyên đang ở ngay trước mắt, thầy mách nhỏ tên người ấy chính là:`
+                ];
+                const femaleTrendTemplates = [
+                    `Bỏ qua quẻ cũ đi bạn ơi, chuyện gì khó quá thì mình lướt qua cho nhẹ đầu vì thầy vừa soi thấy một chân ái đỉnh hơn gấp trăm lần đang chờ bạn ngay trong công ty mình! Xét theo tín hiệu vũ trụ và tần số năng lượng công sở, người thực sự hợp vía với bạn phải là một cô nàng chuẩn gu 'xinh xắn đáng yêu, đi tới đâu rải vitamin vui vẻ tới đó', nói chuyện zuyên dáng tới mức họp 2 tiếng vẫn thấy nhẹ nhàng như đi chơi. Chưa hết nha, cô bạn này còn thuộc hệ người cực kỳ tinh tế, chu đáo từ những điều nhỏ nhặt nhất, sẵn sàng cùng bạn vượt qua mọi mùa pitch căng thẳng lẫn những buổi chiều săn trà sữa full topping. Ở cạnh một người vừa có gu, vừa có tâm lại hợp tần số với bạn đến thế thì đúng là 10 điểm không có nhưng, thầy đề cử ngay cho bạn bấm gieo quẻ với:`,
+                    `Thầy bấm quẻ lại kỹ càng lắm rồi mới dám nói nè: đừng phí một giọt nước mắt nào cho kèo vừa rồi nha, bởi vì ông Tơ bà Nguyệt đang để dành cho bạn một bến đỗ xịn xò hơn rất nhiều! Chân ái đích thực của bạn tại ZEE phải là một nàng thơ hệ chữa lành chính hiệu, người mà chỉ cần nở một nụ cười hay nhắn một câu hỏi thăm dịu dàng thôi cũng đủ khiến tâm trạng ngày mưa của bạn bừng sáng trở lại. Cô nàng này nổi tiếng vừa hài hước, bắt trend nhanh hơn cả tốc độ wifi văn phòng lúc sáng sớm, lại vừa thông minh khéo léo và cực kỳ biết cách sẻ chia. Nếu đem so với quẻ cũ thì kèo này đúng chuẩn 'nâng cấp lên bản Pro Max', càng trò chuyện càng thấy hợp cạ đến lạ kỳ, thử kiểm chứng độ ăn ý ngay với:`,
+                    `Đừng vội tụt mood hay định đóng cửa trái tim vội nha bạn mình ơi, vì vũ trụ vừa thả xuống cho bạn một kèo 'flex nhẹ cũng thấy xịn' ngay tại đại gia đình ZEE đây! Người hợp tần số với bạn hơn hẳn lựa chọn ban nãy là một cô bạn sở hữu nguồn năng lượng tích cực siêu cuốn hút, lúc nghiêm túc chạy dự án thì chuyên nghiệp hết phần thiên hạ mà lúc tan làm đi ăn cùng team lại lầy lội đáng yêu không ai bằng. Sợi chỉ tơ hồng báo hiệu hai bạn mà bắt sóng với nhau thì không chỉ ăn ý trong từng câu chuyện, từng gu âm nhạc mà còn có thể trở thành cặp bài trùng đi đâu cũng rải đường ngọt ngào khiến cả làng phải đẩy thuyền nhiệt tình. Cơ hội chốt đơn lương zuyên đang ở ngay trước mắt, thầy mách nhỏ tên người ấy chính là:`
+                ];
+                const templates = isMale ? maleTrendTemplates : femaleTrendTemplates;
+                return templates[seedHash % templates.length];
+            }
+        }
+
+        // ==========================================
+        // 3. HỆ THỐNG ÂM THANH & NHẠC NỀN TỰ ĐỘNG PHÁT
+        // ==========================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let bgmMode = 'idle';
+        let synthBgmTimer = null;
+        let bgmVolume = 0.75;
+        let hasAutoStartedAudio = false;
+        let customAudioUrl = null;
+
+        function ensureAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+            return audioCtx;
+        }
+
+        function startSynthPentatonicBgm() {
+            stopSynthBgm();
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            bgmMode = 'synth';
+            const melody = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25, 523.25, 440.00, 523.25];
+            let step = 0;
+
+            const playNote = () => {
+                if (!isMusicPlaying || bgmMode !== 'synth') return;
+                try {
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(melody[step % melody.length], now);
+                    const vol = 0.05 * bgmVolume;
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.58);
+                    step++;
+                } catch (e) {}
+            };
+
+            playNote();
+            synthBgmTimer = setInterval(playNote, 620);
+            updateAudioStatusText("Đang phát: Nhạc nền");
+        }
+
+        function stopSynthBgm() {
+            if (synthBgmTimer) {
+                clearInterval(synthBgmTimer);
+                synthBgmTimer = null;
+            }
+        }
+
+        function startBackgroundMusic() {
+            ensureAudioContext();
+            isMusicPlaying = true;
+            const localAudio = document.getElementById('local-bgm-audio');
+            localAudio.volume = bgmVolume;
+            const targetSrc = customAudioUrl || './lo-thuong-nhau.mp3';
+
+            if (localAudio.getAttribute('data-loaded-src') !== targetSrc) {
+                localAudio.src = targetSrc;
+                localAudio.setAttribute('data-loaded-src', targetSrc);
+            }
+
+            const playPromise = localAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    bgmMode = 'local';
+                    stopSynthBgm();
+                    updateAudioStatusText("Đang phát: Lỡ Thương Nhau");
+                }).catch(() => {
+                    startSynthPentatonicBgm();
+                });
+            } else {
+                startSynthPentatonicBgm();
+            }
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            bgmMode = 'idle';
+            stopSynthBgm();
+            const localAudio = document.getElementById('local-bgm-audio');
+            if (localAudio) localAudio.pause();
+            updateAudioStatusText("Âm thanh (Đã tắt)");
+        }
+
+        function toggleBackgroundMusic() {
+            if (isMusicPlaying) {
+                stopBackgroundMusic();
+                showToast("Đã tắt nhạc nền.");
+            } else {
+                startBackgroundMusic();
+                showToast("Đã bật nhạc nền Lỡ Thương Nhau!");
+            }
+        }
+
+        function setBgmVolume(val) {
+            bgmVolume = Math.max(0, Math.min(1, Number(val) / 100));
+            const localAudio = document.getElementById('local-bgm-audio');
+            if (localAudio) localAudio.volume = bgmVolume;
+        }
+
+        function handleCustomAudioUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+            customAudioUrl = URL.createObjectURL(file);
+            startBackgroundMusic();
+            closeAudioModal();
+            showToast(`Đang phát file nhạc: ${file.name}`);
+        }
+
+        function updateAudioStatusText(text) {
+            const el = document.getElementById('footer-audio-status');
+            if (el) el.textContent = text;
+        }
+
+        function openAudioModal() {
+            playClickSound();
+            document.getElementById('audio-modal').classList.remove('hidden');
+        }
+        function closeAudioModal() {
+            document.getElementById('audio-modal').classList.add('hidden');
+        }
+
+        function triggerFirstInteractionAudio() {
+            if (hasAutoStartedAudio) return;
+            hasAutoStartedAudio = true;
+            startBackgroundMusic();
+        }
+        document.addEventListener('pointerdown', triggerFirstInteractionAudio, { once: true });
+
+        function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+            try {
+                const ctx = ensureAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) {}
+        }
+
+        function playClickSound() { playTone(520, 0.06, 'triangle', 0.05); }
+        function playShakeSound() {
+            const notes = [523, 587, 659, 784, 880, 784, 659, 523];
+            notes.forEach((f, idx) => playTone(f, 0.09, 'triangle', 0.06, idx * 0.095));
+        }
+        function playResultSound(isMatched) {
+            if (isMatched) {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, 'triangle', 0.08, i * 0.1));
+            } else {
+                [392, 370, 349, 311].forEach((f, i) => playTone(f, 0.22, 'sine', 0.07, i * 0.14));
+            }
+        }
+        function playWheelTick() { playTone(880, 0.03, 'square', 0.03); }
+        function playWinFanfare() {
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.32, 'triangle', 0.09, i * 0.09));
+        }
+
+        // ==========================================
+        // 4. ĐIỀU HƯỚNG CÁC TRANG
+        // ==========================================
+        function switchPage(page) {
+            playClickSound();
+            if (page === 'wheel' && !hasCompletedFortune && !wheelLockData) {
+                showToast("Bạn hãy hoàn thành gieo quẻ se zuyên trước rồi mới mở kho sính lễ nhé!");
+                return;
+            }
+            ['oracle', 'wedding', 'wheel'].forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (el) el.classList.toggle('hidden', p !== page);
+            });
+
+            if (page === 'wheel') {
+                updateWheelUI();
+                drawLuckyWheel();
+            } else if (page === 'wedding') {
+                renderWeddingCard();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 5. DỮ LIỆU NHÂN SỰ & DROPDOWN TÌM KIẾM
+        // ==========================================
+        function loadStaffData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        staffList = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            staffList = [...ZEE_STAFF_DATA];
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList)); } catch (e) {}
+        }
+
+        function populateDepartments() {
+            const depts = [...new Set(staffList.map(s => s.dept).filter(Boolean))];
+            const optionsHtml = '<option value="">Chọn Department</option>' +
+                depts.map(d => `<option value="${d}">${d}</option>`).join('');
+            document.getElementById('user-dept').innerHTML = optionsHtml;
+            document.getElementById('crush-dept').innerHTML = optionsHtml;
+        }
+
+        function renderDropdownItems(target, filterText = "") {
+            const dropdown = document.getElementById(`${target}-dropdown`);
+            const query = filterText.trim().toLowerCase();
+
+            const filtered = staffList.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                p.dept.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = `
+                    <div class="px-4 py-3 text-xs text-crimson-800/70 italic">
+                        Không tìm thấy tên trong danh sách, bạn vẫn có thể nhập tự do!
+                    </div>
+                `;
+                return;
+            }
+
+            dropdown.innerHTML = filtered.map(person => `
+                <button
+                    type="button"
+                    onclick="selectPerson('${target}', '${person.name.replace(/'/g, "\\'")}', '${person.dept.replace(/'/g, "\\'")}', '${(person.gender || "Nữ").replace(/'/g, "\\'")}')"
+                    class="w-full px-4 py-2.5 text-left hover:bg-gold-200/70 flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                >
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-crimson-950">${person.name}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gold-200 text-crimson-900">${person.gender || ""}</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-crimson-900 text-gold-200 shrink-0">${person.dept}</span>
+                </button>
+            `).join('');
+        }
+
+        function openDropdown(target) {
+            const other = target === 'user' ? 'crush' : 'user';
+            document.getElementById(`${other}-dropdown`).classList.add('hidden');
+            const inputVal = document.getElementById(`${target}-name`).value;
+            renderDropdownItems(target, inputVal);
+            document.getElementById(`${target}-dropdown`).classList.remove('hidden');
+        }
+
+        function toggleDropdown(target) {
+            playClickSound();
+            const dropdown = document.getElementById(`${target}-dropdown`);
+            if (dropdown.classList.contains('hidden')) openDropdown(target);
+            else dropdown.classList.add('hidden');
+        }
+
+        function filterDropdown(target) {
+            const inputVal = document.getElementById(`${target}-name`).value;
+            renderDropdownItems(target, inputVal);
+            document.getElementById(`${target}-dropdown`).classList.remove('hidden');
+
+            const exactMatch = staffList.find(p => p.name.toLowerCase() === inputVal.trim().toLowerCase());
+            if (exactMatch) {
+                document.getElementById(`${target}-dept`).value = exactMatch.dept;
+                if (exactMatch.gender) document.getElementById(`${target}-gender`).value = exactMatch.gender;
+            }
+        }
+
+        function selectPerson(target, name, dept, gender) {
+            playClickSound();
+            document.getElementById(`${target}-name`).value = name;
+            document.getElementById(`${target}-dept`).value = dept;
+            if (gender) document.getElementById(`${target}-gender`).value = gender;
+            document.getElementById(`${target}-dropdown`).classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#user-name') && !e.target.closest('#user-dropdown') && !e.target.closest('button[onclick*="\'user\'"]')) {
+                document.getElementById('user-dropdown').classList.add('hidden');
+            }
+            if (!e.target.closest('#crush-name') && !e.target.closest('#crush-dropdown') && !e.target.closest('button[onclick*="\'crush\'"]')) {
+                document.getElementById('crush-dropdown').classList.add('hidden');
+            }
+            if (!e.target.closest('#wed-p1-name') && !e.target.closest('#wed-p1-dropdown') && !e.target.closest('button[onclick*="\'p1\'"]')) {
+                const d1 = document.getElementById('wed-p1-dropdown');
+                if (d1) d1.classList.add('hidden');
+            }
+            if (!e.target.closest('#wed-p2-name') && !e.target.closest('#wed-p2-dropdown') && !e.target.closest('button[onclick*="\'p2\'"]')) {
+                const d2 = document.getElementById('wed-p2-dropdown');
+                if (d2) d2.classList.add('hidden');
+            }
+        });
+
+        // ==========================================
+        // 6. THUẬT TOÁN GIEO QUẺ NHẤT QUÁN & GỢI Ý ĐIỂM CAO HƠN
+        // ==========================================
+        function normalizeVietnamese(str) {
+            return (str || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .replace(/Đ/g, "D")
+                .toLowerCase()
+                .trim();
+        }
+
+        function hashString(str) {
+            let hash = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                hash ^= str.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return hash >>> 0;
+        }
+
+        function getSpecialDestinyScore(userName, crushName) {
+            const n1 = normalizeVietnamese(userName);
+            const n2 = normalizeVietnamese(crushName);
+            const matchPair = (checkA, checkB) => (checkA(n1) && checkB(n2)) || (checkB(n1) && checkA(n2));
+
+            if (matchPair(n => n.includes("tong quynh tien"), n => n.includes("nguyen hoang doan"))) return 100;
+            if (matchPair(n => n.includes("le duc quang"), n => n.includes("phuong thuy hien") || (n.includes("phuong") && n.includes("hien")))) return 99;
+            if (matchPair(n => n.includes("tran quoc viet"), n => n.includes("duc thang"))) return -100;
+
+            return null;
+        }
+
+        function getDeterministicCompatibility(userName, crushName) {
+            const n1 = normalizeVietnamese(userName);
+            const n2 = normalizeVietnamese(crushName);
+            const pairKey = [n1, n2].sort().join("::");
+            const seedHash = hashString(pairKey + "::ZEE_SE_ZUYEN_2026");
+
+            const specialScore = getSpecialDestinyScore(userName, crushName);
+            if (specialScore !== null) {
+                if (specialScore < 0) {
+                    const scenario = UNMATCHED_SCENARIOS[seedHash % UNMATCHED_SCENARIOS.length];
+                    return { isMatched: false, score: specialScore, scenario, seedHash };
+                }
+                const scenario = MATCHED_SCENARIOS[seedHash % MATCHED_SCENARIOS.length];
+                return { isMatched: true, score: specialScore, scenario, seedHash };
+            }
+
+            const bucket = seedHash % 100;
+            const isMatched = bucket >= 72;
+
+            if (!isMatched) {
+                const score = 9 + (Math.floor(seedHash / 13) % 51);
+                const scenario = UNMATCHED_SCENARIOS[Math.floor(seedHash / 29) % UNMATCHED_SCENARIOS.length];
+                return { isMatched: false, score, scenario, seedHash };
+            } else {
+                const score = 61 + (Math.floor(seedHash / 17) % 39);
+                const scenario = MATCHED_SCENARIOS[Math.floor(seedHash / 31) % MATCHED_SCENARIOS.length];
+                return { isMatched: true, score, scenario, seedHash };
+            }
+        }
+
+        function pickBetterAlternativePerson(userName, crushName, currentScore, seedHash) {
+            const nUser = normalizeVietnamese(userName);
+            const nCrush = normalizeVietnamese(crushName);
+
+            const candidates = staffList.filter(p => {
+                const np = normalizeVietnamese(p.name);
+                return np !== nUser && np !== nCrush;
+            });
+
+            const highMatches = candidates.filter(p => {
+                const res = getDeterministicCompatibility(userName, p.name);
+                return res.score >= 60 && res.score > currentScore;
+            });
+            if (highMatches.length > 0) return highMatches[seedHash % highMatches.length];
+
+            const betterOnes = candidates.filter(p => getDeterministicCompatibility(userName, p.name).score > currentScore);
+            if (betterOnes.length > 0) return betterOnes[seedHash % betterOnes.length];
+
+            return candidates[seedHash % candidates.length] || staffList[0];
+        }
+
+        function calculateLoveDestiny() {
+            const userName = document.getElementById('user-name').value.trim();
+            const userDept = document.getElementById('user-dept').value;
+            const userGender = document.getElementById('user-gender').value;
+            const crushName = document.getElementById('crush-name').value.trim();
+            const crushDept = document.getElementById('crush-dept').value;
+            const crushGender = document.getElementById('crush-gender').value;
+
+            if (!userName || !userDept || !crushName || !crushDept) {
+                showToast("Bạn vui lòng điền đủ Tên và Phòng ban của cả 2 người nhé!");
+                return;
+            }
+
+            playShakeSound();
+
+            const btn = document.getElementById('divine-btn');
+            const btnText = document.getElementById('divine-btn-text');
+            const emblem = document.getElementById('center-emblem');
+
+            if (btn) btn.disabled = true;
+            if (btnText) btnText.textContent = "Đang lắc ống xăm...";
+            if (emblem) emblem.classList.add('animate-shake-tube');
+
+            setTimeout(() => {
+                if (btn) btn.disabled = false;
+                if (btnText) btnText.textContent = "Lắc ống xăm";
+                if (emblem) emblem.classList.remove('animate-shake-tube');
+
+                const result = getDeterministicCompatibility(userName, crushName);
+                lastFortunePair = { userName, userDept, userGender, crushName, crushDept, crushGender };
+                hasCompletedFortune = true;
+                renderResult(lastFortunePair, result);
+            }, 900);
+        }
+
+        function renderResult(pair, result) {
+            const resSection = document.getElementById('result-section');
+            const statusBadge = document.getElementById('res-status-badge');
+            const tierTitle = document.getElementById('result-tier-title');
+            const altBox = document.getElementById('alternative-match-box');
+            const weddingCtaBox = document.getElementById('matched-wedding-cta-box');
+
+            document.getElementById('res-user-name').textContent = pair.userName;
+            document.getElementById('res-user-dept').textContent = pair.userDept;
+            document.getElementById('res-crush-name').textContent = pair.crushName;
+            document.getElementById('res-crush-dept').textContent = pair.crushDept;
+
+            document.getElementById('res-fortune-headline').textContent = result.scenario.headline;
+            document.getElementById('res-fortune-subtext').textContent = result.scenario.subtext;
+
+            playResultSound(result.isMatched);
+
+            const percEl = document.getElementById('res-percentage');
+            let current = 0;
+            const targetScore = result.score;
+            const stepVal = Math.max(1, Math.ceil(Math.abs(targetScore) / 18));
+            const counter = setInterval(() => {
+                if (targetScore < 0) {
+                    current -= stepVal;
+                    if (current <= targetScore) { current = targetScore; clearInterval(counter); }
+                } else {
+                    current += stepVal;
+                    if (current >= targetScore) { current = targetScore; clearInterval(counter); }
+                }
+                percEl.textContent = `${current}%`;
+            }, 28);
+
+            if (!result.isMatched) {
+                tierTitle.textContent = "Quẻ zuyên mỏng, chưa tới bến";
+                statusBadge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide bg-crimson-950 text-rose-300 border border-rose-400/50";
+                statusBadge.textContent = result.score < 0
+                    ? `Tỉ lệ thành đôi: ${result.score}% (Âm vô cực!)`
+                    : `Tỉ lệ thành đôi: ${result.score}% (Dưới 60%)`;
+
+                currentSuggestedPerson = pickBetterAlternativePerson(pair.userName, pair.crushName, result.score, result.seedHash);
+                const randomIntro = buildAlternativeIntro(currentSuggestedPerson, result.seedHash);
+
+                document.getElementById('alt-funny-intro').textContent = randomIntro;
+                document.getElementById('alt-person-name').textContent = currentSuggestedPerson.name;
+                document.getElementById('alt-person-dept').textContent = currentSuggestedPerson.gender
+                    ? `${currentSuggestedPerson.dept} (${currentSuggestedPerson.gender})`
+                    : currentSuggestedPerson.dept;
+
+                altBox.classList.remove('hidden');
+                if (weddingCtaBox) weddingCtaBox.classList.remove('hidden');
+            } else {
+                tierTitle.textContent = "Quẻ đại cát, tâm đầu ý hợp";
+                statusBadge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide bg-gold-300 text-crimson-950 border border-gold-100";
+                statusBadge.textContent = `Tỉ lệ thành đôi: ${result.score}% (Trên 60%)`;
+
+                altBox.classList.add('hidden');
+                currentSuggestedPerson = null;
+                if (weddingCtaBox) weddingCtaBox.classList.remove('hidden');
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 85,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: ['#8F2D19', '#1D0603', '#E8B88E', '#FFFBF6']
+                    });
+                }
+            }
+
+            resSection.classList.remove('hidden');
+            resSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function tryAlternativeMatch() {
+            if (!currentSuggestedPerson) return;
+            playClickSound();
+            document.getElementById('crush-name').value = currentSuggestedPerson.name;
+            document.getElementById('crush-dept').value = currentSuggestedPerson.dept;
+            if (currentSuggestedPerson.gender) {
+                document.getElementById('crush-gender').value = currentSuggestedPerson.gender;
+            }
+            calculateLoveDestiny();
+        }
+
+        function copyResultToClipboard() {
+            playClickSound();
+            const uName = document.getElementById('res-user-name').textContent;
+            const cName = document.getElementById('res-crush-name').textContent;
+            const perc = document.getElementById('res-percentage').textContent;
+            const headline = document.getElementById('res-fortune-headline').textContent;
+
+            const text = `[ZEE | SE ZUYÊN TRĂM HỌ]\n` +
+                         `Quẻ zuyên ${uName} 囍 ${cName}: ${perc} thành đôi!\n` +
+                         `Tín hiệu tơ hồng: ${headline}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("Đã chép lời phán để khoe với anh chị em ZEE!");
+        }
+
+        function resetForm() {
+            playClickSound();
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('oracle-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ==========================================
+        // 7. XUẤT ẢNH LỜI PHÁN STORY (1080x1920)
+        // ==========================================
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let currentY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+            return currentY + lineHeight;
+        }
+
+        function downloadStoryImage() {
+            playClickSound();
+            const uName = document.getElementById('res-user-name').textContent;
+            const uDept = document.getElementById('res-user-dept').textContent;
+            const cName = document.getElementById('res-crush-name').textContent;
+            const cDept = document.getElementById('res-crush-dept').textContent;
+            const perc = document.getElementById('res-percentage').textContent;
+            const headline = document.getElementById('res-fortune-headline').textContent;
+            const subtext = document.getElementById('res-fortune-subtext').textContent;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1920;
+            const ctx = canvas.getContext('2d');
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, 1920);
+            bgGrad.addColorStop(0, '#FDF2E7');
+            bgGrad.addColorStop(0.5, '#F5D5BC');
+            bgGrad.addColorStop(1, '#E5B387');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            ctx.strokeStyle = 'rgba(43, 9, 4, 0.04)';
+            ctx.lineWidth = 2;
+            for (let i = -1920; i < 1920; i += 24) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + 1920, 1920);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#3B0E07';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(56, 56, 968, 1808);
+            ctx.lineWidth = 3;
+            ctx.strokeRect(76, 76, 928, 1768);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#8F2D19';
+            ctx.font = 'bold 28px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('GIEO QUẺ SE ZUYÊN', 540, 170);
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = 'bold 76px "ZEE Display", "Cormorant Garamond", serif';
+            ctx.fillText('SE ZUYÊN TRĂM HỌ', 540, 265);
+
+            ctx.beginPath();
+            ctx.arc(540, 485, 145, 0, Math.PI * 2);
+            ctx.fillStyle = '#1D0603';
+            ctx.fill();
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = '#8F2D19';
+            ctx.stroke();
+
+            ctx.fillStyle = '#E8B88E';
+            ctx.font = 'bold 92px "ZEE Display", "Cormorant Garamond", serif';
+            ctx.fillText(perc, 540, 500);
+
+            ctx.fillStyle = '#FFFBF6';
+            ctx.font = 'bold 26px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('THÀNH ĐÔI', 540, 555);
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = 'bold 46px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText(uName, 540, 725);
+            ctx.fillStyle = '#8F2D19';
+            ctx.font = 'bold 28px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`(${uDept})`, 540, 770);
+
+            ctx.fillStyle = '#52170C';
+            ctx.font = 'bold 44px serif';
+            ctx.fillText('囍', 540, 835);
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = 'bold 46px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText(cName, 540, 905);
+            ctx.fillStyle = '#8F2D19';
+            ctx.font = 'bold 28px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`(${cDept})`, 540, 950);
+
+            ctx.fillStyle = 'rgba(255, 250, 244, 0.92)';
+            ctx.strokeStyle = '#52170C';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(110, 1010, 860, 620, 32);
+            else ctx.rect(110, 1010, 860, 620);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#52170C';
+            ctx.font = 'bold 44px "ZEE Display", "Cormorant Garamond", serif';
+            let nextY = wrapCanvasText(ctx, headline, 540, 1095, 780, 54);
+
+            ctx.strokeStyle = 'rgba(82, 23, 12, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(420, nextY + 10);
+            ctx.lineTo(660, nextY + 10);
+            ctx.stroke();
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = 'italic 27px "Be Vietnam Pro", sans-serif';
+            const shortSub = subtext.length > 360 ? subtext.slice(0, 357) + '...' : subtext;
+            wrapCanvasText(ctx, shortSub, 540, nextY + 65, 780, 42);
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = 'bold 28px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Chia sẻ lên story để có cơ hội nhận sính lễ', 540, 1725);
+            ctx.fillText('từ team Làm Zâu Trăm Họ', 540, 1765);
+
+            const link = document.createElement('a');
+            link.download = `Se-Zuyen-Tram-Ho_${uName}_${cName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            showToast("Đã lưu lời phán! Đăng Story ngay rồi mở kho sính lễ nhé!");
+        }
+
+        // ==========================================
+        // 8. TRANG CHIẾU CHỈ THÀNH ĐÔI: CẮT ĐẦU CLIENT-SIDE & THIỆP HỶ LIVE PREVIEW
+        // ==========================================
+        let useAiHeadCutout = true;
+
+        const weddingState = {
+            style: 'carry',
+            p1: { name: '', dept: '', gender: 'Nữ', rawImg: null, headImg: null, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 },
+            p2: { name: '', dept: '', gender: 'Nam', rawImg: null, headImg: null, scale: 1, offsetX: 0, offsetY: 0, chinTrim: 0, rotate: 0 }
+        };
+
+        function openWeddingFromMatchedResult() {
+            if (lastFortunePair) {
+                weddingState.p1.name = lastFortunePair.userName;
+                weddingState.p1.dept = lastFortunePair.userDept;
+                weddingState.p1.gender = lastFortunePair.userGender || 'Nữ';
+
+                weddingState.p2.name = lastFortunePair.crushName;
+                weddingState.p2.dept = lastFortunePair.crushDept;
+                weddingState.p2.gender = lastFortunePair.crushGender || 'Nam';
+
+                document.getElementById('wed-p1-name').value = weddingState.p1.name;
+                document.getElementById('wed-p2-name').value = weddingState.p2.name;
+            }
+            switchPage('wedding');
+        }
+
+        function renderWeddingDropdown(slot, filterText = "") {
+            const dropdown = document.getElementById(`wed-${slot}-dropdown`);
+            const query = filterText.trim().toLowerCase();
+            const filtered = staffList.filter(p => p.name.toLowerCase().includes(query) || p.dept.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-crimson-800/70 italic">Không tìm thấy trong danh sách</div>`;
+                return;
+            }
+            dropdown.innerHTML = filtered.map(person => `
+                <button
+                    type="button"
+                    onclick="selectWeddingPerson('${slot}', '${person.name.replace(/'/g, "\\'")}', '${person.dept.replace(/'/g, "\\'")}', '${(person.gender || "Nữ").replace(/'/g, "\\'")}')"
+                    class="w-full px-3.5 py-2 text-left hover:bg-gold-200/70 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                    <span class="text-xs font-bold text-crimson-950">${person.name}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-crimson-900 text-gold-200 shrink-0">${person.dept}</span>
+                </button>
+            `).join('');
+        }
+
+        function openWeddingDropdown(slot) {
+            const other = slot === 'p1' ? 'p2' : 'p1';
+            document.getElementById(`wed-${other}-dropdown`).classList.add('hidden');
+            renderWeddingDropdown(slot, document.getElementById(`wed-${slot}-name`).value);
+            document.getElementById(`wed-${slot}-dropdown`).classList.remove('hidden');
+        }
+
+        function toggleWeddingDropdown(slot) {
+            playClickSound();
+            const dd = document.getElementById(`wed-${slot}-dropdown`);
+            if (dd.classList.contains('hidden')) openWeddingDropdown(slot);
+            else dd.classList.add('hidden');
+        }
+
+        function filterWeddingDropdown(slot) {
+            const val = document.getElementById(`wed-${slot}-name`).value;
+            weddingState[slot].name = val.trim();
+            renderWeddingDropdown(slot, val);
+            document.getElementById(`wed-${slot}-dropdown`).classList.remove('hidden');
+            const exact = staffList.find(p => p.name.toLowerCase() === val.trim().toLowerCase());
+            if (exact) {
+                weddingState[slot].dept = exact.dept;
+                weddingState[slot].gender = exact.gender || 'Nữ';
+            }
+            renderWeddingCard();
+        }
+
+        function selectWeddingPerson(slot, name, dept, gender) {
+            playClickSound();
+            weddingState[slot].name = name;
+            weddingState[slot].dept = dept;
+            weddingState[slot].gender = gender || 'Nữ';
+            document.getElementById(`wed-${slot}-name`).value = name;
+            document.getElementById(`wed-${slot}-dropdown`).classList.add('hidden');
+            renderWeddingCard();
+        }
+
+        function setWeddingStyle(style) {
+            playClickSound();
+            weddingState.style = style;
+            ['carry', 'chibi', 'frame', 'aodai'].forEach(s => {
+                const btn = document.getElementById(`style-btn-${s}`);
+                if (!btn) return;
+                if (s === style) {
+                    btn.className = "wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900 bg-crimson-900 text-gold-100 text-xs font-extrabold cursor-pointer transition-all";
+                } else {
+                    btn.className = "wed-style-btn px-3 py-2.5 rounded-xl border-2 border-crimson-900/30 bg-white text-crimson-950 hover:bg-gold-100 text-xs font-extrabold cursor-pointer transition-all";
+                }
+            });
+            renderWeddingCard();
+        }
+
+        function toggleAiHeadCutout(enabled) {
+            useAiHeadCutout = enabled;
+            renderWeddingCard();
+        }
+
+        function updateWeddingFaceAdjust(slot, prop, val) {
+            const numVal = Number(val);
+            if (prop === 'scale') {
+                weddingState[slot].scale = numVal / 100;
+            } else if (prop === 'chinTrim') {
+                weddingState[slot].chinTrim = numVal;
+                if (weddingState[slot].rawImg) {
+                    weddingState[slot].headImg = extractHeadStickerPureCanvas(weddingState[slot].rawImg, numVal);
+                }
+            } else {
+                weddingState[slot][prop] = numVal;
+            }
+            renderWeddingCard();
+        }
+
+        function getShortGivenName(fullName) {
+            const cleaned = (fullName || "").trim();
+            if (!cleaned) return "";
+            const parts = cleaned.split(/\s+/);
+            if (parts.length <= 1) return cleaned;
+            return parts.slice(1).join(' ');
+        }
+
+        // Thuật toán cắt đầu & xóa nền thuần HTML5 Canvas (Flood-fill biên + nhận diện vùng da mặt + cắt parabol cằm + viền sticker trắng 3.5px)
+        function extractHeadStickerPureCanvas(img, chinTrimAdjust = 0) {
+            const maxDim = 560;
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const sw = Math.max(1, Math.round(img.width * ratio));
+            const sh = Math.max(1, Math.round(img.height * ratio));
+
+            const workCanvas = document.createElement('canvas');
+            workCanvas.width = sw;
+            workCanvas.height = sh;
+            const wCtx = workCanvas.getContext('2d');
+            wCtx.drawImage(img, 0, 0, sw, sh);
+
+            const imgData = wCtx.getImageData(0, 0, sw, sh);
+            const data = imgData.data;
+
+            // 1. Lấy mẫu màu nền từ 4 góc & viền trên để flood-fill tách nền tự nhiên
+            const sampleBgColors = [];
+            const samplePoints = [
+                [2, 2], [sw - 3, 2], [2, Math.floor(sh * 0.35)], [sw - 3, Math.floor(sh * 0.35)],
+                [Math.floor(sw * 0.25), 2], [Math.floor(sw * 0.75), 2]
+            ];
+            samplePoints.forEach(([sx, sy]) => {
+                const idx = (sy * sw + sx) * 4;
+                sampleBgColors.push([data[idx], data[idx + 1], data[idx + 2]]);
+            });
+
+            const isBgColor = (r, g, b) => {
+                for (let i = 0; i < sampleBgColors.length; i++) {
+                    const [br, bg, bb] = sampleBgColors[i];
+                    const dist = Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb);
+                    if (dist < 68) return true;
+                }
+                return false;
+            };
+
+            const visited = new Uint8Array(sw * sh);
+            const queue = new Int32Array(sw * sh);
+            let qHead = 0, qTail = 0;
+
+            const pushSeed = (x, y) => {
+                if (x < 0 || x >= sw || y < 0 || y >= sh) return;
+                const pos = y * sw + x;
+                if (visited[pos]) return;
+                const idx = pos * 4;
+                if (isBgColor(data[idx], data[idx + 1], data[idx + 2])) {
+                    visited[pos] = 1;
+                    queue[qTail++] = pos;
+                }
+            };
+
+            for (let x = 0; x < sw; x += 2) {
+                pushSeed(x, 0);
+                pushSeed(x, 1);
+            }
+            for (let y = 0; y < Math.floor(sh * 0.72); y += 2) {
+                pushSeed(0, y);
+                pushSeed(sw - 1, y);
+            }
+
+            while (qHead < qTail) {
+                const pos = queue[qHead++];
+                const x = pos % sw;
+                const y = (pos - x) / sw;
+                if (x > 0) pushSeed(x - 1, y);
+                if (x < sw - 1) pushSeed(x + 1, y);
+                if (y > 0) pushSeed(x, y - 1);
+                if (y < sh - 1) pushSeed(x, y + 1);
+            }
+
+            // 2. Tìm tâm vùng khuôn mặt (da người) ở nửa trên ảnh
+            let skinSumX = 0, skinSumY = 0, skinCount = 0;
+            let skinMinY = sh, skinMaxY = 0, skinMinX = sw, skinMaxX = 0;
+            for (let y = Math.floor(sh * 0.08); y < Math.floor(sh * 0.72); y++) {
+                for (let x = Math.floor(sw * 0.15); x < Math.floor(sw * 0.85); x++) {
+                    const pos = y * sw + x;
+                    if (visited[pos]) continue;
+                    const idx = pos * 4;
+                    const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                    if (r > 90 && g > 40 && b > 20 && r > g && r > b && (r - g) > 12) {
+                        skinSumX += x;
+                        skinSumY += y;
+                        skinCount++;
+                        if (y < skinMinY) skinMinY = y;
+                        if (y > skinMaxY) skinMaxY = y;
+                        if (x < skinMinX) skinMinX = x;
+                        if (x > skinMaxX) skinMaxX = x;
+                    }
+                }
+            }
+
+            let headCenterX = sw * 0.5;
+            let headCenterY = sh * 0.36;
+            let headRx = sw * 0.34;
+            let headRy = sh * 0.36;
+            let chinY = sh * 0.58 - chinTrimAdjust * 1.4;
+
+            if (skinCount > 120) {
+                headCenterX = skinSumX / skinCount;
+                const faceH = Math.max(40, skinMaxY - skinMinY);
+                const faceW = Math.max(40, skinMaxX - skinMinX);
+                headCenterY = (skinMinY + skinMaxY) * 0.5 - faceH * 0.14;
+                headRx = Math.min(sw * 0.45, Math.max(faceW * 0.88, sw * 0.25));
+                headRy = Math.min(sh * 0.46, Math.max(faceH * 0.96, sh * 0.26));
+                chinY = Math.min(sh * 0.85, skinMaxY + faceH * 0.04 - chinTrimAdjust * 1.4);
+            }
+
+            // 3. Áp dụng mặt nạ cắt sát đường viền hàm parabol (xóa sạch cổ & vai)
+            const halfJawW = headRx * 0.78;
+            const jawDepth = headRy * 0.55;
+
+            for (let y = 0; y < sh; y++) {
+                for (let x = 0; x < sw; x++) {
+                    const pos = y * sw + x;
+                    const idx = pos * 4 + 3;
+
+                    if (visited[pos]) {
+                        data[idx] = 0;
+                        continue;
+                    }
+
+                    const dx = (x - headCenterX) / headRx;
+                    const dy = (y - headCenterY) / headRy;
+                    const distSq = dx * dx + dy * dy;
+
+                    const normX = (x - headCenterX) / halfJawW;
+                    const jawBoundaryY = chinY - Math.pow(normX, 2) * jawDepth;
+
+                    if (y > jawBoundaryY + 3 || distSq > 1.05) {
+                        data[idx] = 0;
+                    } else if (y > jawBoundaryY - 3) {
+                        const alphaFactor = 1 - (y - (jawBoundaryY - 3)) / 6;
+                        data[idx] = Math.round(255 * Math.max(0, Math.min(1, alphaFactor)));
+                    } else if (distSq > 0.92) {
+                        const alphaFactor = (1.05 - distSq) / 0.13;
+                        data[idx] = Math.round(255 * Math.max(0, Math.min(1, alphaFactor)));
+                    }
+                }
+            }
+            wCtx.putImageData(imgData, 0, 0);
+
+            // 4. Auto-crop sát bounding box phần đầu
+            let minX = sw, minY = sh, maxX = 0, maxY = 0;
+            for (let y = 0; y < sh; y++) {
+                for (let x = 0; x < sw; x++) {
+                    if (data[(y * sw + x) * 4 + 3] > 35) {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (maxX <= minX || maxY <= minY) return workCanvas;
+
+            const pad = 12;
+            const cx0 = Math.max(0, minX - pad);
+            const cy0 = Math.max(0, minY - pad);
+            const cw = Math.min(sw - cx0, (maxX - minX) + pad * 2);
+            const ch = Math.min(sh - cy0, (maxY - minY) + pad * 2);
+
+            const cropped = document.createElement('canvas');
+            cropped.width = cw;
+            cropped.height = ch;
+            cropped.getContext('2d').drawImage(workCanvas, cx0, cy0, cw, ch, 0, 0, cw, ch);
+
+            // 5. Tạo viền sticker trắng kem 3.5px bao quanh
+            const stickerCanvas = document.createElement('canvas');
+            stickerCanvas.width = cw + 14;
+            stickerCanvas.height = ch + 14;
+            const sCtx = stickerCanvas.getContext('2d');
+
+            const sil = document.createElement('canvas');
+            sil.width = cw;
+            sil.height = ch;
+            const silCtx = sil.getContext('2d');
+            silCtx.drawImage(cropped, 0, 0);
+            silCtx.globalCompositeOperation = 'source-in';
+            silCtx.fillStyle = '#FFFBF6';
+            silCtx.fillRect(0, 0, cw, ch);
+
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+                sCtx.drawImage(sil, 7 + Math.cos(a) * 3.5, 7 + Math.sin(a) * 3.5);
+            }
+            sCtx.drawImage(cropped, 7, 7);
+
+            return stickerCanvas;
+        }
+
+        function handleWeddingFaceUpload(slot, event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById(`wed-${slot}-status`);
+            const labelEl = document.getElementById(`wed-${slot}-upload-label`);
+            if (statusEl) {
+                statusEl.textContent = "⏳ Đang cắt riêng phần đầu...";
+                statusEl.classList.remove('hidden');
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    weddingState[slot].rawImg = img;
+                    weddingState[slot].scale = 1;
+                    weddingState[slot].offsetX = 0;
+                    weddingState[slot].offsetY = 0;
+                    weddingState[slot].chinTrim = 0;
+                    weddingState[slot].rotate = 0;
+
+                    weddingState[slot].headImg = extractHeadStickerPureCanvas(img, 0);
+
+                    if (statusEl) statusEl.textContent = "✅ Đã cắt riêng phần đầu thành công!";
+                    if (labelEl) labelEl.textContent = "Đổi ảnh khuôn mặt khác";
+                    document.getElementById(`wed-${slot}-controls`).classList.remove('hidden');
+                    renderWeddingCard();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- VẼ ĐỒ CƯỚI ĐẬM CHẤT CONCEPT ĐỎ HUYẾT NHUNG – VÀNG ĐỒNG – KEM ĐÀO ---
+        function drawPersonHead(ctx, person, cx, cy, targetW, targetH) {
+            const img = (useAiHeadCutout && person.headImg) ? person.headImg : person.rawImg;
+            ctx.save();
+            ctx.translate(cx + person.offsetX, cy + person.offsetY);
+            if (person.rotate) ctx.rotate((person.rotate * Math.PI) / 180);
+
+            if (!img) {
+                ctx.beginPath();
+                ctx.ellipse(0, 0, targetW * 0.36, targetH * 0.4, 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 213, 188, 0.72)';
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#8F2D19';
+                ctx.setLineDash([7, 6]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#52170C';
+                ctx.font = 'bold 23px "ZEE Display", "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Tải ảnh mặt', 0, 8);
+                ctx.restore();
+                return;
+            }
+
+            const scale = Math.min(targetW / img.width, targetH / img.height) * person.scale;
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+
+            if (!useAiHeadCutout) {
+                ctx.beginPath();
+                ctx.ellipse(0, 0, targetW * 0.44, targetH * 0.48, 0, 0, Math.PI * 2);
+                ctx.clip();
+            }
+
+            ctx.shadowColor = 'rgba(43, 9, 4, 0.22)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 6;
+            ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+            ctx.restore();
+        }
+
+        function drawHangingRubyGoldKnot(ctx, cx, topY, scale = 1) {
+            ctx.save();
+            ctx.translate(cx, topY);
+            ctx.scale(scale, scale);
+
+            // Tia nét vẽ vàng tỏa nhẹ hai bên
+            ctx.strokeStyle = '#C88A55';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            const rays = [
+                [-95, 45, -125, 32],
+                [-100, 68, -135, 65],
+                [-90, 90, -120, 102],
+                [95, 45, 125, 32],
+                [100, 68, 135, 65],
+                [90, 90, 120, 102]
+            ];
+            rays.forEach(([x1, y1, x2, y2]) => {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            });
+
+            // Dây treo trên
+            ctx.strokeStyle = '#B06E38';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, -18);
+            ctx.lineTo(0, 14);
+            ctx.stroke();
+
+            // Tua rua vàng bên dưới
+            ctx.strokeStyle = '#C88A55';
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.moveTo(-11, 114); ctx.lineTo(-11, 136);
+            ctx.moveTo(11, 114); ctx.lineTo(11, 146);
+            ctx.stroke();
+
+            [
+                { x: -11, y: 136 },
+                { x: 11, y: 146 }
+            ].forEach(t => {
+                ctx.fillStyle = '#E8B88E';
+                ctx.strokeStyle = '#52170C';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, 6, 0, Math.PI * 2);
+                ctx.fill(); ctx.stroke();
+
+                ctx.fillStyle = '#9A0F14';
+                ctx.fillRect(t.x - 5.5, t.y + 5, 11, 4.5);
+
+                const tGrad = ctx.createLinearGradient(t.x, t.y + 9, t.x, t.y + 44);
+                tGrad.addColorStop(0, '#F5D5BC');
+                tGrad.addColorStop(0.5, '#C88A55');
+                tGrad.addColorStop(1, '#7D481E');
+                ctx.fillStyle = tGrad;
+                ctx.beginPath();
+                ctx.moveTo(t.x - 5, t.y + 9);
+                ctx.lineTo(t.x - 11, t.y + 42);
+                ctx.quadraticCurveTo(t.x, t.y + 46, t.x + 11, t.y + 42);
+                ctx.lineTo(t.x + 5, t.y + 9);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+            });
+
+            // 4 cánh vòng lụa vàng kim
+            const loopGrad = ctx.createLinearGradient(-60, 10, 60, 120);
+            loopGrad.addColorStop(0, '#FFF4D6');
+            loopGrad.addColorStop(0.45, '#E8B88E');
+            loopGrad.addColorStop(1, '#9E5B24');
+
+            ctx.strokeStyle = '#4A1208';
+            ctx.lineWidth = 16;
+            const loops = [[0, 32], [0, 96], [-32, 64], [32, 64]];
+            loops.forEach(([lx, ly]) => {
+                ctx.beginPath();
+                ctx.arc(lx, ly, 22, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            ctx.strokeStyle = loopGrad;
+            ctx.lineWidth = 11.5;
+            loops.forEach(([lx, ly]) => {
+                ctx.beginPath();
+                ctx.arc(lx, ly, 22, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Ruy-băng đỏ ruby đan chéo
+            ctx.strokeStyle = '#9A0F14';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.moveTo(-22, 42); ctx.lineTo(22, 86);
+            ctx.moveTo(22, 42); ctx.lineTo(-22, 86);
+            ctx.stroke();
+
+            ctx.strokeStyle = loopGrad;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(0, 64, 24, -Math.PI * 0.72, -Math.PI * 0.28);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 64, 24, Math.PI * 0.28, Math.PI * 0.72);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawConceptWeddingDoodles(ctx, W, H) {
+            ctx.save();
+            ctx.strokeStyle = '#8F2D19';
+            ctx.fillStyle = '#C88A55';
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const m = 66;
+            const len = 32;
+            [
+                [m, m, 1, 1],
+                [W - m, m, -1, 1],
+                [m, H - m, 1, -1],
+                [W - m, H - m, -1, -1]
+            ].forEach(([gx, gy, dx, dy]) => {
+                ctx.strokeStyle = '#B06E38';
+                ctx.beginPath();
+                ctx.moveTo(gx, gy + dy * len);
+                ctx.lineTo(gx, gy);
+                ctx.lineTo(gx + dx * len, gy);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(gx + dx * 12, gy + dy * 12, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Trái tim có cánh tông đỏ huyết nhung bên trái
+            ctx.strokeStyle = '#8F2D19';
+            ctx.save();
+            ctx.translate(145, 395);
+            ctx.beginPath();
+            ctx.moveTo(0, 12);
+            ctx.bezierCurveTo(-18, -4, -18, -20, 0, -10);
+            ctx.bezierCurveTo(18, -20, 18, -4, 0, 12);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-14, -4); ctx.lineTo(-34, -12); ctx.lineTo(-28, 2); ctx.lineTo(-14, 2);
+            ctx.moveTo(14, -4); ctx.lineTo(34, -12); ctx.lineTo(28, 2); ctx.lineTo(14, 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Hai ly rượu nâng ly bên phải
+            ctx.save();
+            ctx.translate(W - 155, 385);
+            ctx.rotate(-0.18);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 14, 22, 0, 0, Math.PI);
+            ctx.moveTo(0, 22); ctx.lineTo(0, 48);
+            ctx.moveTo(-11, 48); ctx.lineTo(11, 48);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(W - 120, 392);
+            ctx.rotate(0.22);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 14, 22, 0, 0, Math.PI);
+            ctx.moveTo(0, 22); ctx.lineTo(0, 48);
+            ctx.moveTo(-11, 48); ctx.lineTo(11, 48);
+            ctx.stroke();
+            ctx.restore();
+
+            // Cặp nhẫn cưới vàng đồng
+            ctx.strokeStyle = '#B06E38';
+            ctx.beginPath(); ctx.arc(W - 148, 520, 16, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(W - 126, 526, 16, 0, Math.PI * 2); ctx.stroke();
+
+            // Bánh cưới 3 tầng
+            ctx.save();
+            ctx.translate(W - 150, 775);
+            ctx.strokeStyle = '#6E2012';
+            ctx.strokeRect(-34, 22, 68, 24);
+            ctx.strokeRect(-24, 2, 48, 20);
+            ctx.strokeRect(-14, -14, 28, 16);
+            ctx.beginPath();
+            ctx.moveTo(-42, 46); ctx.lineTo(42, 46);
+            ctx.moveTo(0, -14); ctx.lineTo(0, -26);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function drawBrideBody(ctx, cx, shoulderY, scale = 1, dressColor = '#FFFBF6', veil = true) {
+            ctx.save();
+            ctx.translate(cx, shoulderY);
+            ctx.scale(scale, scale);
+
+            if (veil) {
+                ctx.beginPath();
+                ctx.moveTo(-105, -24);
+                ctx.quadraticCurveTo(-168, 85, -138, 240);
+                ctx.quadraticCurveTo(0, 272, 138, 240);
+                ctx.quadraticCurveTo(168, 85, 105, -24);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(255, 251, 246, 0.78)';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#C88A55';
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#F7CFAF';
+            ctx.beginPath();
+            ctx.roundRect(-20, -24, 40, 38, 12);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(-84, 16);
+            ctx.quadraticCurveTo(0, 38, 84, 16);
+            ctx.lineTo(148, 285);
+            ctx.quadraticCurveTo(0, 310, -148, 285);
+            ctx.closePath();
+            ctx.fillStyle = dressColor;
+            ctx.fill();
+            ctx.lineWidth = 3.8;
+            ctx.strokeStyle = '#4A1208';
+            ctx.stroke();
+
+            ctx.fillStyle = '#8F2D19';
+            ctx.beginPath();
+            ctx.roundRect(-52, 68, 104, 14, 7);
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(176, 110, 56, 0.35)';
+            ctx.lineWidth = 2.2;
+            [-50, -18, 18, 50].forEach(x => {
+                ctx.beginPath();
+                ctx.moveTo(x * 0.65, 82);
+                ctx.lineTo(x * 1.55, 282);
+                ctx.stroke();
+            });
+
+            ctx.fillStyle = dressColor;
+            ctx.strokeStyle = '#4A1208';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.ellipse(-82, 34, 24, 20, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(82, 34, 24, 20, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.strokeStyle = '#7D481E';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, 122); ctx.quadraticCurveTo(-22, 174, -30, 206);
+            ctx.moveTo(0, 122); ctx.quadraticCurveTo(20, 178, 28, 206);
+            ctx.stroke();
+
+            const flowerPos = [[-20, 106], [20, 106], [0, 90], [-12, 122], [12, 122]];
+            flowerPos.forEach(([fx, fy], idx) => {
+                ctx.beginPath();
+                ctx.arc(fx, fy, 15, 0, Math.PI * 2);
+                ctx.fillStyle = idx % 2 === 0 ? '#FFFBF6' : '#F5D5BC';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#8F2D19';
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(fx, fy, 4.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#9A0F14';
+                ctx.fill();
+            });
+
+            ctx.restore();
+        }
+
+        function drawGroomBody(ctx, cx, shoulderY, scale = 1, suitColor = '#3B0E07', tieColor = '#8F2D19') {
+            ctx.save();
+            ctx.translate(cx, shoulderY);
+            ctx.scale(scale, scale);
+
+            ctx.fillStyle = '#F3C7A4';
+            ctx.beginPath();
+            ctx.roundRect(-20, -24, 40, 38, 12);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(-94, 16);
+            ctx.lineTo(94, 16);
+            ctx.lineTo(112, 285);
+            ctx.lineTo(-112, 285);
+            ctx.closePath();
+            ctx.fillStyle = suitColor;
+            ctx.fill();
+            ctx.lineWidth = 3.8;
+            ctx.strokeStyle = '#1D0603';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-34, 14);
+            ctx.lineTo(34, 14);
+            ctx.lineTo(0, 132);
+            ctx.closePath();
+            ctx.fillStyle = '#FFFBF6';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-34, 14); ctx.lineTo(-60, 48); ctx.lineTo(0, 132);
+            ctx.moveTo(34, 14); ctx.lineTo(60, 48); ctx.lineTo(0, 132);
+            ctx.strokeStyle = '#E8B88E';
+            ctx.lineWidth = 2.8;
+            ctx.stroke();
+
+            ctx.fillStyle = tieColor;
+            ctx.beginPath();
+            ctx.moveTo(0, 24); ctx.lineTo(-24, 13); ctx.lineTo(-24, 35); ctx.closePath();
+            ctx.moveTo(0, 24); ctx.lineTo(24, 13); ctx.lineTo(24, 35); ctx.closePath();
+            ctx.fill();
+            ctx.beginPath(); ctx.arc(0, 24, 5.5, 0, Math.PI * 2); ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(44, 82, 9.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#FBECE0';
+            ctx.fill();
+            ctx.strokeStyle = '#C88A55';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#E8B88E';
+            [160, 202].forEach(y => {
+                ctx.beginPath(); ctx.arc(0, y, 4.8, 0, Math.PI * 2); ctx.fill();
+            });
+
+            ctx.restore();
+        }
+
+        function drawAoDaiBody(ctx, cx, shoulderY, isFemale, scale = 1, robeColor = '#8F2D19') {
+            ctx.save();
+            ctx.translate(cx, shoulderY);
+            ctx.scale(scale, scale);
+
+            ctx.fillStyle = robeColor;
+            ctx.strokeStyle = '#E8B88E';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.roundRect(-24, -10, 48, 28, 8);
+            ctx.fill(); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-84, 16);
+            ctx.lineTo(84, 16);
+            ctx.lineTo(isFemale ? 122 : 108, 285);
+            ctx.lineTo(isFemale ? -122 : -108, 285);
+            ctx.closePath();
+            ctx.fillStyle = robeColor;
+            ctx.fill();
+            ctx.lineWidth = 3.8;
+            ctx.strokeStyle = '#2B0904';
+            ctx.stroke();
+
+            ctx.fillStyle = '#F5D5BC';
+            ctx.font = 'bold 44px serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('囍', 0, 114);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 16);
+            ctx.quadraticCurveTo(42, 38, 58, 116);
+            ctx.strokeStyle = '#E8B88E';
+            ctx.lineWidth = 2.8;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawTiara(ctx, cx, topY) {
+            ctx.save();
+            ctx.translate(cx, topY);
+            ctx.strokeStyle = '#B06E38';
+            ctx.fillStyle = '#FFF4D6';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-42, 16);
+            ctx.lineTo(-26, -8);
+            ctx.lineTo(-12, 6);
+            ctx.lineTo(0, -20);
+            ctx.lineTo(12, 6);
+            ctx.lineTo(26, -8);
+            ctx.lineTo(42, 16);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawCarryPoseScene(ctx, W, p1, p2, isP1Male, isP2Male) {
+            const centerX = W / 2;
+            const bodyY = 580;
+
+            if (isP1Male) drawGroomBody(ctx, centerX - 55, bodyY, 0.88, '#3B0E07', '#9A0F14');
+            else drawBrideBody(ctx, centerX - 55, bodyY, 0.88, '#FFFBF6', true);
+
+            ctx.save();
+            ctx.translate(centerX + 52, bodyY + 56);
+            ctx.rotate(-0.22);
+            if (isP2Male) drawGroomBody(ctx, 0, -50, 0.66, '#52170C', '#B06E38');
+            else drawBrideBody(ctx, 0, -50, 0.66, '#FFFBF6', true);
+            ctx.restore();
+
+            drawPersonHead(ctx, p1, centerX - 108, 435, 290, 315);
+            drawPersonHead(ctx, p2, centerX + 115, 452, 290, 315);
+
+            if (!isP1Male) drawTiara(ctx, centerX - 108, 290);
+            if (!isP2Male) drawTiara(ctx, centerX + 115, 308);
+        }
+
+        function drawChibiCoupleScene(ctx, W, p1, p2, isP1Male, isP2Male) {
+            const leftX = W * 0.35;
+            const rightX = W * 0.65;
+            const bodyY = 585;
+
+            if (isP1Male) drawGroomBody(ctx, leftX, bodyY, 0.86, '#3B0E07', '#9A0F14');
+            else drawBrideBody(ctx, leftX, bodyY, 0.86, '#FFFBF6', true);
+
+            if (isP2Male) drawGroomBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#52170C' : '#3B0E07', '#B06E38');
+            else drawBrideBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#FFFBF6' : '#FBECE0', true);
+
+            drawPersonHead(ctx, p1, leftX, 440, 295, 320);
+            drawPersonHead(ctx, p2, rightX, 432, 295, 320);
+
+            if (!isP1Male) drawTiara(ctx, leftX, 295);
+            if (!isP2Male) drawTiara(ctx, rightX, 288);
+        }
+
+        function drawMinimalSaveDateScene(ctx, W, p1, p2, isP1Male, isP2Male) {
+            const leftX = W * 0.35;
+            const rightX = W * 0.65;
+            const bodyY = 585;
+
+            ctx.save();
+            [
+                { x: leftX, male: isP1Male },
+                { x: rightX, male: isP2Male }
+            ].forEach(c => {
+                ctx.save();
+                ctx.translate(c.x, bodyY);
+                ctx.strokeStyle = '#3B0E07';
+                ctx.fillStyle = c.male ? '#FFFBF6' : '#FBECE0';
+                ctx.lineWidth = 3.5;
+
+                if (c.male) {
+                    ctx.beginPath();
+                    ctx.moveTo(-78, 15); ctx.lineTo(78, 15);
+                    ctx.lineTo(92, 265); ctx.lineTo(-92, 265);
+                    ctx.closePath();
+                    ctx.fill(); ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(-30, 15); ctx.lineTo(0, 118); ctx.lineTo(30, 15);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#8F2D19';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 22); ctx.lineTo(-22, 12); ctx.lineTo(-22, 32); ctx.closePath();
+                    ctx.moveTo(0, 22); ctx.lineTo(22, 12); ctx.lineTo(22, 32); ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(-68, 15);
+                    ctx.quadraticCurveTo(0, 35, 68, 15);
+                    ctx.lineTo(125, 265);
+                    ctx.quadraticCurveTo(0, 285, -125, 265);
+                    ctx.closePath();
+                    ctx.fill(); ctx.stroke();
+
+                    ctx.strokeStyle = '#C88A55';
+                    ctx.beginPath();
+                    ctx.moveTo(-54, 72); ctx.lineTo(54, 72);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            });
+            ctx.restore();
+
+            drawPersonHead(ctx, p1, leftX, 440, 295, 320);
+            drawPersonHead(ctx, p2, rightX, 432, 295, 320);
+        }
+
+        function drawAoDaiCoupleScene(ctx, W, p1, p2, isP1Male, isP2Male) {
+            const leftX = W * 0.35;
+            const rightX = W * 0.65;
+            const bodyY = 585;
+
+            drawAoDaiBody(ctx, leftX, bodyY, !isP1Male, 0.86, '#8F2D19');
+            drawAoDaiBody(ctx, rightX, bodyY, !isP2Male, 0.86, isP1Male === isP2Male ? '#B06E38' : '#6E2012');
+
+            drawPersonHead(ctx, p1, leftX, 440, 295, 320);
+            drawPersonHead(ctx, p2, rightX, 432, 295, 320);
+
+            [
+                { x: leftX, y: 302, female: !isP1Male },
+                { x: rightX, y: 294, female: !isP2Male }
+            ].forEach(h => {
+                ctx.save();
+                ctx.translate(h.x, h.y);
+                ctx.fillStyle = '#6E2012';
+                ctx.strokeStyle = '#E8B88E';
+                ctx.lineWidth = 3.5;
+                if (h.female) {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 68, 22, 0, Math.PI, Math.PI * 2);
+                    ctx.fill(); ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(-56, -16, 112, 24, 10);
+                    ctx.fill(); ctx.stroke();
+                }
+                ctx.restore();
+            });
+        }
+
+        function renderWeddingCard() {
+            const canvas = document.getElementById('wedding-card-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;   // 1080
+            const H = canvas.height;  // 1620
+
+            const isP1Male = (weddingState.p1.gender || '').toLowerCase() === 'nam';
+            const isP2Male = (weddingState.p2.gender || '').toLowerCase() === 'nam';
+
+            // 1. Nền giấy mỹ thuật Kem Đào ánh đồng
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#FDF2E7');
+            bgGrad.addColorStop(0.55, '#FBECE0');
+            bgGrad.addColorStop(1, '#F5D5BC');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = 'rgba(59, 14, 7, 0.025)';
+            ctx.lineWidth = 1.5;
+            for (let i = -H; i < W; i += 22) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + H, H);
+                ctx.stroke();
+            }
+
+            // Viền đôi Đỏ Huyết Nhung & Vàng Đồng
+            ctx.strokeStyle = '#4A1208';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(38, 38, W - 76, H - 76);
+
+            ctx.strokeStyle = '#C88A55';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(52, 52, W - 104, H - 104);
+
+            drawConceptWeddingDoodles(ctx, W, H);
+
+            // 2. Móc treo nút thắt lụa vàng kim & ruy-băng đỏ ruby ở trên đầu thiệp
+            drawHangingRubyGoldKnot(ctx, W / 2, 54, 0.85);
+
+            // 3. Tiêu đề lớn: THIỆP HỶ TRĂM HỌ
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#3B0E07';
+            ctx.font = '800 54px "ZEE Display", "Cormorant Garamond", serif';
+            ctx.fillText('THIỆP HỶ TRĂM HỌ', W / 2, 266);
+
+            ctx.strokeStyle = 'rgba(74, 18, 8, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(220, 286);
+            ctx.lineTo(W - 220, 286);
+            ctx.stroke();
+
+            ctx.fillStyle = '#8F2D19';
+            ctx.font = 'bold 26px serif';
+            ctx.fillText('囍', W / 2, 314);
+
+            // 4. Minh họa đồ cưới & 2 đầu người cắt rời không khung
+            if (weddingState.style === 'carry') {
+                drawCarryPoseScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
+            } else if (weddingState.style === 'chibi') {
+                drawChibiCoupleScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
+            } else if (weddingState.style === 'frame') {
+                drawMinimalSaveDateScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
+            } else {
+                drawAoDaiCoupleScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
+            }
+
+            // 5. Lời báo tin chuẩn theo mẫu
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#2B0904';
+            ctx.font = '700 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Gửi GENZEES,', W / 2, 955);
+
+            ctx.fillStyle = '#3B0E07';
+            ctx.font = '800 34px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('TRÂN TRỌNG BÁO TIN', W / 2, 1002);
+            ctx.fillText('LỄ VU QUY CỦA:', W / 2, 1048);
+
+            // 6. Khung bo góc viền Đỏ Huyết Nhung nền Kem Sáng chứa tên viết tay
+            const boxX = 110;
+            const boxY = 1084;
+            const boxW = W - 220;
+            const boxH = 128;
+
+            ctx.fillStyle = '#FFFBF6';
+            ctx.strokeStyle = '#4A1208';
+            ctx.lineWidth = 4;
+            ctx.shadowColor = 'rgba(43, 9, 4, 0.14)';
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 6;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, 26);
+            else ctx.rect(boxX, boxY, boxW, boxH);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.stroke();
+
+            const short1 = getShortGivenName(weddingState.p1.name) || 'Bạn';
+            const short2 = getShortGivenName(weddingState.p2.name) || 'Nửa kia';
+            const nameCenterY = boxY + 80;
+
+            ctx.fillStyle = '#8F2D19';
+            ctx.font = 'bold 42px serif';
+            ctx.fillText('囍', W / 2, nameCenterY - 2);
+
+            ctx.fillStyle = '#1D0603';
+            ctx.font = '700 60px "Dancing Script", cursive';
+            ctx.textAlign = 'right';
+            ctx.fillText(short1, W / 2 - 48, nameCenterY);
+
+            ctx.textAlign = 'left';
+            ctx.fillText(short2, W / 2 + 48, nameCenterY);
+
+            // 7. Hai dòng Địa điểm & Thời gian cố định
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1D0603';
+            ctx.font = '800 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Tại dinh thự ZEE', W / 2, 1286);
+
+            ctx.fillStyle = '#52170C';
+            ctx.font = '700 30px "ZEE Display", "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Thời gian: asap giúp em nha team', W / 2, 1336);
+
+            // 8. Chân thiệp: LÀM ZÂU TRĂM HỌ
+            ctx.strokeStyle = 'rgba(176, 110, 56, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(310, 1412);
+            ctx.lineTo(W - 310, 1412);
+            ctx.stroke();
+
+            ctx.fillStyle = '#4A1208';
+            ctx.font = '800 30px "ZEE Display", "Cormorant Garamond", serif';
+            ctx.fillText('LÀM ZÂU TRĂM HỌ', W / 2, 1468);
+
+            ctx.beginPath();
+            ctx.arc(W / 2 + 128, 1482, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function downloadWeddingCard() {
+            playClickSound();
+            const canvas = document.getElementById('wedding-card-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            const n1 = getShortGivenName(weddingState.p1.name) || 'Ban';
+            const n2 = getShortGivenName(weddingState.p2.name) || 'NuaKia';
+            link.download = `Thiep-Hy-Tram-Ho_${n1}_${n2}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast("Đã lưu thiệp hỷ về máy! Đăng story khoe cả làng ZEE nhé!");
+        }
+
+        // ==========================================
+        // 9. VÒNG QUAY SÍNH LỄ (CHUẨN TỈ LỆ, 1 LƯỢT / NGƯỜI)
+        // ==========================================
+        const WHEEL_PRIZES = [
+            { id: 'milo', name: 'Milo', icon: '🍫', weight: 30, bg: '#3B0E07', text: '#FBECE0', message: 'Năng lượng tràn đầy để cùng nửa kia chạy KPI và nhận lộc hỷ tại ZEE!' },
+            { id: 'vaseline', name: 'Vaseline', icon: '🧴', weight: 15, bg: '#F5D5BC', text: '#1D0603', message: 'Dưỡng da mềm mịn đón ngày trọng đại cùng Làm Zâu Trăm Họ!' },
+            { id: 'surf', name: 'Surf', icon: '🎁', weight: 20, bg: '#8F2D19', text: '#FFFBF6', message: 'Thơm ngát hương hoa cho tổ ấm tương lai thêm phần rạng rỡ!' },
+            { id: 'nutrens', name: 'Nutrens', icon: '🥛', weight: 20, bg: '#E8B88E', text: '#1D0603', message: 'Bồi bổ sức khỏe dẻo dai để chia đôi deadline, nhân đôi hỷ sự!' },
+            { id: 'starbucks', name: 'Starbucks', icon: '☕', weight: 5, bg: '#1D0603', text: '#E8B88E', message: 'Chúc mừng bạn quay trúng tráp sính lễ Starbucks xịn xò từ Làm Zâu Trăm Họ!' },
+            { id: 'phela', name: 'Phê La', icon: '🍃', weight: 10, bg: '#B06E38', text: '#FFFBF6', message: 'Một ly trà đậm vị cho buổi hẹn hò công sở thêm phần ngọt ngào!' }
+        ];
+
+        let currentWheelRotation = 0;
+        let isWheelSpinning = false;
+        let wheelLockData = null;
+
+        function loadWheelData() {
+            try {
+                const raw = localStorage.getItem(WHEEL_LOCK_KEY);
+                if (raw) wheelLockData = JSON.parse(raw);
+            } catch (e) {}
+            renderPrizeCollection();
+            updateWheelUI();
+        }
+
+        function renderPrizeCollection() {
+            const grid = document.getElementById('prize-collection-grid');
+            if (!grid) return;
+            grid.innerHTML = WHEEL_PRIZES.map(p => `
+                <div class="bg-white/95 border border-crimson-900/20 rounded-2xl p-3 flex items-center gap-3 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0 shadow-inner" style="background:${p.bg}; color:${p.text}">
+                        ${p.icon}
+                    </div>
+                    <div>
+                        <p class="text-sm font-extrabold text-crimson-950 leading-tight">${p.name}</p>
+                        <p class="text-[11px] font-bold text-crimson-800 mt-0.5">Sính lễ</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function drawLuckyWheel() {
+            const canvas = document.getElementById('lucky-wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 14;
+
+            ctx.clearRect(0, 0, size, size);
+
+            // Viền ngoài vàng đồng & đỏ huyết nhung
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#3B0E07';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#E8B88E';
+            ctx.stroke();
+
+            const totalWeight = WHEEL_PRIZES.reduce((sum, p) => sum + p.weight, 0);
+            let startAngle = currentWheelRotation - Math.PI / 2;
+
+            WHEEL_PRIZES.forEach((prize) => {
+                const sliceAngle = (prize.weight / totalWeight) * Math.PI * 2;
+                const endAngle = startAngle + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = prize.bg;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#F5D5BC';
+                ctx.stroke();
+
+                const midAngle = startAngle + sliceAngle / 2;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(midAngle);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = prize.text;
+                ctx.font = '800 22px "ZEE Display", "Be Vietnam Pro", sans-serif';
+                ctx.fillText(prize.name, radius - 26, 7);
+                ctx.font = '24px serif';
+                ctx.fillText(prize.icon, radius - 145, 9);
+                ctx.restore();
+
+                startAngle = endAngle;
+            });
+
+            // Đinh trang trí viền
+            for (let i = 0; i < 24; i++) {
+                const a = (i / 24) * Math.PI * 2 + currentWheelRotation;
+                const dx = cx + Math.cos(a) * (radius + 4);
+                const dy = cy + Math.sin(a) * (radius + 4);
+                ctx.beginPath();
+                ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? '#FFFBF6' : '#E8B88E';
+                ctx.fill();
+            }
+
+            // Tâm Song Hỷ
+            ctx.beginPath();
+            ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+            ctx.fillStyle = '#1D0603';
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#E8B88E';
+            ctx.stroke();
+
+            ctx.fillStyle = '#E8B88E';
+            ctx.font = 'bold 34px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('囍', cx, cy + 2);
+        }
+
+        function updateWheelUI() {
+            const playerName = (lastFortunePair && lastFortunePair.userName) || (weddingState.p1 && weddingState.p1.name) || 'bạn';
+            const greetingEl = document.getElementById('wheel-greeting');
+            if (greetingEl) {
+                greetingEl.textContent = `Mời ${playerName} nhận lộc sính lễ từ Làm Zâu Trăm Họ. Nhớ khấn ông bà để quay ra tráp quà giá trị nhất nhé!`;
+            }
+
+            const spinBtn = document.getElementById('spin-wheel-btn');
+            const spinLabel = document.getElementById('spin-btn-label');
+            const statusNote = document.getElementById('wheel-status-note');
+            const voucherCard = document.getElementById('gift-voucher-card');
+
+            if (wheelLockData) {
+                if (spinBtn) spinBtn.disabled = true;
+                if (spinLabel) spinLabel.textContent = "Bạn đã hết lượt quay";
+                if (statusNote) statusNote.textContent = `Bạn đã hoàn thành lượt quay duy nhất của mình và trúng ${wheelLockData.prizeName}!`;
+                if (voucherCard) {
+                    document.getElementById('voucher-prize-icon').textContent = wheelLockData.prizeIcon;
+                    document.getElementById('voucher-prize-name').textContent = wheelLockData.prizeName;
+                    document.getElementById('voucher-winner-name').textContent = wheelLockData.winnerName;
+                    document.getElementById('voucher-spin-time').textContent = `Thời gian quay: ${wheelLockData.spinTime}`;
+                    voucherCard.classList.remove('hidden');
+                }
+            } else {
+                if (spinBtn) spinBtn.disabled = false;
+                if (spinLabel) spinLabel.textContent = "Quay sính lễ ngay!";
+                if (statusNote) statusNote.textContent = "Mỗi người có duy nhất 1 lượt quay sính lễ.";
+                if (voucherCard) voucherCard.classList.add('hidden');
+            }
+        }
+
+        function spinLuckyWheel() {
+            if (isWheelSpinning) return;
+            if (wheelLockData) {
+                showToast("Mỗi người chỉ có 1 lượt quay sính lễ duy nhất thôi nha!");
+                return;
+            }
+
+            isWheelSpinning = true;
+            const spinBtn = document.getElementById('spin-wheel-btn');
+            const spinLabel = document.getElementById('spin-btn-label');
+            if (spinBtn) spinBtn.disabled = true;
+            if (spinLabel) spinLabel.textContent = "Đang quay tráp sính lễ...";
+
+            // Chọn ngẫu nhiên theo đúng trọng số (30%, 15%, 20%, 20%, 5%, 10%)
+            const totalWeight = WHEEL_PRIZES.reduce((sum, p) => sum + p.weight, 0);
+            let rand = Math.random() * totalWeight;
+            let chosenIndex = 0;
+            let acc = 0;
+            for (let i = 0; i < WHEEL_PRIZES.length; i++) {
+                acc += WHEEL_PRIZES[i].weight;
+                if (rand <= acc) {
+                    chosenIndex = i;
+                    break;
+                }
+            }
+
+            let sliceStart = 0;
+            for (let i = 0; i < chosenIndex; i++) {
+                sliceStart += (WHEEL_PRIZES[i].weight / totalWeight) * Math.PI * 2;
+            }
+            const sliceSpan = (WHEEL_PRIZES[chosenIndex].weight / totalWeight) * Math.PI * 2;
+            const sliceMid = sliceStart + sliceSpan * (0.25 + Math.random() * 0.5);
+
+            const targetNormalized = (Math.PI * 2 - (sliceMid % (Math.PI * 2))) % (Math.PI * 2);
+            const currentNormalized = ((currentWheelRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            let delta = targetNormalized - currentNormalized;
+            if (delta <= 0) delta += Math.PI * 2;
+
+            const totalSpin = Math.PI * 2 * 7 + delta;
+            const startRotation = currentWheelRotation;
+            const duration = 4600;
+            const startTime = performance.now();
+            let lastTickStep = 0;
+
+            function animateWheel(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / duration);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                currentWheelRotation = startRotation + totalSpin * ease;
+
+                const tickStep = Math.floor(currentWheelRotation / (Math.PI / 8));
+                if (tickStep !== lastTickStep) {
+                    lastTickStep = tickStep;
+                    playWheelTick();
+                }
+
+                drawLuckyWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateWheel);
+                } else {
+                    isWheelSpinning = false;
+                    const wonPrize = WHEEL_PRIZES[chosenIndex];
+                    const winnerName = (lastFortunePair && lastFortunePair.userName) || (weddingState.p1 && weddingState.p1.name) || 'Thành viên ZEE';
+                    const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + new Date().toLocaleDateString('vi-VN');
+
+                    wheelLockData = {
+                        prizeId: wonPrize.id,
+                        prizeName: wonPrize.name,
+                        prizeIcon: wonPrize.icon,
+                        winnerName,
+                        spinTime: nowStr
+                    };
+                    try { localStorage.setItem(WHEEL_LOCK_KEY, JSON.stringify(wheelLockData)); } catch (e) {}
+
+                    updateWheelUI();
+                    playWinFanfare();
+                    showPrizeModal(wonPrize);
+
+                    if (typeof confetti === 'function') {
+                        confetti({
+                            particleCount: 110,
+                            spread: 80,
+                            origin: { y: 0.55 },
+                            colors: ['#8F2D19', '#1D0603', '#E8B88E', '#FFFBF6']
+                        });
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateWheel);
+        }
+
+        function showPrizeModal(prize) {
+            document.getElementById('prize-modal-icon').textContent = prize.icon;
+            document.getElementById('prize-modal-name').textContent = prize.name;
+            document.getElementById('prize-modal-message').textContent = prize.message;
+            document.getElementById('prize-result-modal').classList.remove('hidden');
+        }
+
+        function closePrizeModal() {
+            playClickSound();
+            document.getElementById('prize-result-modal').classList.add('hidden');
+        }
+
+        function openBtcModal() {
+            playClickSound();
+            document.getElementById('btc-code-input').value = '';
+            document.getElementById('btc-modal').classList.remove('hidden');
+        }
+
+        function closeBtcModal() {
+            document.getElementById('btc-modal').classList.add('hidden');
+        }
+
+        function confirmBtcReset() {
+            const code = document.getElementById('btc-code-input').value.trim();
+            if (code.toUpperCase() === 'ZEE2026') {
+                wheelLockData = null;
+                try { localStorage.removeItem(WHEEL_LOCK_KEY); } catch (e) {}
+                updateWheelUI();
+                closeBtcModal();
+                showToast("Đã mở khóa lại lượt quay sính lễ!");
+            } else {
+                showToast("Mã BTC chưa chính xác!");
+            }
+        }
+
+        // ==========================================
+        // 10. TOAST & KHỞI CHẠY ỨNG DỤNG
+        // ==========================================
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            loadStaffData();
+            populateDepartments();
+            loadWheelData();
+            drawLuckyWheel();
+            renderWeddingCard();
+        });
+    </script>
+</body>
+</html>
