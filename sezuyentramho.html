@@ -1839,18 +1839,9 @@
         // 5. DỮ LIỆU NHÂN SỰ & DROPDOWN TÌM KIẾM
         // ==========================================
         function loadStaffData() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        staffList = parsed;
-                        return;
-                    }
-                }
-            } catch (e) { }
-            staffList = [...ZEE_STAFF_DATA];
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList)); } catch (e) { }
+            // Luôn lấy dữ liệu nhân sự mới nhất từ ZEE_STAFF_DATA và xóa cache cũ nếu có
+            staffList = ZEE_STAFF_DATA.map((item) => ({ ...item }));
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
         }
 
         function populateDepartments() {
