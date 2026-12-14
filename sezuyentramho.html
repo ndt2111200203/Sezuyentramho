@@ -995,7 +995,7 @@
 
                 <!-- Canvas hiển thị Thiệp Hỷ 1080x1620 -->
                 <div
-                    class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-gold-300 shadow-2xl bg-[#3B0A09]">
+                    class="w-full max-w-md rounded-2xl overflow-hidden border-2 border-crimson-900 shadow-2xl bg-[#5E0D12]">
                     <canvas id="wedding-card-canvas" width="1080" height="1620" class="w-full h-auto block"></canvas>
                 </div>
 
@@ -2996,7 +2996,7 @@
             reader.readAsDataURL(file);
         }
 
-        // --- VẼ ĐỒ CƯỚI ĐẬM CHẤT CONCEPT ĐỎ THẪM NHUNG – VÀNG KIM – KEM NGỌC TRAI ---
+        // --- VẼ ĐỒ CƯỚI ĐẬM CHẤT CONCEPT ĐỎ ĐẬM SẪM – VÀNG CHAMPAGNE – KEM NGỌC TRAI ---
         function drawPersonHead(ctx, person, cx, cy, targetW, targetH) {
             const img = (useAiHeadCutout && person.headImg) ? person.headImg : person.rawImg;
             ctx.save();
@@ -3006,15 +3006,15 @@
             if (!img) {
                 ctx.beginPath();
                 ctx.ellipse(0, 0, targetW * 0.36, targetH * 0.4, 0, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 246, 232, 0.16)';
+                ctx.fillStyle = 'rgba(62, 7, 11, 0.55)';
                 ctx.fill();
                 ctx.lineWidth = 3;
-                ctx.strokeStyle = '#F0C684';
+                ctx.strokeStyle = '#E8C284';
                 ctx.setLineDash([7, 6]);
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                ctx.fillStyle = '#FFF4DE';
+                ctx.fillStyle = '#FFFBF6';
                 ctx.font = 'bold 23px "ZEE Display", "Be Vietnam Pro", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText('Tải ảnh mặt', 0, 8);
@@ -3032,8 +3032,8 @@
                 ctx.clip();
             }
 
-            ctx.shadowColor = 'rgba(12, 2, 2, 0.42)';
-            ctx.shadowBlur = 16;
+            ctx.shadowColor = 'rgba(22, 3, 5, 0.35)';
+            ctx.shadowBlur = 14;
             ctx.shadowOffsetY = 6;
             ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
             ctx.restore();
@@ -3045,7 +3045,7 @@
             ctx.scale(scale, scale);
 
             // Tia nét vẽ vàng tỏa nhẹ hai bên
-            ctx.strokeStyle = '#F2C98A';
+            ctx.strokeStyle = '#E8C284';
             ctx.lineWidth = 3.2;
             ctx.lineCap = 'round';
             const rays = [
@@ -3064,7 +3064,7 @@
             });
 
             // Dây treo trên
-            ctx.strokeStyle = '#E8B872';
+            ctx.strokeStyle = '#D4A45E';
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(0, -18);
@@ -3072,7 +3072,7 @@
             ctx.stroke();
 
             // Tua rua vàng bên dưới
-            ctx.strokeStyle = '#F2C98A';
+            ctx.strokeStyle = '#E8C284';
             ctx.lineWidth = 4.5;
             ctx.beginPath();
             ctx.moveTo(-11, 114); ctx.lineTo(-11, 136);
@@ -3083,20 +3083,20 @@
                 { x: -11, y: 136 },
                 { x: 11, y: 146 }
             ].forEach(t => {
-                ctx.fillStyle = '#F6D28B';
-                ctx.strokeStyle = '#1D0404';
+                ctx.fillStyle = '#F5D59B';
+                ctx.strokeStyle = '#2B0507';
                 ctx.lineWidth = 1.6;
                 ctx.beginPath();
                 ctx.arc(t.x, t.y, 6, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
 
-                ctx.fillStyle = '#C81E25';
+                ctx.fillStyle = '#A8141A';
                 ctx.fillRect(t.x - 5.5, t.y + 5, 11, 4.5);
 
                 const tGrad = ctx.createLinearGradient(t.x, t.y + 9, t.x, t.y + 44);
-                tGrad.addColorStop(0, '#FFF4D6');
-                tGrad.addColorStop(0.5, '#E8B872');
-                tGrad.addColorStop(1, '#A86927');
+                tGrad.addColorStop(0, '#FFF5D8');
+                tGrad.addColorStop(0.5, '#E0B26B');
+                tGrad.addColorStop(1, '#9A6424');
                 ctx.fillStyle = tGrad;
                 ctx.beginPath();
                 ctx.moveTo(t.x - 5, t.y + 9);
@@ -3109,11 +3109,11 @@
 
             // 4 cánh vòng lụa vàng kim
             const loopGrad = ctx.createLinearGradient(-60, 10, 60, 120);
-            loopGrad.addColorStop(0, '#FFF8DF');
-            loopGrad.addColorStop(0.45, '#F6CE7E');
-            loopGrad.addColorStop(1, '#C27E2E');
+            loopGrad.addColorStop(0, '#FFF5D8');
+            loopGrad.addColorStop(0.45, '#ECC278');
+            loopGrad.addColorStop(1, '#B5782D');
 
-            ctx.strokeStyle = '#1D0404';
+            ctx.strokeStyle = '#2B0507';
             ctx.lineWidth = 16;
             const loops = [[0, 32], [0, 96], [-32, 64], [32, 64]];
             loops.forEach(([lx, ly]) => {
@@ -3131,18 +3131,11 @@
             });
 
             // Ruy-băng đỏ ruby đan chéo
-            ctx.strokeStyle = '#C81E25';
+            ctx.strokeStyle = '#B5161D';
             ctx.lineWidth = 14;
             ctx.beginPath();
             ctx.moveTo(-22, 42); ctx.lineTo(22, 86);
             ctx.moveTo(22, 42); ctx.lineTo(-22, 86);
-            ctx.stroke();
-
-            ctx.strokeStyle = 'rgba(255, 168, 168, 0.5)';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(-20, 44); ctx.lineTo(20, 84);
-            ctx.moveTo(20, 44); ctx.lineTo(-20, 84);
             ctx.stroke();
 
             ctx.strokeStyle = loopGrad;
@@ -3159,21 +3152,21 @@
 
         function drawConceptWeddingDoodles(ctx, W, H) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(246, 215, 158, 0.82)';
-            ctx.fillStyle = '#F6D28B';
+            ctx.strokeStyle = '#E8C284';
+            ctx.fillStyle = '#E0B472';
             ctx.lineWidth = 2.6;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
 
             const m = 66;
-            const len = 34;
+            const len = 32;
             [
                 [m, m, 1, 1],
                 [W - m, m, -1, 1],
                 [m, H - m, 1, -1],
                 [W - m, H - m, -1, -1]
             ].forEach(([gx, gy, dx, dy]) => {
-                ctx.strokeStyle = '#F0C78A';
+                ctx.strokeStyle = '#E0B472';
                 ctx.beginPath();
                 ctx.moveTo(gx, gy + dy * len);
                 ctx.lineTo(gx, gy);
@@ -3181,12 +3174,12 @@
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(gx + dx * 12, gy + dy * 12, 3.8, 0, Math.PI * 2);
+                ctx.arc(gx + dx * 12, gy + dy * 12, 3.5, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // Trái tim có cánh ép nhũ vàng bên trái
-            ctx.strokeStyle = 'rgba(246, 215, 158, 0.82)';
+            // Trái tim có cánh tông vàng champagne bên trái
+            ctx.strokeStyle = '#E8C284';
             ctx.save();
             ctx.translate(145, 395);
             ctx.beginPath();
@@ -3221,15 +3214,15 @@
             ctx.stroke();
             ctx.restore();
 
-            // Cặp nhẫn cưới vàng sáng
-            ctx.strokeStyle = '#FCE7C3';
+            // Cặp nhẫn cưới vàng champagne
+            ctx.strokeStyle = '#E8C284';
             ctx.beginPath(); ctx.arc(W - 148, 520, 16, 0, Math.PI * 2); ctx.stroke();
             ctx.beginPath(); ctx.arc(W - 126, 526, 16, 0, Math.PI * 2); ctx.stroke();
 
             // Bánh cưới 3 tầng
             ctx.save();
             ctx.translate(W - 150, 775);
-            ctx.strokeStyle = '#F0C78A';
+            ctx.strokeStyle = '#E0B472';
             ctx.strokeRect(-34, 22, 68, 24);
             ctx.strokeRect(-24, 2, 48, 20);
             ctx.strokeRect(-14, -14, 28, 16);
@@ -3254,10 +3247,10 @@
                 ctx.quadraticCurveTo(0, 272, 138, 240);
                 ctx.quadraticCurveTo(168, 85, 105, -24);
                 ctx.closePath();
-                ctx.fillStyle = 'rgba(255, 250, 242, 0.24)';
+                ctx.fillStyle = 'rgba(255, 251, 246, 0.86)';
                 ctx.fill();
                 ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#F0C78A';
+                ctx.strokeStyle = '#E0B472';
                 ctx.stroke();
             }
 
@@ -3275,15 +3268,15 @@
             ctx.fillStyle = dressColor;
             ctx.fill();
             ctx.lineWidth = 3.5;
-            ctx.strokeStyle = '#C88A4B';
+            ctx.strokeStyle = '#C89B5B';
             ctx.stroke();
 
-            ctx.fillStyle = '#B81D24';
+            ctx.fillStyle = '#A8141A';
             ctx.beginPath();
             ctx.roundRect(-52, 68, 104, 14, 7);
             ctx.fill();
 
-            ctx.strokeStyle = 'rgba(196, 136, 62, 0.42)';
+            ctx.strokeStyle = 'rgba(196, 142, 72, 0.35)';
             ctx.lineWidth = 2.2;
             [-50, -18, 18, 50].forEach(x => {
                 ctx.beginPath();
@@ -3293,12 +3286,12 @@
             });
 
             ctx.fillStyle = dressColor;
-            ctx.strokeStyle = '#C88A4B';
+            ctx.strokeStyle = '#C89B5B';
             ctx.lineWidth = 3.2;
             ctx.beginPath(); ctx.ellipse(-82, 34, 24, 20, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.beginPath(); ctx.ellipse(82, 34, 24, 20, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-            ctx.strokeStyle = '#D49A4E';
+            ctx.strokeStyle = '#C89B5B';
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(0, 122); ctx.quadraticCurveTo(-22, 174, -30, 206);
@@ -3312,26 +3305,26 @@
                 ctx.fillStyle = idx % 2 === 0 ? '#FFFBF6' : '#F5D5BC';
                 ctx.fill();
                 ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#9E1B1E';
+                ctx.strokeStyle = '#9E1B22';
                 ctx.stroke();
                 ctx.beginPath();
                 ctx.arc(fx, fy, 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#C81E25';
+                ctx.fillStyle = '#B81820';
                 ctx.fill();
             });
 
             ctx.restore();
         }
 
-        function drawGroomBody(ctx, cx, shoulderY, scale = 1, suitColor = '#181418', tieColor = '#C81E25') {
+        function drawGroomBody(ctx, cx, shoulderY, scale = 1, suitColor = '#1F2430', tieColor = '#A8141A') {
             ctx.save();
             ctx.translate(cx, shoulderY);
             ctx.scale(scale, scale);
 
-            const isLightSuit = suitColor === '#F4E3CE';
-            const outlineColor = isLightSuit ? '#D49A4E' : '#E8B872';
-            const lapelColor = isLightSuit ? '#C88A4B' : '#F0C78A';
-            const buttonColor = isLightSuit ? '#9E1B1E' : '#F0C78A';
+            const isLightSuit = suitColor === '#F5E6D3';
+            const outlineColor = isLightSuit ? '#C89B5B' : '#DFB97E';
+            const lapelColor = isLightSuit ? '#C89B5B' : '#E8C284';
+            const buttonColor = isLightSuit ? '#781216' : '#E8C284';
 
             ctx.fillStyle = '#F3C7A4';
             ctx.beginPath();
@@ -3346,7 +3339,7 @@
             ctx.closePath();
             ctx.fillStyle = suitColor;
             ctx.fill();
-            ctx.lineWidth = 3.2;
+            ctx.lineWidth = 3.8;
             ctx.strokeStyle = outlineColor;
             ctx.stroke();
 
@@ -3377,7 +3370,7 @@
 
             ctx.beginPath();
             ctx.arc(44, 82, 9.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFF8EB';
+            ctx.fillStyle = '#FBECE0';
             ctx.fill();
             ctx.strokeStyle = outlineColor;
             ctx.lineWidth = 2;
@@ -3391,13 +3384,13 @@
             ctx.restore();
         }
 
-        function drawAoDaiBody(ctx, cx, shoulderY, isFemale, scale = 1, robeColor = '#B81D24', symbolColor = '#FFE7B0') {
+        function drawAoDaiBody(ctx, cx, shoulderY, isFemale, scale = 1, robeColor = '#B51C22', symbolColor = '#FCE8C0', trimColor = '#F0CC8C') {
             ctx.save();
             ctx.translate(cx, shoulderY);
             ctx.scale(scale, scale);
 
             ctx.fillStyle = robeColor;
-            ctx.strokeStyle = '#FFE2A6';
+            ctx.strokeStyle = trimColor;
             ctx.lineWidth = 3.2;
             ctx.beginPath();
             ctx.roundRect(-24, -10, 48, 28, 8);
@@ -3411,8 +3404,8 @@
             ctx.closePath();
             ctx.fillStyle = robeColor;
             ctx.fill();
-            ctx.lineWidth = 3.5;
-            ctx.strokeStyle = '#F6D28B';
+            ctx.lineWidth = 3.8;
+            ctx.strokeStyle = trimColor;
             ctx.stroke();
 
             ctx.fillStyle = symbolColor;
@@ -3423,7 +3416,7 @@
             ctx.beginPath();
             ctx.moveTo(0, 16);
             ctx.quadraticCurveTo(42, 38, 58, 116);
-            ctx.strokeStyle = '#FFE2A6';
+            ctx.strokeStyle = trimColor;
             ctx.lineWidth = 2.8;
             ctx.stroke();
 
@@ -3433,8 +3426,8 @@
         function drawTiara(ctx, cx, topY) {
             ctx.save();
             ctx.translate(cx, topY);
-            ctx.strokeStyle = '#D4963F';
-            ctx.fillStyle = '#FFE8A8';
+            ctx.strokeStyle = '#C89B5B';
+            ctx.fillStyle = '#F6D896';
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(-42, 16);
@@ -3454,13 +3447,13 @@
             const centerX = W / 2;
             const bodyY = 580;
 
-            if (isP1Male) drawGroomBody(ctx, centerX - 55, bodyY, 0.88, '#181418', '#C81E25');
+            if (isP1Male) drawGroomBody(ctx, centerX - 55, bodyY, 0.88, '#1F2430', '#A8141A');
             else drawBrideBody(ctx, centerX - 55, bodyY, 0.88, '#FFFBF6', true);
 
             ctx.save();
             ctx.translate(centerX + 52, bodyY + 56);
             ctx.rotate(-0.22);
-            if (isP2Male) drawGroomBody(ctx, 0, -50, 0.66, isP1Male ? '#F4E3CE' : '#181418', isP1Male ? '#7A1418' : '#C81E25');
+            if (isP2Male) drawGroomBody(ctx, 0, -50, 0.66, isP1Male ? '#F5E6D3' : '#1F2430', isP1Male ? '#781216' : '#A8141A');
             else drawBrideBody(ctx, 0, -50, 0.66, '#FFFBF6', true);
             ctx.restore();
 
@@ -3476,10 +3469,10 @@
             const rightX = W * 0.65;
             const bodyY = 585;
 
-            if (isP1Male) drawGroomBody(ctx, leftX, bodyY, 0.86, '#181418', '#C81E25');
+            if (isP1Male) drawGroomBody(ctx, leftX, bodyY, 0.86, '#1F2430', '#A8141A');
             else drawBrideBody(ctx, leftX, bodyY, 0.86, '#FFFBF6', true);
 
-            if (isP2Male) drawGroomBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#F4E3CE' : '#181418', isP1Male ? '#7A1418' : '#C81E25');
+            if (isP2Male) drawGroomBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#F5E6D3' : '#1F2430', isP1Male ? '#781216' : '#A8141A');
             else drawBrideBody(ctx, rightX, bodyY, 0.86, isP1Male ? '#FFFBF6' : '#FBECE0', true);
 
             drawPersonHead(ctx, p1, leftX, 440, 295, 320);
@@ -3501,8 +3494,8 @@
             ].forEach(c => {
                 ctx.save();
                 ctx.translate(c.x, bodyY);
-                ctx.strokeStyle = '#E8B872';
-                ctx.fillStyle = c.male ? '#FFF9F0' : '#F7E3CA';
+                ctx.strokeStyle = '#DFB97E';
+                ctx.fillStyle = c.male ? '#FFFBF6' : '#FBECE0';
                 ctx.lineWidth = 3.5;
 
                 if (c.male) {
@@ -3516,7 +3509,7 @@
                     ctx.moveTo(-30, 15); ctx.lineTo(0, 118); ctx.lineTo(30, 15);
                     ctx.stroke();
 
-                    ctx.fillStyle = '#B81D24';
+                    ctx.fillStyle = '#A8141A';
                     ctx.beginPath();
                     ctx.moveTo(0, 22); ctx.lineTo(-22, 12); ctx.lineTo(-22, 32); ctx.closePath();
                     ctx.moveTo(0, 22); ctx.lineTo(22, 12); ctx.lineTo(22, 32); ctx.closePath();
@@ -3530,7 +3523,7 @@
                     ctx.closePath();
                     ctx.fill(); ctx.stroke();
 
-                    ctx.strokeStyle = '#D49A4E';
+                    ctx.strokeStyle = '#C89B5B';
                     ctx.beginPath();
                     ctx.moveTo(-54, 72); ctx.lineTo(54, 72);
                     ctx.stroke();
@@ -3548,20 +3541,20 @@
             const rightX = W * 0.65;
             const bodyY = 585;
 
-            drawAoDaiBody(ctx, leftX, bodyY, !isP1Male, 0.86, '#B81D24', '#FFE7B0');
-            drawAoDaiBody(ctx, rightX, bodyY, !isP2Male, 0.86, '#E6B96E', '#9E1B1E');
+            drawAoDaiBody(ctx, leftX, bodyY, !isP1Male, 0.86, '#B51C22', '#FCE8C0', '#F0CC8C');
+            drawAoDaiBody(ctx, rightX, bodyY, !isP2Male, 0.86, '#EAD0A2', '#8F161B', '#C89B5B');
 
             drawPersonHead(ctx, p1, leftX, 440, 295, 320);
             drawPersonHead(ctx, p2, rightX, 432, 295, 320);
 
             [
-                { x: leftX, y: 302, female: !isP1Male, fill: '#A81B22' },
-                { x: rightX, y: 294, female: !isP2Male, fill: '#C6913E' }
+                { x: leftX, y: 302, female: !isP1Male, fill: '#9E161C' },
+                { x: rightX, y: 294, female: !isP2Male, fill: '#C89852' }
             ].forEach(h => {
                 ctx.save();
                 ctx.translate(h.x, h.y);
                 ctx.fillStyle = h.fill;
-                ctx.strokeStyle = '#FFE2A6';
+                ctx.strokeStyle = '#F5D89E';
                 ctx.lineWidth = 3.5;
                 if (h.female) {
                     ctx.beginPath();
@@ -3586,24 +3579,15 @@
             const isP1Male = (weddingState.p1.gender || '').toLowerCase() === 'nam';
             const isP2Male = (weddingState.p2.gender || '').toLowerCase() === 'nam';
 
-            // 1. Nền giấy mỹ thuật Đỏ Đậm Sẫm sang trọng (Velvet Crimson)
+            // 1. Nền giấy mỹ thuật Đỏ Đậm Sẫm sang trọng
             const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-            bgGrad.addColorStop(0, '#5B110E');
-            bgGrad.addColorStop(0.45, '#420B0A');
-            bgGrad.addColorStop(1, '#260505');
+            bgGrad.addColorStop(0, '#781216');
+            bgGrad.addColorStop(0.55, '#5E0D12');
+            bgGrad.addColorStop(1, '#46080C');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Vầng sáng ấm nhẹ phía sau cặp đôi
-            const glowGrad = ctx.createRadialGradient(W / 2, 620, 40, W / 2, 620, 500);
-            glowGrad.addColorStop(0, 'rgba(182, 54, 34, 0.30)');
-            glowGrad.addColorStop(0.55, 'rgba(110, 22, 16, 0.12)');
-            glowGrad.addColorStop(1, 'rgba(38, 5, 5, 0)');
-            ctx.fillStyle = glowGrad;
-            ctx.fillRect(0, 0, W, H);
-
-            // Vân lụa chéo ánh vàng kim tinh tế
-            ctx.strokeStyle = 'rgba(246, 210, 139, 0.035)';
+            ctx.strokeStyle = 'rgba(255, 240, 220, 0.03)';
             ctx.lineWidth = 1.5;
             for (let i = -H; i < W; i += 22) {
                 ctx.beginPath();
@@ -3612,55 +3596,27 @@
                 ctx.stroke();
             }
 
-            // Viền đôi Vàng Kim sang trọng
-            const goldFrameGrad = ctx.createLinearGradient(0, 0, W, H);
-            goldFrameGrad.addColorStop(0, '#FCE4B0');
-            goldFrameGrad.addColorStop(0.35, '#D49A4E');
-            goldFrameGrad.addColorStop(0.7, '#FBE2AC');
-            goldFrameGrad.addColorStop(1, '#B4762F');
-
-            ctx.strokeStyle = goldFrameGrad;
-            ctx.lineWidth = 7;
+            // Viền đôi Vàng Champagne & Vàng Đồng
+            ctx.strokeStyle = '#E8C284';
+            ctx.lineWidth = 8;
             ctx.strokeRect(38, 38, W - 76, H - 76);
 
-            ctx.strokeStyle = 'rgba(246, 210, 139, 0.62)';
-            ctx.lineWidth = 2.2;
-            ctx.strokeRect(54, 54, W - 108, H - 108);
+            ctx.strokeStyle = '#C89B5B';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(52, 52, W - 104, H - 104);
 
             drawConceptWeddingDoodles(ctx, W, H);
 
             // 2. Móc treo nút thắt lụa vàng kim & ruy-băng đỏ ruby ở trên đầu thiệp
             drawHangingRubyGoldKnot(ctx, W / 2, 54, 0.85);
 
-            // 3. Tiêu đề lớn ép nhũ vàng: THIỆP HỶ TRĂM HỌ
-            const titleGrad = ctx.createLinearGradient(0, 210, 0, 276);
-            titleGrad.addColorStop(0, '#FFF8E3');
-            titleGrad.addColorStop(0.55, '#F6D28B');
-            titleGrad.addColorStop(1, '#D99B4E');
-
-            ctx.save();
+            // 3. Biểu tượng Song Hỷ đầu thiệp
             ctx.textAlign = 'center';
-            ctx.shadowColor = 'rgba(16, 2, 2, 0.55)';
-            ctx.shadowBlur = 8;
-            ctx.shadowOffsetY = 3;
-            ctx.fillStyle = titleGrad;
-            ctx.font = '800 54px "ZEE Display", "Cormorant Garamond", serif';
-            ctx.fillText('THIỆP HỶ TRĂM HỌ', W / 2, 266);
-            ctx.restore();
-
-            ctx.strokeStyle = 'rgba(246, 210, 139, 0.45)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(220, 286);
-            ctx.lineTo(W - 220, 286);
-            ctx.stroke();
-
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#F6D28B';
+            ctx.fillStyle = '#E8C284';
             ctx.font = 'bold 26px serif';
             ctx.fillText('囍', W / 2, 314);
 
-            // 4. Minh họa đồ cưới & 2 khuôn mặt + cổ
+            // 4. Minh họa đồ cưới & 2 đầu người cắt rời không khung
             if (weddingState.style === 'carry') {
                 drawCarryPoseScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
             } else if (weddingState.style === 'chibi') {
@@ -3671,33 +3627,29 @@
                 drawAoDaiCoupleScene(ctx, W, weddingState.p1, weddingState.p2, isP1Male, isP2Male);
             }
 
-            // 5. Lời báo tin tông Kem Ngọc Trai & Vàng Kim
+            // 5. Lời báo tin chuẩn theo mẫu
             ctx.textAlign = 'center';
             ctx.fillStyle = '#FBECE0';
             ctx.font = '700 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Gửi GENZEES,', W / 2, 955);
 
-            ctx.fillStyle = '#F6D28B';
+            ctx.fillStyle = '#F5D5BC';
             ctx.font = '800 34px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('TRÂN TRỌNG BÁO TIN', W / 2, 1002);
             ctx.fillText('LỄ THÀNH HÔN CỦA:', W / 2, 1048);
 
-            // 6. Khung bo góc nền Kem Ngọc Trai viền Vàng Kim chứa tên viết tay
+            // 6. Khung bo góc viền Vàng Champagne nền Kem Sáng chứa tên viết tay
             const boxX = 110;
             const boxY = 1084;
             const boxW = W - 220;
             const boxH = 128;
 
-            const ribbonGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
-            ribbonGrad.addColorStop(0, '#FFFBF4');
-            ribbonGrad.addColorStop(1, '#FBEBD8');
-
-            ctx.fillStyle = ribbonGrad;
-            ctx.strokeStyle = '#E8B872';
+            ctx.fillStyle = '#FFFBF6';
+            ctx.strokeStyle = '#E8C284';
             ctx.lineWidth = 4;
-            ctx.shadowColor = 'rgba(14, 2, 2, 0.45)';
-            ctx.shadowBlur = 18;
-            ctx.shadowOffsetY = 8;
+            ctx.shadowColor = 'rgba(26, 4, 6, 0.35)';
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 6;
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, 26);
             else ctx.rect(boxX, boxY, boxW, boxH);
@@ -3706,31 +3658,16 @@
             ctx.shadowOffsetY = 0;
             ctx.stroke();
 
-            ctx.strokeStyle = 'rgba(196, 136, 62, 0.35)';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(boxX + 8, boxY + 8, boxW - 16, boxH - 16, 20);
-            else ctx.rect(boxX + 8, boxY + 8, boxW - 16, boxH - 16);
-            ctx.stroke();
-
             const short1 = getShortGivenName(weddingState.p1.name) || 'Bạn';
             const short2 = getShortGivenName(weddingState.p2.name) || 'Nửa kia';
-            const maxNameW = boxW / 2 - 68;
-            let nameFontSize = 60;
-            while (nameFontSize > 38) {
-                ctx.font = `700 ${nameFontSize}px "Dancing Script", cursive`;
-                if (ctx.measureText(short1).width <= maxNameW && ctx.measureText(short2).width <= maxNameW) break;
-                nameFontSize -= 2;
-            }
-            const nameCenterY = boxY + 66 + nameFontSize * 0.24;
+            const nameCenterY = boxY + 80;
 
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#9E1B1E';
+            ctx.fillStyle = '#8F1D22';
             ctx.font = 'bold 42px serif';
-            ctx.fillText('囍', W / 2, boxY + 78);
+            ctx.fillText('囍', W / 2, nameCenterY - 2);
 
-            ctx.fillStyle = '#2E0806';
-            ctx.font = `700 ${nameFontSize}px "Dancing Script", cursive`;
+            ctx.fillStyle = '#3B0A0D';
+            ctx.font = '700 60px "Dancing Script", cursive';
             ctx.textAlign = 'right';
             ctx.fillText(short1, W / 2 - 48, nameCenterY);
 
@@ -3739,23 +3676,23 @@
 
             // 7. Hai dòng Địa điểm & Thời gian cố định
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#FFF7EB';
+            ctx.fillStyle = '#FFFBF6';
             ctx.font = '800 32px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Tại dinh thự ZEE', W / 2, 1286);
 
-            ctx.fillStyle = '#F3C88B';
+            ctx.fillStyle = '#F5D5BC';
             ctx.font = '700 30px "ZEE Display", "Be Vietnam Pro", sans-serif';
             ctx.fillText('Thời gian: asap giúp em nha team', W / 2, 1336);
 
             // 8. Chân thiệp: LÀM ZÂU TRĂM HỌ
-            ctx.strokeStyle = 'rgba(246, 210, 139, 0.4)';
+            ctx.strokeStyle = 'rgba(232, 194, 132, 0.45)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(310, 1412);
             ctx.lineTo(W - 310, 1412);
             ctx.stroke();
 
-            ctx.fillStyle = '#F6D28B';
+            ctx.fillStyle = '#F5D5BC';
             ctx.font = '800 30px "ZEE Display", "Cormorant Garamond", serif';
             ctx.fillText('LÀM ZÂU TRĂM HỌ', W / 2, 1468);
 
